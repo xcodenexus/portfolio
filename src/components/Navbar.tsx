@@ -62,7 +62,7 @@ function LearnDropdown() {
                             >
                                 {item.navLabel}
                                 {item.kind === "free" && (
-                                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-accent">Free</span>
+                                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong">Free</span>
                                 )}
                             </Link>
                         </li>
@@ -114,7 +114,7 @@ export default function Navbar() {
                     </Link>
                     <Link
                         href={HIRE_LINK.href}
-                        className="bg-accent text-white px-8 py-3.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] hover:bg-black transition-all shadow-lg shadow-accent/10"
+                        className="bg-accent-strong text-white px-8 py-3.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] hover:bg-black transition-all shadow-lg shadow-accent/10"
                     >
                         {HIRE_LINK.name}
                     </Link>
@@ -180,7 +180,7 @@ export default function Navbar() {
                     <Link
                         href={HIRE_LINK.href}
                         onClick={closeMenu}
-                        className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-accent px-8 text-xs font-black uppercase tracking-[0.2em] text-white hover:bg-black transition-all"
+                        className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-accent-strong px-8 text-xs font-black uppercase tracking-[0.2em] text-white hover:bg-black transition-all"
                     >
                         {HIRE_LINK.name}
                     </Link>

@@ -6,7 +6,7 @@ interface SectionLabelProps {
 }
 
 const TONES = {
-    accent: "text-accent",
+    accent: "text-accent-strong",
     muted: "text-gray-500",
     onDark: "text-accent",
 } as const;

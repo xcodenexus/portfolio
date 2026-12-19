@@ -182,7 +182,7 @@ export default function AboutPage() {
                 <section className="py-32 px-6 lg:px-20 bg-[#F8F7F2]">
                     <div className="max-w-[1400px] mx-auto">
                         <div className="mb-20">
-                            <div className="flex items-center gap-2 mb-6 uppercase tracking-[0.2em] font-bold text-xs text-accent">
+                            <div className="flex items-center gap-2 mb-6 uppercase tracking-[0.2em] font-bold text-xs text-accent-strong">
                                 <span className="text-lg">✱</span> What I'm Focused On Now
                             </div>
                             <h2 className="text-4xl md:text-6xl font-black tracking-tight text-black leading-[1.1]">
@@ -199,7 +199,7 @@ export default function AboutPage() {
                                     transition={{ delay: idx * 0.1 }}
                                     className="bg-white p-10 rounded-sm border border-gray-100 hover:shadow-xl hover:shadow-black/5 transition-all"
                                 >
-                                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent mb-4">0{idx + 1}</p>
+                                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong mb-4">0{idx + 1}</p>
                                     <h3 className="text-xl font-black text-black mb-4 tracking-tight">{area.title}</h3>
                                     <p className="text-gray-500 font-medium leading-relaxed">{area.desc}</p>
                                 </motion.div>
@@ -299,7 +299,7 @@ export default function AboutPage() {
                                     whileHover={{ x: 8 }}
                                     className="flex items-center gap-6 group"
                                 >
-                                    <div className="w-14 h-14 rounded-full border border-gray-800 flex items-center justify-center text-gray-400 group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-all">
+                                    <div className="w-14 h-14 rounded-full border border-gray-800 flex items-center justify-center text-gray-400 group-hover:bg-accent-strong group-hover:border-accent group-hover:text-white transition-all">
                                         <Icon size={20} />
                                     </div>
                                     <span className="text-gray-400 font-bold group-hover:text-white transition-colors tracking-wide">{label}</span>

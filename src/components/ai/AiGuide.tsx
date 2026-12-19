@@ -28,7 +28,7 @@ import SellPdfBuyButton from "@/components/sellpdf/SellPdfBuyButton";
 import { SellPdfSideCard, TocCtas } from "./AuthorCtas";
 
 const H2 = "scroll-mt-24 text-3xl font-black tracking-tight md:text-4xl";
-const EYEBROW = "mb-3 flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-accent before:text-lg before:leading-none before:content-['✱']";
+const EYEBROW = "mb-3 flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-accent-strong before:text-lg before:leading-none before:content-['✱']";
 const SECTION = "py-12 md:py-14";
 const CARD = "pb-card rounded-sm border border-gray-100 bg-white p-5";
 
@@ -49,7 +49,7 @@ function Badge({ label }: { label: Confidence }) {
 export function AuthorExample() {
     return (
         <aside className="my-8 rounded-sm border-l-8 border-accent bg-white p-6">
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-accent">
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-accent-strong">
                 From my own work
             </p>
             <p className="mt-2 text-lg">
@@ -63,7 +63,7 @@ export function AuthorExample() {
             <p className="mt-4">
                 <a
                     href={PORTFOLIO_URL}
-                    className="font-bold text-accent underline underline-offset-4 focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    className="font-bold text-accent-strong underline underline-offset-4 focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent"
                 >
                     See my portfolio <span aria-hidden="true">→</span>
                 </a>
@@ -102,7 +102,7 @@ export function TableOfContents() {
             <aside className="hidden lg:block">
                 <div className="sticky top-24 space-y-4">
                     <nav aria-label="On this page" className="rounded-sm border border-gray-100 bg-white p-4">
-                        <p className="mb-2 px-2 text-xs font-black uppercase tracking-[0.2em] text-accent">On this page</p>
+                        <p className="mb-2 px-2 text-xs font-black uppercase tracking-[0.2em] text-accent-strong">On this page</p>
                         {links}
                     </nav>
                     <TocCtas />
@@ -174,11 +174,11 @@ export function Myths() {
                 {MYTHS.map((item) => (
                     <div key={item.myth} className={CARD}>
                         <dt className="text-lg font-black">
-                            <span className="mr-2 text-xs uppercase tracking-widest text-accent">Myth</span>
+                            <span className="mr-2 text-xs uppercase tracking-widest text-accent-strong">Myth</span>
                             {item.myth}
                         </dt>
                         <dd className="mt-2 text-gray-600">
-                            <strong className="text-accent">Truth: </strong>
+                            <strong className="text-accent-strong">Truth: </strong>
                             {item.answer}
                         </dd>
                     </div>
@@ -325,7 +325,7 @@ export function SellPdfOffer() {
                         </SellPdfBuyButton>
                         <a
                             href={SELL_PDF_URL}
-                            className="inline-flex min-h-11 items-center justify-center font-bold text-accent underline underline-offset-4 focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent"
+                            className="inline-flex min-h-11 items-center justify-center font-bold text-accent-strong underline underline-offset-4 focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent"
                         >
                             Read more
                         </a>

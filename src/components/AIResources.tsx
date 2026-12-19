@@ -16,7 +16,7 @@ const CARD =
 function CardBody({ item }: { item: LearnLink }) {
     return (
         <>
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-accent mb-4">{item.tag}</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong mb-4">{item.tag}</span>
             <h3 className="text-xl font-black text-black tracking-tight mb-3 group-hover:text-accent transition-colors">
                 {item.title}
             </h3>

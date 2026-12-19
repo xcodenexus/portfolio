@@ -50,7 +50,7 @@ export function PriceSection() {
     return (
         <section className="bg-white px-6 py-24 lg:px-20">
             <Reveal className="relative mx-auto max-w-xl">
-                <span className="absolute -top-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-5 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-white shadow-lg shadow-accent/20">
+                <span className="absolute -top-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent-strong px-5 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-white shadow-lg shadow-accent/20">
                     Instant PDF download via Selar
                 </span>
                 <div className="rounded-sm border border-gray-100 bg-[#F8F7F2] p-6 pt-12 text-center shadow-xl shadow-black/5 md:p-10 md:pt-14">

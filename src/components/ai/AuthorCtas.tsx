@@ -25,7 +25,7 @@ export function SellPdfSideCard() {
                 />
                 <div>
                     <p className="text-xs font-black uppercase tracking-[0.2em]">New ebook</p>
-                    <p className="text-lg font-black leading-tight text-white">Start selling PDFs</p>
+                    <p className="text-lg font-black leading-tight text-black">Start selling PDFs</p>
                 </div>
             </div>
             <SellPdfBuyButton location="ai_side_sellpdf" variant="onOrange" compact className="mt-3 w-full">
@@ -53,7 +53,7 @@ export function SellPdfStrip() {
                 className="size-14 shrink-0 rounded-lg ring-2 ring-white/70"
             />
             <div className="min-w-0 flex-1">
-                <p className="font-black leading-tight text-white">Start selling PDFs</p>
+                <p className="font-black leading-tight text-black">Start selling PDFs</p>
                 <a
                     href={SELL_PDF_URL}
                     className="inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-4 focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-black"

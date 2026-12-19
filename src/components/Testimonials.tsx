@@ -33,7 +33,7 @@ export default function Testimonials() {
                             <blockquote className="text-xl md:text-2xl text-black font-medium leading-relaxed mb-8 flex-1">
                                 {item.quote}
                             </blockquote>
-                            <figcaption className="text-[10px] font-black uppercase tracking-[0.2em] text-accent">
+                            <figcaption className="text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong">
                                 {item.label}
                             </figcaption>
                         </figure>

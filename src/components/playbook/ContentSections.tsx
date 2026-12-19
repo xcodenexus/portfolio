@@ -98,12 +98,12 @@ export function InsideSection() {
                             className="pb-card relative overflow-hidden rounded-sm border border-gray-100 bg-[#F8F7F2] p-8"
                         >
                             <span aria-hidden="true" className="pb-letter">{path.id}</span>
-                            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent">Path {path.id}</p>
+                            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong">Path {path.id}</p>
                             <h3 className="mt-3 text-xl font-black tracking-tight text-black">{path.title}</h3>
                             <p className="mt-3 font-medium leading-relaxed text-gray-500">{path.promise}</p>
                         </Reveal>
                     ))}
-                    <Reveal as="li" delay={0.2} className="flex items-center rounded-sm bg-accent p-8 text-white">
+                    <Reveal as="li" delay={0.2} className="flex items-center rounded-sm bg-accent-strong p-8 text-white">
                         <p className="text-xl font-black leading-snug tracking-tight">
                             Start with one path, not all five.
                         </p>
@@ -156,7 +156,7 @@ export function PreviewSection() {
                                 className="object-cover"
                             />
                         </div>
-                        <figcaption className="mt-3 text-center text-[10px] font-black uppercase tracking-[0.2em] text-accent">
+                        <figcaption className="mt-3 text-center text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong">
                             {image.label}
                         </figcaption>
                     </figure>

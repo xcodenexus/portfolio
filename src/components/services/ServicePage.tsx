@@ -65,7 +65,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                     <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
                         {service.audience.map((item, idx) => (
                             <Reveal as="li" key={item} delay={idx * 0.08} className="flex gap-4 rounded-sm border border-gray-100 bg-[#F8F7F2] p-6">
-                                <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+                                <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-strong text-white">
                                     <Check size={16} strokeWidth={3} aria-hidden="true" />
                                 </span>
                                 <span className="font-medium leading-relaxed text-black">{item}</span>

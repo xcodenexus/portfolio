@@ -29,12 +29,12 @@ function ProjectCard({ project, idx }: { project: Project; idx: number }) {
                 />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
                     {project.github !== "#" && (
-                        <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} on GitHub`} className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center hover:bg-accent hover:text-white transition-all">
+                        <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`${project.name} on GitHub`} className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center hover:bg-accent-strong hover:text-white transition-all">
                             <Github size={20} />
                         </a>
                     )}
                     {project.live !== "#" && (
-                        <a href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name}`} className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center hover:bg-accent hover:text-white transition-all">
+                        <a href={project.live} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name}`} className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center hover:bg-accent-strong hover:text-white transition-all">
                             <ExternalLink size={20} />
                         </a>
                     )}

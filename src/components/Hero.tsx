@@ -42,7 +42,7 @@ export default function Hero() {
                         <motion.a
                             href="#contact"
                             whileHover={{ backgroundColor: "#000000" }}
-                            className="bg-accent text-white px-10 py-5 rounded-full font-black text-sm tracking-widest uppercase transition-all shadow-xl shadow-accent/20 inline-flex items-center gap-2"
+                            className="bg-accent-strong text-white px-10 py-5 rounded-full font-black text-sm tracking-widest uppercase transition-all shadow-xl shadow-accent/20 inline-flex items-center gap-2"
                         >
                             Start A Project <ArrowUpRight size={18} strokeWidth={3} />
                         </motion.a>
@@ -85,7 +85,7 @@ export default function Hero() {
                                         rel="noopener noreferrer"
                                         aria-label={label}
                                         whileHover={{ scale: 1.1, backgroundColor: "#000" }}
-                                        className="w-11 h-11 rounded-full bg-black text-white flex items-center justify-center hover:bg-accent transition-all"
+                                        className="w-11 h-11 rounded-full bg-black text-white flex items-center justify-center hover:bg-accent-strong transition-all"
                                     >
                                         <Icon size={16} />
                                     </motion.a>

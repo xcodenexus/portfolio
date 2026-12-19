@@ -42,7 +42,7 @@ export default function BuildItYourself() {
                         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-x-8 gap-y-4">
                             <Link
                                 href={BUILD_WEBSITES_URL}
-                                className="inline-flex min-h-12 items-center gap-2 bg-accent text-white px-10 py-5 rounded-full font-black text-sm tracking-widest uppercase hover:bg-black transition-all shadow-xl shadow-accent/20"
+                                className="inline-flex min-h-12 items-center gap-2 bg-accent-strong text-white px-10 py-5 rounded-full font-black text-sm tracking-widest uppercase hover:bg-black transition-all shadow-xl shadow-accent/20"
                             >
                                 Start building your own website <ArrowUpRight size={18} strokeWidth={3} />
                             </Link>

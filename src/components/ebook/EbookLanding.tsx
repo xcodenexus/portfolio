@@ -68,7 +68,7 @@ function SectionHeader({ label, title }: { label: string; title: string }) {
 /** Card grid with an icon per item: used for "who it is for", "what you will learn" and "who it is not for". */
 function IconCards({ items, icon }: { items: readonly string[]; icon: "check" | "cross" }) {
     const Icon = icon === "check" ? Check : X;
-    const badge = icon === "check" ? "bg-accent text-white" : "bg-black text-white";
+    const badge = icon === "check" ? "bg-accent-strong text-white" : "bg-black text-white";
     return (
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {items.map((item, idx) => (

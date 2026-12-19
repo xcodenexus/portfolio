@@ -188,7 +188,7 @@ export default function PromptBuilder() {
                         key={key}
                         type="button"
                         onClick={() => applyPreset(key)}
-                        className="min-h-11 rounded-full bg-[#F8F7F2] px-4 py-2 text-sm font-bold text-accent transition-colors hover:bg-white focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black"
+                        className="min-h-11 rounded-full bg-[#F8F7F2] px-4 py-2 text-sm font-bold text-accent-strong transition-colors hover:bg-white focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black"
                     >
                         {EXAMPLES[key].label}
                     </button>
@@ -272,11 +272,11 @@ export default function PromptBuilder() {
                 <button
                     type="button"
                     onClick={handleCopy}
-                    className="rounded-full bg-accent px-6 py-3 font-bold text-white transition-colors hover:bg-black focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-black"
+                    className="rounded-full bg-accent-strong px-6 py-3 font-bold text-white transition-colors hover:bg-black focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-black"
                 >
                     Copy prompt
                 </button>
-                <span role="status" aria-live="polite" className="text-sm font-bold text-accent">
+                <span role="status" aria-live="polite" className="text-sm font-bold text-accent-strong">
                     {copyMessage}
                 </span>
             </div>

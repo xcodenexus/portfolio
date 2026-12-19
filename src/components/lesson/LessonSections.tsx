@@ -35,7 +35,7 @@ const EXERCISE = [
 
 const H2 = "text-3xl font-black tracking-tight md:text-4xl";
 const H3 = "text-lg font-bold";
-const EYEBROW = "mb-2 text-xs font-black uppercase tracking-[0.2em] text-accent";
+const EYEBROW = "mb-2 text-xs font-black uppercase tracking-[0.2em] text-accent-strong";
 const WRAP = "mx-auto w-full max-w-3xl px-5";
 
 function BeforeAfter({ weak, strong }: { weak: string; strong: string }) {
@@ -46,7 +46,7 @@ function BeforeAfter({ weak, strong }: { weak: string; strong: string }) {
                 <p>{weak}</p>
             </div>
             <div className="rounded-sm border-l-[5px] border-accent bg-[#F8F7F2] p-4 text-[15.5px]">
-                <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.2em] text-accent">Strong prompt</span>
+                <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.2em] text-accent-strong">Strong prompt</span>
                 <p>{strong}</p>
             </div>
         </div>
@@ -202,7 +202,7 @@ export function HabitsBlock() {
                 </div>
 
                 <div className="rounded-sm bg-[#F8F7F2] p-5">
-                    <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.2em] text-accent">
+                    <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.2em] text-accent-strong">
                         Protect private information
                     </span>
                     <p>

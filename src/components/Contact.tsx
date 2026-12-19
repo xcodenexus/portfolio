@@ -87,7 +87,7 @@ export default function Contact() {
                                 </p>
                                 <button
                                     onClick={() => setStatus("idle")}
-                                    className="min-h-11 text-[10px] font-black uppercase tracking-[0.2em] text-accent hover:text-black transition-colors mt-4"
+                                    className="min-h-11 text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong hover:text-black transition-colors mt-4"
                                 >
                                     Send Another Message
                                 </button>
@@ -152,7 +152,7 @@ export default function Contact() {
                                     disabled={status === "loading"}
                                     whileHover={status !== "loading" ? { backgroundColor: "#000000" } : {}}
                                     transition={{ duration: 0.3 }}
-                                    className="w-full bg-accent text-white py-5 rounded-full font-black uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 shadow-xl shadow-accent/20 disabled:opacity-70 disabled:cursor-not-allowed"
+                                    className="w-full bg-accent-strong text-white py-5 rounded-full font-black uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 shadow-xl shadow-accent/20 disabled:opacity-70 disabled:cursor-not-allowed"
                                 >
                                     {status === "loading" ? "Sending..." : (<>Send Message <Send size={16} /></>)}
                                 </motion.button>

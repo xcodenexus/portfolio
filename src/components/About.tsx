@@ -59,7 +59,7 @@ export default function About() {
 
                         <a
                             href="#contact"
-                            className="mt-8 inline-flex min-h-12 items-center gap-2 bg-accent text-white px-10 py-5 rounded-full font-black text-sm tracking-widest uppercase hover:bg-black transition-all shadow-xl shadow-accent/20"
+                            className="mt-8 inline-flex min-h-12 items-center gap-2 bg-accent-strong text-white px-10 py-5 rounded-full font-black text-sm tracking-widest uppercase hover:bg-black transition-all shadow-xl shadow-accent/20"
                         >
                             Start A Project <ArrowUpRight size={18} strokeWidth={3} />
                         </a>
@@ -89,7 +89,7 @@ export default function About() {
                                 <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2">
                                     <a
                                         href="#contact"
-                                        className="inline-flex min-h-11 w-fit items-center gap-2 border border-black text-black px-6 py-3 rounded-full text-[10px] font-black uppercase tracking-[0.2em] hover:bg-accent hover:text-white hover:border-accent transition-all"
+                                        className="inline-flex min-h-11 w-fit items-center gap-2 border border-black text-black px-6 py-3 rounded-full text-[10px] font-black uppercase tracking-[0.2em] hover:bg-accent-strong hover:text-white hover:border-accent transition-all"
                                     >
                                         Get a quote <ArrowUpRight size={14} strokeWidth={3} />
                                     </a>

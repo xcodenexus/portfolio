@@ -26,9 +26,9 @@ const VARIANT_CLASSES: Record<Variant, string> = {
     /** Black pill, for use on orange surfaces. */
     onOrange: "bg-black text-white hover:bg-white hover:text-black focus-visible:outline-black",
     /** The homepage's main button: orange fill. */
-    onWhite: "bg-accent text-white hover:bg-black shadow-xl shadow-accent/20 focus-visible:outline-black",
+    onWhite: "bg-accent-strong text-white hover:bg-black shadow-xl shadow-accent/20 focus-visible:outline-black",
     /** Orange fill that turns white on black sections. */
-    onDark: "bg-accent text-white hover:bg-white hover:text-black focus-visible:outline-white",
+    onDark: "bg-accent-strong text-white hover:bg-white hover:text-black focus-visible:outline-white",
     /** The homepage's outlined button. */
     ghost: "border-2 border-black text-black hover:bg-black hover:text-white focus-visible:outline-black",
     light: "bg-white text-black border border-gray-100 hover:bg-black hover:text-white focus-visible:outline-black",
