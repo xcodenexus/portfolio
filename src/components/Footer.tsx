@@ -13,6 +13,9 @@ const SOCIALS = [
     { Icon: WhatsAppIcon, href: SOCIAL_URLS.whatsapp, label: "WhatsApp" },
 ] as const;
 
+/** Split at the "@" so the address can only wrap there on very small screens. */
+const CONTACT_EMAIL_PARTS = [CONTACT_EMAIL.split("@")[0], `@${CONTACT_EMAIL.split("@")[1]}`] as const;
+
 const COLUMN_TITLE = "text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-5";
 const FOOTER_LINK =
     "inline-flex min-h-11 items-center text-sm font-bold text-black hover:text-accent transition-colors";
@@ -46,7 +49,7 @@ export default function Footer() {
                     </div>
 
                     {/* Explore */}
-                    <nav aria-label="Explore" className="lg:col-span-2 lg:col-start-6">
+                    <nav aria-label="Explore" className="lg:col-span-2">
                         <p className={COLUMN_TITLE}>Explore</p>
                         <ul className="space-y-0">
                             {[...SECTION_LINKS, CONTACT_LINK].map((link) => (
@@ -74,12 +77,12 @@ export default function Footer() {
                     </nav>
 
                     {/* Contact */}
-                    <div className="col-span-2 lg:col-span-2">
+                    <div className="col-span-2 lg:col-span-3">
                         <p className={COLUMN_TITLE}>Contact</p>
                         <ul className="space-y-0">
                             <li>
-                                <a href={`mailto:${CONTACT_EMAIL}`} className={`${FOOTER_LINK} break-all`}>
-                                    {CONTACT_EMAIL}
+                                <a href={`mailto:${CONTACT_EMAIL}`} className={`${FOOTER_LINK} lg:whitespace-nowrap`}>
+                                    {CONTACT_EMAIL_PARTS[0]}<wbr />{CONTACT_EMAIL_PARTS[1]}
                                 </a>
                             </li>
                             <li>
