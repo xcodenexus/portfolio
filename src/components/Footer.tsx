@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Github, Linkedin } from "lucide-react";
+import { SERVICES, servicePath } from "@/content/services";
 import { LEARN_LINKS } from "@/lib/learn-links";
 import { CONTACT_EMAIL, CONTACT_LINK, SECTION_LINKS, SOCIAL_URLS, WHATSAPP_CHAT } from "@/lib/site";
 import Logo from "./Logo";
@@ -56,6 +57,16 @@ export default function Footer() {
                                 <li key={link.name}>
                                     <Link href={link.href} className={FOOTER_LINK}>
                                         {link.name}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                        <p className={`${COLUMN_TITLE} mt-8`}>Services</p>
+                        <ul className="space-y-0">
+                            {SERVICES.map((service) => (
+                                <li key={service.slug}>
+                                    <Link href={servicePath(service.slug)} className={FOOTER_LINK}>
+                                        {service.footerLabel}
                                     </Link>
                                 </li>
                             ))}

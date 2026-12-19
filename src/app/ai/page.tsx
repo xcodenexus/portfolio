@@ -16,16 +16,23 @@ import {
 } from "@/components/ai/AiGuide";
 import {
     AI_FAQS,
-    GUIDE_FULL_TITLE,
     GUIDE_SUBHEAD,
     GUIDE_TITLE,
     READING_MINUTES,
 } from "@/content/ai-guide";
-import { AI_GUIDE_URL, LAST_UPDATED, OG_IMAGE_AI } from "@/lib/playbook-config";
+import {
+    AI_GUIDE_URL,
+    BUILD_WEBSITES_URL,
+    LAST_UPDATED,
+    OG_IMAGE_AI,
+    PLAYBOOK_URL,
+    PROMPT_LESSON_URL,
+} from "@/lib/playbook-config";
+import { relatedLinks } from "@/lib/related";
 import { articleJsonLd, buildMetadata } from "@/lib/seo";
 
 const SEO = {
-    title: GUIDE_FULL_TITLE,
+    title: "AI, Explained Simply: What It Is and How to Use It",
     description:
         "A plain-English guide to AI: what it is, what it is good and bad at, the myths to drop, and simple habits to make the most of it. About an 8-minute read.",
     path: AI_GUIDE_URL,
@@ -48,7 +55,11 @@ const updatedLabel = new Date(LAST_UPDATED).toLocaleDateString("en-GB", {
 
 export default function AiGuidePage() {
     return (
-        <PageShell jsonLd={jsonLd}>
+        <PageShell
+            jsonLd={jsonLd}
+            breadcrumb={{ name: GUIDE_TITLE, path: AI_GUIDE_URL }}
+            related={relatedLinks([PROMPT_LESSON_URL, BUILD_WEBSITES_URL, PLAYBOOK_URL])}
+        >
             <header className="relative overflow-hidden bg-[#F8F7F2] px-6 pb-12 pt-36 lg:px-20 lg:pt-44">
                 <div aria-hidden="true" className="absolute -right-24 -top-24 size-[28rem] rounded-full bg-accent/10" />
                 <div className="relative mx-auto max-w-[1400px]">

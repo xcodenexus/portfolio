@@ -183,7 +183,6 @@ export default function EbookLanding({
                                 src={cover.src}
                                 alt={cover.alt}
                                 fill
-                                priority
                                 sizes="(min-width: 768px) 340px, 280px"
                                 className="object-cover"
                             />

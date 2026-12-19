@@ -11,7 +11,14 @@ import {
     MethodBlock,
     ProblemBlock,
 } from "@/components/lesson/LessonSections";
-import { OG_IMAGE_LESSON, PROMPT_LESSON_URL } from "@/lib/playbook-config";
+import {
+    AI_GUIDE_URL,
+    BUILD_WEBSITES_URL,
+    OG_IMAGE_LESSON,
+    PLAYBOOK_URL,
+    PROMPT_LESSON_URL,
+} from "@/lib/playbook-config";
+import { relatedLinks } from "@/lib/related";
 import { articleJsonLd, buildMetadata } from "@/lib/seo";
 
 const SEO = {
@@ -31,7 +38,11 @@ const jsonLd = {
 
 export default function HowToWriteBetterPromptsPage() {
     return (
-        <PageShell jsonLd={jsonLd}>
+        <PageShell
+            jsonLd={jsonLd}
+            breadcrumb={{ name: "How to write better prompts", path: PROMPT_LESSON_URL }}
+            related={relatedLinks([AI_GUIDE_URL, BUILD_WEBSITES_URL, PLAYBOOK_URL])}
+        >
             <LessonHero />
             <ProblemBlock />
             <MethodBlock />

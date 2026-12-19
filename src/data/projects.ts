@@ -16,6 +16,10 @@ export interface Project {
     live: string;
     image: string;
     result?: string;
+    /** TODO(Olakanla): optional. What the client needed, in your words. Shown on the case-study page when filled in. */
+    need?: string;
+    /** TODO(Olakanla): optional. What you built, in your words. Falls back to `desc` on the case-study page. */
+    built?: string;
 }
 
 export const FEATURED_PROJECTS: readonly Project[] = [

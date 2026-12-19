@@ -32,21 +32,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        {/* Google Analytics 4 */}
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GA_MEASUREMENT_ID}');`,
-          }}
-        />
-      </head>
       <body
         className={`${inter.variable} font-sans antialiased`}
       >
+        {/* Google Analytics 4. Loaded after the page is idle so it does not block the first interaction. */}
+        <Script
+          id="ga-loader"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="lazyOnload"
+        />
+        <Script id="ga-init" strategy="lazyOnload">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`}
+        </Script>
         <ScrollToTop />
         <GoogleAnalyticsEvents />
         <MotionProvider>
@@ -61,7 +61,7 @@ gtag('config', '${GA_MEASUREMENT_ID}');`,
             NOTE: the id must not be "smartsupp" — an element id becomes a window
             property, so window.smartsupp would resolve to this script element and
             the snippet's own window.smartsupp guard would skip loading the chat. */}
-        <Script id="smartsupp-live-chat" strategy="afterInteractive">
+        <Script id="smartsupp-live-chat" strategy="lazyOnload">
           {`var _smartsupp = _smartsupp || {};
 _smartsupp.key = '${SMARTSUPP_KEY}';
 window.smartsupp||(function(d) {

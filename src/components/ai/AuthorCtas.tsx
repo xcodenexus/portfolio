@@ -2,6 +2,7 @@ import Image from "next/image";
 import {
     CONTACT_URL,
     PORTFOLIO_URL,
+    PROMPT_LESSON_URL,
     SELL_PDF_COVER,
     SELL_PDF_PRICE_LABEL,
     SELL_PDF_URL,
@@ -71,14 +72,11 @@ export function SellPdfStrip() {
 export function HeroCtas() {
     return (
         <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
-            <CtaLink href={PORTFOLIO_URL} location="ai_hero_portfolio" variant="onWhite" large className="w-full sm:w-auto">
-                Visit my portfolio <span aria-hidden="true" className="ml-2">→</span>
+            <CtaLink href={PROMPT_LESSON_URL} location="ai_hero_lesson" variant="onWhite" large className="w-full sm:w-auto">
+                Take the free prompt lesson <span aria-hidden="true" className="ml-2">→</span>
             </CtaLink>
-            <CtaLink href={CONTACT_URL} location="ai_hero_contact" variant="ghost" large className="w-full sm:w-auto">
-                Contact me
-            </CtaLink>
-            <CtaLink href={SELL_PDF_URL} location="ai_hero_sellpdf" variant="ghost" large className="w-full sm:w-auto">
-                Sell PDFs <span aria-hidden="true" className="ml-2">→</span>
+            <CtaLink href="/#learn" location="ai_hero_ebooks" variant="ghost" large className="w-full sm:w-auto">
+                See the ebooks
             </CtaLink>
         </div>
     );

@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { projectPath } from "@/data/project-pages";
 import { motion } from "framer-motion";
 import { Github, ExternalLink, ArrowRight, ChevronDown } from "lucide-react";
 import { LogoMark } from "./Logo";
@@ -55,25 +57,18 @@ function ProjectCard({ project, idx }: { project: Project; idx: number }) {
 
                 <div className="flex flex-wrap gap-3 mb-10 mt-auto">
                     {project.tech.map((t) => (
-                        <span key={t} className="text-[10px] font-bold uppercase tracking-widest px-4 py-1 bg-[#F8F7F2] text-gray-400 rounded-sm">
+                        <span key={t} className="text-[10px] font-bold uppercase tracking-widest px-4 py-1 bg-[#F8F7F2] text-gray-600 rounded-sm">
                             {t}
                         </span>
                     ))}
                 </div>
 
-                {project.live !== "#" ? (
-                    <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] group-hover:gap-5 transition-all">
-                        View project <ArrowRight size={16} className="text-accent" />
-                    </a>
-                ) : project.github !== "#" ? (
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] group-hover:gap-5 transition-all">
-                        View code <ArrowRight size={16} className="text-accent" />
-                    </a>
-                ) : (
-                    <span className="inline-flex min-h-11 items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] text-gray-300">
-                        Private build
-                    </span>
-                )}
+                <Link
+                    href={projectPath(project)}
+                    className="inline-flex min-h-11 items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] group-hover:gap-5 transition-all"
+                >
+                    View project<span className="sr-only">: {project.name}</span> <ArrowRight size={16} className="text-accent" aria-hidden />
+                </Link>
             </div>
         </Reveal>
     );

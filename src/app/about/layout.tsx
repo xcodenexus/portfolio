@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { pageUrl } from "@/lib/playbook-config";
 
 const ABOUT_URL = pageUrl("/about");
@@ -28,5 +30,10 @@ export const metadata: Metadata = {
 };
 
 export default function AboutLayout({ children }: { children: React.ReactNode }) {
-    return children;
+    return (
+        <>
+            <JsonLd data={{ "@context": "https://schema.org", "@graph": [breadcrumbJsonLd([{ name: "About", path: "/about" }])] }} />
+            {children}
+        </>
+    );
 }

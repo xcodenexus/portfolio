@@ -54,7 +54,7 @@ export default function Contact() {
                                     <Mail size={24} />
                                 </div>
                                 <div className="min-w-0">
-                                    <p className="text-[10px] font-black text-gray-400 border-b border-gray-100 pb-2 uppercase tracking-[0.2em] mb-3">Email me</p>
+                                    <p className="text-[10px] font-black text-gray-600 border-b border-gray-100 pb-2 uppercase tracking-[0.2em] mb-3">Email me</p>
                                     <p className="text-2xl font-black tracking-tight break-words">xcodenexus@gmail.com</p>
                                 </div>
                             </div>
@@ -63,7 +63,7 @@ export default function Contact() {
                                     <MapPin size={24} />
                                 </div>
                                 <div>
-                                    <p className="text-[10px] font-black text-gray-400 border-b border-gray-100 pb-2 uppercase tracking-[0.2em] mb-3">Location</p>
+                                    <p className="text-[10px] font-black text-gray-600 border-b border-gray-100 pb-2 uppercase tracking-[0.2em] mb-3">Location</p>
                                     <p className="text-2xl font-black tracking-tight">Nigeria</p>
                                 </div>
                             </div>
@@ -96,7 +96,7 @@ export default function Contact() {
                             <form onSubmit={handleSubmit} className="space-y-8">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                     <div className="space-y-3">
-                                        <label htmlFor="name" className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Name</label>
+                                        <label htmlFor="name" className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">Name</label>
                                         <input
                                             id="name"
                                             name="name"
@@ -107,7 +107,7 @@ export default function Contact() {
                                         />
                                     </div>
                                     <div className="space-y-3">
-                                        <label htmlFor="email" className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Email</label>
+                                        <label htmlFor="email" className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">Email</label>
                                         <input
                                             id="email"
                                             name="email"
@@ -119,7 +119,7 @@ export default function Contact() {
                                     </div>
                                 </div>
                                 <div className="space-y-3">
-                                    <label htmlFor="subject" className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Subject</label>
+                                    <label htmlFor="subject" className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">Subject</label>
                                     <input
                                         id="subject"
                                         name="subject"
@@ -130,7 +130,7 @@ export default function Contact() {
                                     />
                                 </div>
                                 <div className="space-y-3">
-                                    <label htmlFor="message" className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Message</label>
+                                    <label htmlFor="message" className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">Message</label>
                                     <textarea
                                         id="message"
                                         name="message"

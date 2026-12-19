@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { SERVICES, servicePath } from "@/content/services";
+import { CASE_STUDY_PROJECTS, projectPath } from "@/data/project-pages";
 import {
     AI_GUIDE_URL,
     BUILD_WEBSITES_URL,
@@ -6,15 +8,32 @@ import {
     PLAYBOOK_URL,
     PROMPT_LESSON_URL,
     SELL_PDF_URL,
+    SITE_LAST_MODIFIED,
     pageUrl,
 } from "@/lib/playbook-config";
 
-const EXISTING_PATHS = ["/", "/about"];
-const NEW_PATHS = [AI_GUIDE_URL, PROMPT_LESSON_URL, PLAYBOOK_URL, SELL_PDF_URL, BUILD_WEBSITES_URL];
+interface Entry {
+    path: string;
+    lastModified: string;
+    priority: number;
+}
+
+const ENTRIES: readonly Entry[] = [
+    { path: "/", lastModified: SITE_LAST_MODIFIED, priority: 1 },
+    { path: "/about", lastModified: SITE_LAST_MODIFIED, priority: 0.6 },
+    ...SERVICES.map((service) => ({ path: servicePath(service.slug), lastModified: SITE_LAST_MODIFIED, priority: 0.9 })),
+    ...CASE_STUDY_PROJECTS.map((project) => ({ path: projectPath(project), lastModified: SITE_LAST_MODIFIED, priority: 0.6 })),
+    { path: AI_GUIDE_URL, lastModified: LAST_UPDATED, priority: 0.7 },
+    { path: PROMPT_LESSON_URL, lastModified: LAST_UPDATED, priority: 0.7 },
+    { path: PLAYBOOK_URL, lastModified: LAST_UPDATED, priority: 0.7 },
+    { path: SELL_PDF_URL, lastModified: LAST_UPDATED, priority: 0.7 },
+    { path: BUILD_WEBSITES_URL, lastModified: SITE_LAST_MODIFIED, priority: 0.7 },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    return [
-        ...EXISTING_PATHS.map((path) => ({ url: pageUrl(path === "/" ? "" : path) })),
-        ...NEW_PATHS.map((path) => ({ url: pageUrl(path), lastModified: LAST_UPDATED })),
-    ];
+    return ENTRIES.map(({ path, lastModified, priority }) => ({
+        url: pageUrl(path === "/" ? "" : path),
+        lastModified,
+        priority,
+    }));
 }

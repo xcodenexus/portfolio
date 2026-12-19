@@ -22,8 +22,12 @@ import {
     PRODUCT_NAME,
     SELAR_URL,
     PRICE_AMOUNT,
+    AI_GUIDE_URL,
+    BUILD_WEBSITES_URL,
 } from "@/lib/playbook-config";
-import { ebookMetadata, ebookProductJsonLd } from "@/lib/seo";
+import { bookJsonLd } from "@/lib/jsonld";
+import { relatedLinks } from "@/lib/related";
+import { ebookMetadata } from "@/lib/seo";
 
 const HIGHLIGHTS = [
     "46 pages",
@@ -35,7 +39,7 @@ const HIGHLIGHTS = [
     "30-day plan",
 ];
 
-const TITLE = `${PRODUCT_NAME}: a 46-page guide to your first AI client`;
+const TITLE = `${PRODUCT_NAME}: Your First AI Client`;
 const DESCRIPTION =
     "Five paths to your first paying client using AI, with prompts, outreach scripts and a 30-day plan. 46-page PDF, instant download. " +
     PRICE_LABEL +
@@ -52,10 +56,12 @@ export const metadata: Metadata = ebookMetadata({
 const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-        ebookProductJsonLd({
+        bookJsonLd({
             name: PRODUCT_NAME,
             description: DESCRIPTION,
-            image: OG_IMAGE_PLAYBOOK,
+            path: PLAYBOOK_URL,
+            cover: COVER_IMAGE,
+            pages: 46,
             selarUrl: SELAR_URL,
             priceAmount: PRICE_AMOUNT,
         }),
@@ -65,7 +71,11 @@ const jsonLd = {
 
 export default function AiSideHustlePlaybookPage() {
     return (
-        <PageShell jsonLd={jsonLd}>
+        <PageShell
+            jsonLd={jsonLd}
+            breadcrumb={{ name: PRODUCT_NAME, path: PLAYBOOK_URL }}
+            related={relatedLinks([PROMPT_LESSON_URL, AI_GUIDE_URL, BUILD_WEBSITES_URL])}
+        >
             <EbookLanding
                 slug="playbook"
                 selarUrl={SELAR_URL}

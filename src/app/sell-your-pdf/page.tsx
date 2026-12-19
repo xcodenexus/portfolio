@@ -20,10 +20,15 @@ import {
     SELL_PDF_PRICE_LABEL,
     SELL_PDF_SELAR_URL,
     SELL_PDF_URL,
+    AI_GUIDE_URL,
+    BUILD_WEBSITES_URL,
+    PLAYBOOK_URL,
 } from "@/lib/playbook-config";
-import { ebookMetadata, ebookProductJsonLd } from "@/lib/seo";
+import { bookJsonLd } from "@/lib/jsonld";
+import { relatedLinks } from "@/lib/related";
+import { ebookMetadata } from "@/lib/seo";
 
-const TITLE = `${SELL_PDF_NAME}: a ${SELL_PDF_PAGES}-page guide to selling digital products in Nigeria`;
+const TITLE = `${SELL_PDF_NAME}: Selling Digital Products in Nigeria`;
 const DESCRIPTION = `Pick a niche, build a PDF with AI and sell it on Selar, Gumroad or Stan Store. A ${SELL_PDF_PAGES}-page guide for Nigerian creators. ${SELL_PDF_PRICE_LABEL}, instant download.`;
 
 export const metadata = ebookMetadata({
@@ -37,10 +42,12 @@ export const metadata = ebookMetadata({
 const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-        ebookProductJsonLd({
+        bookJsonLd({
             name: SELL_PDF_FULL_TITLE,
             description: DESCRIPTION,
-            image: SELL_PDF_COVER,
+            path: SELL_PDF_URL,
+            cover: SELL_PDF_COVER,
+            pages: SELL_PDF_PAGES,
             selarUrl: SELL_PDF_SELAR_URL,
             priceAmount: SELL_PDF_PRICE_AMOUNT,
         }),
@@ -50,7 +57,11 @@ const jsonLd = {
 
 export default function SellYourPdfPage() {
     return (
-        <PageShell jsonLd={jsonLd}>
+        <PageShell
+            jsonLd={jsonLd}
+            breadcrumb={{ name: SELL_PDF_NAME, path: SELL_PDF_URL }}
+            related={relatedLinks([AI_GUIDE_URL, PLAYBOOK_URL, BUILD_WEBSITES_URL])}
+        >
             <EbookLanding
                 slug="sellpdf"
                 selarUrl={SELL_PDF_SELAR_URL}

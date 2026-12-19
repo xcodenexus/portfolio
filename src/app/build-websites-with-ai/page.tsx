@@ -20,11 +20,16 @@ import {
     BUILD_WEBSITES_PRICE_LABEL,
     BUILD_WEBSITES_SELAR_URL,
     BUILD_WEBSITES_URL,
+    AI_GUIDE_URL,
+    PLAYBOOK_URL,
+    PROMPT_LESSON_URL,
 } from "@/lib/playbook-config";
-import { ebookMetadata, ebookProductJsonLd } from "@/lib/seo";
+import { bookJsonLd } from "@/lib/jsonld";
+import { relatedLinks } from "@/lib/related";
+import { ebookMetadata } from "@/lib/seo";
 
-const TITLE = `${BUILD_WEBSITES_FULL_TITLE}, a ${BUILD_WEBSITES_PAGES}-page PDF`;
-const DESCRIPTION = `A ${BUILD_WEBSITES_PAGES}-page beginner's guide to building real websites with AI. No coding experience needed. Learn how the internet works, how to prompt AI, build a WhatsApp-order website and find clients. ${BUILD_WEBSITES_PRICE_LABEL}, instant download.`;
+const TITLE = BUILD_WEBSITES_FULL_TITLE;
+const DESCRIPTION = `A ${BUILD_WEBSITES_PAGES}-page beginner's guide to building real websites with AI. No coding needed. Learn how the internet works, how to prompt AI and find clients. ${BUILD_WEBSITES_PRICE_LABEL}.`;
 
 export const metadata = ebookMetadata({
     title: TITLE,
@@ -37,10 +42,12 @@ export const metadata = ebookMetadata({
 const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-        ebookProductJsonLd({
+        bookJsonLd({
             name: BUILD_WEBSITES_FULL_TITLE,
             description: DESCRIPTION,
-            image: BUILD_WEBSITES_COVER,
+            path: BUILD_WEBSITES_URL,
+            cover: BUILD_WEBSITES_COVER,
+            pages: BUILD_WEBSITES_PAGES,
             selarUrl: BUILD_WEBSITES_SELAR_URL,
             priceAmount: BUILD_WEBSITES_PRICE_AMOUNT,
         }),
@@ -50,7 +57,11 @@ const jsonLd = {
 
 export default function BuildWebsitesWithAiPage() {
     return (
-        <PageShell jsonLd={jsonLd}>
+        <PageShell
+            jsonLd={jsonLd}
+            breadcrumb={{ name: BUILD_WEBSITES_NAME, path: BUILD_WEBSITES_URL }}
+            related={relatedLinks([PROMPT_LESSON_URL, AI_GUIDE_URL, PLAYBOOK_URL])}
+        >
             <EbookLanding
                 slug="build_websites"
                 selarUrl={BUILD_WEBSITES_SELAR_URL}

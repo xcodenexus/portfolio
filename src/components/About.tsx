@@ -1,43 +1,19 @@
 "use client";
 
 import { ArrowUpRight, Globe, LayoutDashboard, ShieldCheck, type LucideIcon } from "lucide-react";
+import Link from "next/link";
+import { HOW_IT_WORKS_STEPS } from "@/content/how-it-works";
+import { SERVICES, servicePath, type ServiceSlug } from "@/content/services";
 import Reveal from "@/components/ui/Reveal";
 import SectionLabel from "@/components/ui/SectionLabel";
 
-interface Offer {
-    title: string;
-    promise: string;
-    includes: string[];
-    Icon: LucideIcon;
-}
+const SERVICE_ICONS: Record<ServiceSlug, LucideIcon> = {
+    "business-websites": Globe,
+    "web-apps": LayoutDashboard,
+    "website-security": ShieldCheck,
+};
 
-const offers: Offer[] = [
-    {
-        title: "Business website",
-        promise: "A fast, mobile-friendly site that helps customers find you and contact you.",
-        includes: ["Design and build", "SEO basics", "Contact or booking form"],
-        Icon: Globe,
-    },
-    {
-        title: "Web app or custom build",
-        promise: "A custom tool, dashboard or online store built to fit how your business works.",
-        includes: ["React/Next.js build", "Database and login if needed", "Launch support"],
-        Icon: LayoutDashboard,
-    },
-    {
-        title: "Security check and hardening",
-        promise: "Protect your site or app from common attacks.",
-        includes: ["Review against common vulnerabilities (OWASP Top 10)", "Fixes", "Advice"],
-        Icon: ShieldCheck,
-    },
-];
-
-const steps = [
-    { title: "Tell me the idea", desc: "Send me the idea on WhatsApp or the form." },
-    { title: "I send scope and quote", desc: "You get a clear scope, price and timeline." },
-    { title: "I build it in weeks", desc: "I build it and share progress as I go." },
-    { title: "Launch and ongoing support", desc: "We launch, and I stay on for fixes and updates." },
-];
+const steps = HOW_IT_WORKS_STEPS;
 
 const strengths = ["AI-assisted workflow, faster delivery", "Security-first builds"];
 
@@ -65,11 +41,11 @@ export default function About() {
                         <div className="grid grid-cols-2 gap-8 mb-8">
                             <div>
                                 <p className="text-4xl font-black text-black mb-2 tracking-tighter">30+</p>
-                                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest leading-loose">Projects <br /> completed</p>
+                                <p className="text-xs font-bold text-gray-600 uppercase tracking-widest leading-loose">Projects <br /> completed</p>
                             </div>
                             <div>
                                 <p className="text-4xl font-black text-black mb-2 tracking-tighter">7+</p>
-                                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest leading-loose">Years of <br /> experience</p>
+                                <p className="text-xs font-bold text-gray-600 uppercase tracking-widest leading-loose">Years of <br /> experience</p>
                             </div>
                         </div>
 
@@ -92,16 +68,16 @@ export default function About() {
 
                 {/* The three offers sit in one row, so there is no empty column beside them */}
                 <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {offers.map((offer, idx) => (
+                    {SERVICES.map((offer, idx) => (
                         <Reveal as="li" key={offer.title} delay={idx * 0.1} className="flex">
                             <div className="flex w-full flex-col bg-white p-8 rounded-sm border border-gray-100 hover:shadow-xl hover:shadow-black/5 hover:-translate-y-1 transition-all duration-300">
                                 <span className="mb-6 flex size-12 items-center justify-center rounded-full bg-accent/10 text-accent">
-                                    <offer.Icon size={22} aria-hidden="true" />
+                                    {(() => { const Icon = SERVICE_ICONS[offer.slug]; return <Icon size={22} aria-hidden="true" />; })()}
                                 </span>
                                 <h3 className="text-xl sm:text-2xl font-black text-black mb-3 tracking-tight">{offer.title}</h3>
                                 <p className="text-gray-500 font-medium leading-relaxed mb-6">{offer.promise}</p>
 
-                                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-3">Includes</p>
+                                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600 mb-3">Includes</p>
                                 <ul className="space-y-2 mb-8">
                                     {offer.includes.map((item) => (
                                         <li key={item} className="flex items-start gap-3 text-sm font-bold text-black">
@@ -110,12 +86,20 @@ export default function About() {
                                     ))}
                                 </ul>
 
-                                <a
-                                    href="#contact"
-                                    className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 border border-black text-black px-6 py-3 rounded-full text-[10px] font-black uppercase tracking-[0.2em] hover:bg-accent hover:text-white hover:border-accent transition-all"
-                                >
-                                    Get a quote <ArrowUpRight size={14} strokeWidth={3} />
-                                </a>
+                                <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2">
+                                    <a
+                                        href="#contact"
+                                        className="inline-flex min-h-11 w-fit items-center gap-2 border border-black text-black px-6 py-3 rounded-full text-[10px] font-black uppercase tracking-[0.2em] hover:bg-accent hover:text-white hover:border-accent transition-all"
+                                    >
+                                        Get a quote <ArrowUpRight size={14} strokeWidth={3} />
+                                    </a>
+                                    <Link
+                                        href={servicePath(offer.slug)}
+                                        className="inline-flex min-h-11 items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-black hover:text-accent transition-colors"
+                                    >
+                                        Learn more<span className="sr-only"> about {offer.title}</span> <ArrowUpRight size={14} strokeWidth={3} className="text-accent" />
+                                    </Link>
+                                </div>
                             </div>
                         </Reveal>
                     ))}

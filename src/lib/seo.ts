@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LOGO_URL, personRef } from "@/lib/jsonld";
 import {
     BRAND_NAME,
     DATE_PUBLISHED,
@@ -38,14 +39,13 @@ export function buildMetadata({ title, description, path, image }: SeoInput): Me
 
 /** schema.org Article. No ratings or reviews on purpose. */
 export function articleJsonLd({ title, description, path, image }: SeoInput, timeRequired?: string) {
-    const author = { "@type": "Organization", name: BRAND_NAME, url: PORTFOLIO_URL };
     return {
         "@type": "Article",
         headline: title,
         description,
         image: pageUrl(image),
-        author,
-        publisher: author,
+        author: personRef,
+        publisher: { "@type": "Organization", name: BRAND_NAME, url: PORTFOLIO_URL, logo: { "@type": "ImageObject", url: LOGO_URL } },
         datePublished: DATE_PUBLISHED,
         dateModified: LAST_UPDATED,
         mainEntityOfPage: pageUrl(path),
@@ -80,32 +80,5 @@ export function ebookMetadata({ title, description, path, ogImage, ogAlt }: Eboo
             images: [{ url: ogImage, width: 1200, height: 630, alt: ogAlt }],
         },
         twitter: { card: "summary_large_image", title, description, images: [ogImage] },
-    };
-}
-
-interface EbookProductInput {
-    name: string;
-    description: string;
-    /** Image used in the Product structured data, site-relative. */
-    image: string;
-    selarUrl: string;
-    priceAmount: string;
-}
-
-/** schema.org Product for an ebook sold on Selar. No ratings or reviews on purpose. */
-export function ebookProductJsonLd({ name, description, image, selarUrl, priceAmount }: EbookProductInput) {
-    return {
-        "@type": "Product",
-        name,
-        description,
-        image: pageUrl(image),
-        brand: { "@type": "Brand", name: BRAND_NAME },
-        offers: {
-            "@type": "Offer",
-            url: selarUrl,
-            price: priceAmount,
-            priceCurrency: "NGN",
-            availability: "https://schema.org/InStock",
-        },
     };
 }

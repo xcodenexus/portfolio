@@ -129,7 +129,7 @@ export default function Hero() {
 
                 {/* Proof strip: full width under both columns */}
                 <div className="lg:col-span-2 pt-8 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Built with</p>
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">Built with</p>
                     <ul className="flex flex-wrap lg:flex-nowrap gap-3">
                         {STACK.map((tool) => (
                             <li
