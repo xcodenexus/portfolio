@@ -27,7 +27,7 @@ export default function Testimonials() {
                         className="bg-white rounded-sm border border-gray-100 p-10"
                     >
                         <figure className="flex h-full flex-col">
-                            <span aria-hidden="true" className="block h-12 text-8xl font-black leading-[0.8] text-accent select-none">
+                            <span aria-hidden="true" className="block h-12 text-8xl font-black leading-[0.8] text-accent-large select-none">
                                 &ldquo;
                             </span>
                             <blockquote className="text-xl md:text-2xl text-black font-medium leading-relaxed mb-8 flex-1">

@@ -55,7 +55,7 @@ export function PriceSection() {
                 </span>
                 <div className="rounded-sm border border-gray-100 bg-[#F8F7F2] p-6 pt-12 text-center shadow-xl shadow-black/5 md:p-10 md:pt-14">
                     <h2 className={`${H2} text-black`}>Get the Playbook</h2>
-                    <p className="mt-5 text-6xl font-black tracking-tighter text-accent">{PRICE_LABEL}</p>
+                    <p className="mt-5 text-6xl font-black tracking-tighter text-accent-large">{PRICE_LABEL}</p>
                     <p className="mt-2 text-sm font-bold text-gray-500">One payment. No subscription.</p>
                     <ul className="mx-auto mt-8 max-w-sm space-y-3 text-left font-medium text-black">
                         {YOU_GET.map((item) => (
@@ -87,7 +87,7 @@ export function AuthorSection() {
                 </span>
                 <div>
                     <h2 className="text-3xl font-black leading-[1.1] tracking-tight text-black md:text-4xl">About the author</h2>
-                    <p className="mt-3 font-black text-accent">XcodeNexus: Build. Secure. Scale.</p>
+                    <p className="mt-3 font-black text-accent-strong">XcodeNexus: Build. Secure. Scale.</p>
                     <p className="mt-3 text-lg font-medium leading-relaxed text-gray-500">
                         I&apos;m a solo full-stack developer with a cybersecurity background. I build
                         websites and web apps for clients.

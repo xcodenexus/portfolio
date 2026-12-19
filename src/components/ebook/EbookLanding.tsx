@@ -144,7 +144,7 @@ export default function EbookLanding({
                         {subtitle && <p className="mb-4 text-lg font-black text-black md:text-xl">{subtitle}</p>}
                         <p className="mb-8 max-w-2xl text-base font-medium leading-relaxed text-gray-500 md:text-lg">{promise}</p>
 
-                        <p className="mb-6 text-5xl font-black tracking-tighter text-accent">{priceLabel}</p>
+                        <p className="mb-6 text-5xl font-black tracking-tighter text-accent-large">{priceLabel}</p>
 
                         <div className="flex flex-col items-start gap-5 sm:flex-row sm:flex-wrap sm:items-center">
                             <CtaLink href={selarUrl} location={`${slug}_hero`} variant="onWhite" large newTab rel="noopener" className="w-full sm:w-auto">

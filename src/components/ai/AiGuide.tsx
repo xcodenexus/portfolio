@@ -318,7 +318,7 @@ export function SellPdfOffer() {
                         Ready to create and sell your own PDF product? A 51-page guide for Nigerian
                         creators, from picking a niche to a 30-day launch plan.
                     </p>
-                    <p className="mt-3 text-2xl font-black text-accent">{SELL_PDF_PRICE_LABEL}</p>
+                    <p className="mt-3 text-2xl font-black text-accent-large">{SELL_PDF_PRICE_LABEL}</p>
                     <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
                         <SellPdfBuyButton location="ai_guide_sellpdf" className="w-full sm:w-auto">
                             Get it on Selar

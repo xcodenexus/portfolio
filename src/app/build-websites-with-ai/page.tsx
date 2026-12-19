@@ -74,7 +74,7 @@ export default function BuildWebsitesWithAiPage() {
                 badge={`A ${BUILD_WEBSITES_PAGES}-page PDF guide`}
                 title={
                     <>
-                        {BUILD_WEBSITES_NAME}: <span className="text-accent">The Absolute Beginner&apos;s Guide.</span>
+                        {BUILD_WEBSITES_NAME}: <span className="text-accent-large">The Absolute Beginner&apos;s Guide.</span>
                     </>
                 }
                 promise={BUILD_WEBSITES_PROMISE}

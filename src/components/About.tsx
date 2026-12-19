@@ -115,7 +115,7 @@ export default function About() {
                                 <Reveal as="li" key={step.title} delay={idx * 0.1} className="flex gap-5 lg:flex-col">
                                     {/* Number plus connector: a vertical rail on phones, a horizontal line on desktop */}
                                     <div className="flex flex-col items-center lg:flex-row lg:gap-4">
-                                        <span className="w-10 shrink-0 text-5xl lg:w-auto lg:text-6xl font-black text-accent leading-none tracking-tighter">
+                                        <span className="w-10 shrink-0 text-5xl lg:w-auto lg:text-6xl font-black text-accent-large leading-none tracking-tighter">
                                             {idx + 1}
                                         </span>
                                         {!isLast && (

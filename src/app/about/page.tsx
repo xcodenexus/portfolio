@@ -50,7 +50,7 @@ export default function AboutPage() {
                             </div>
                             <h1 className="text-[3.5rem] md:text-[6rem] font-black leading-[1.1] mb-10 tracking-tight text-black">
                                 Behind <br />
-                                <span className="text-accent">The Code</span>
+                                <span className="text-accent-large">The Code</span>
                             </h1>
                             <p className="text-lg text-gray-500 max-w-2xl leading-relaxed font-medium">
                                 I'm a full-stack developer from Oyo State, Nigeria, building secure web applications and security tools. My journey into tech started with curiosity, grew through constraint, and has become a mission to make technology more accessible and secure.

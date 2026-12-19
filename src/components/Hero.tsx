@@ -31,7 +31,7 @@ export default function Hero() {
                     </div>
 
                     <h1 className="text-[2.5rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-black leading-[1.1] mb-8 tracking-tight text-black">
-                        Fast, secure websites for businesses that want <span className="text-accent">more customers.</span>
+                        Fast, secure websites for businesses that want <span className="text-accent-large">more customers.</span>
                     </h1>
 
                     <p className="text-base md:text-lg text-gray-500 max-w-2xl mb-12 leading-relaxed font-medium">

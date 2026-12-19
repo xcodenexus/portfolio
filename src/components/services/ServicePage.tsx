@@ -95,7 +95,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                     <ol className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
                         {HOW_IT_WORKS_STEPS.map((step, idx) => (
                             <Reveal as="li" key={step.title} delay={idx * 0.08} className="rounded-sm border border-gray-100 bg-[#F8F7F2] p-8">
-                                <span className="text-5xl font-black leading-none tracking-tighter text-accent">{idx + 1}</span>
+                                <span className="text-5xl font-black leading-none tracking-tighter text-accent-large">{idx + 1}</span>
                                 <h3 className="mb-2 mt-5 text-lg font-black leading-snug tracking-tight text-black">{step.title}</h3>
                                 <p className="font-medium leading-relaxed text-gray-500">{step.desc}</p>
                             </Reveal>

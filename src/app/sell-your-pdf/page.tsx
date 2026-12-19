@@ -68,7 +68,7 @@ export default function SellYourPdfPage() {
                 priceLabel={SELL_PDF_PRICE_LABEL}
                 cover={{ src: SELL_PDF_COVER, alt: `Cover of ${SELL_PDF_FULL_TITLE}`, ratio: "1 / 1" }}
                 badge={`A ${SELL_PDF_PAGES}-page PDF guide`}
-                title={<>{SELL_PDF_NAME}<span className="text-accent">.</span></>}
+                title={<>{SELL_PDF_NAME}<span className="text-accent-large">.</span></>}
                 subtitle="The Nigerian Creator's Guide to Making and Selling Digital Products"
                 promise={SELL_PDF_PROMISE}
                 heroNote="Instant PDF download via Selar. Visitors outside Nigeria see the price converted at checkout."

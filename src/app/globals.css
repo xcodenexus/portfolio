@@ -6,6 +6,8 @@
   --accent: #FF5C00;
   /* Darker orange for white-on-orange buttons and small orange text on light backgrounds (>= 4.5:1). */
   --accent-strong: #C2410C;
+  /* Large orange text on light backgrounds (3:1 needed for large text). */
+  --accent-large: #EE5300;
   --secondary: #111111;
 }
 
@@ -14,6 +16,7 @@
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
+  --color-accent-large: var(--accent-large);
   --color-secondary: var(--secondary);
   --font-sans: var(--font-inter);
 }

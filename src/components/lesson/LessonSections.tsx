@@ -63,7 +63,7 @@ export function LessonHero() {
                     Free lesson · 10 minutes · no signup
                 </p>
                 <h1 className="max-w-4xl text-[2.5rem] font-black leading-[1.1] tracking-tight text-black sm:text-5xl md:text-6xl lg:text-[4.25rem]">
-                    How to write AI prompts that <span className="text-accent">actually work</span>
+                    How to write AI prompts that <span className="text-accent-large">actually work</span>
                 </h1>
                 <p className="mt-8 max-w-2xl text-base font-medium leading-relaxed text-gray-500 md:text-lg">
                     Most people get weak answers from AI because they ask weak questions. Learn

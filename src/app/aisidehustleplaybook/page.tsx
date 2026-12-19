@@ -84,7 +84,7 @@ export default function AiSideHustlePlaybookPage() {
                 badge="A 46-page PDF guide"
                 title={
                     <>
-                        Turn AI into your first <span className="text-accent">paying client.</span>
+                        Turn AI into your first <span className="text-accent-large">paying client.</span>
                     </>
                 }
                 promise="Five proven paths, with the prompts, scripts and checklists to do it."
