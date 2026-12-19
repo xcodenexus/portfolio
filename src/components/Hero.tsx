@@ -17,7 +17,7 @@ const WHATSAPP_CHAT_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComp
 export default function Hero() {
     return (
         <section id="home" className="relative min-h-[90vh] flex items-center pt-32 pb-20 px-6 lg:px-20 overflow-hidden bg-[#F8F7F2]">
-            <div className="max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:items-start">
 
                 {/* Left Side Content. Only slides in (never starts invisible), so the text is readable before JS loads. */}
                 <motion.div
@@ -93,22 +93,6 @@ export default function Hero() {
                             </div>
                         </div>
                     </div>
-
-                    {/* Proof strip: the stack this site and its client sites are built with */}
-                    <div className="mt-12 pt-8 border-t border-gray-200 max-w-xl">
-                        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-4">Built with</p>
-                        <ul className="flex flex-wrap gap-3">
-                            {STACK.map((tool) => (
-                                <li
-                                    key={tool}
-                                    className="flex items-center gap-2 bg-white border border-gray-100 rounded-full px-4 py-2 text-xs font-black tracking-wide text-black"
-                                >
-                                    <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-                                    {tool}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
                 </motion.div>
 
                 {/* Right Side Portrait */}
@@ -116,7 +100,7 @@ export default function Hero() {
                     initial={{ scale: 0.92 }}
                     animate={{ scale: 1 }}
                     transition={{ duration: 1, ease: "easeOut" }}
-                    className="relative flex justify-center items-center"
+                    className="relative flex justify-center items-center lg:pt-10"
                 >
                     {/* Decorative Background Shape */}
                     <div className="absolute -z-10 w-[110%] h-[110%] flex items-center justify-center translate-x-10">
@@ -129,7 +113,7 @@ export default function Hero() {
                     </div>
 
                     {/* Portrait Container: fixed aspect ratio, so there is no layout shift while it loads */}
-                    <div className="relative w-full max-w-[480px] aspect-[4/5] z-10">
+                    <div className="relative w-full max-w-[420px] xl:max-w-[460px] aspect-[4/5] z-10">
                         {/* Offset accent frame so the photo card does not sit flat */}
                         <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border-2 border-accent" />
                         <Image
@@ -137,12 +121,27 @@ export default function Hero() {
                             alt="Olakanla Olayide"
                             fill
                             priority
-                            sizes="(min-width: 1024px) 480px, 90vw"
+                            sizes="(min-width: 1280px) 460px, (min-width: 1024px) 420px, 90vw"
                             className="object-cover rounded-3xl drop-shadow-2xl"
                         />
                     </div>
                 </motion.div>
 
+                {/* Proof strip: full width under both columns */}
+                <div className="lg:col-span-2 pt-8 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Built with</p>
+                    <ul className="flex flex-wrap lg:flex-nowrap gap-3">
+                        {STACK.map((tool) => (
+                            <li
+                                key={tool}
+                                className="flex items-center gap-2 bg-white border border-gray-100 rounded-full px-4 py-2 text-xs font-black tracking-wide text-black"
+                            >
+                                <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+                                {tool}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             </div>
 
             {/* Background Section Text */}
