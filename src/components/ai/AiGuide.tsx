@@ -27,17 +27,17 @@ import CtaLink from "@/components/playbook/CtaLink";
 import SellPdfBuyButton from "@/components/sellpdf/SellPdfBuyButton";
 import { SellPdfSideCard, TocCtas } from "./AuthorCtas";
 
-const H2 = "scroll-mt-6 text-3xl font-extrabold tracking-tight md:text-4xl";
-const EYEBROW = "mb-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#D9540B]";
+const H2 = "scroll-mt-24 text-3xl font-black tracking-tight md:text-4xl";
+const EYEBROW = "mb-3 flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-accent before:text-lg before:leading-none before:content-['✱']";
 const SECTION = "py-12 md:py-14";
-const CARD = "pb-card rounded-2xl border border-[#EBDDD2] bg-white p-5";
+const CARD = "pb-card rounded-sm border border-gray-100 bg-white p-5";
 
 function Badge({ label }: { label: Confidence }) {
     const isLikely = label === "Likely";
     return (
         <span
-            className={`inline-block rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-wider ${
-                isLikely ? "bg-[#1A1A1F] text-white" : "border-2 border-[#1A1A1F] text-[#1A1A1F]"
+            className={`inline-block rounded-full px-3 py-1 text-xs font-black uppercase tracking-wider ${
+                isLikely ? "bg-black text-white" : "border-2 border-black text-black"
             }`}
         >
             {label}
@@ -48,22 +48,22 @@ function Badge({ label }: { label: Confidence }) {
 /** A real example from the author's own work. */
 export function AuthorExample() {
     return (
-        <aside className="my-8 rounded-2xl border-l-8 border-[#F26A1B] bg-[#FFF1E6] p-6">
-            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#D9540B]">
+        <aside className="my-8 rounded-sm border-l-8 border-accent bg-white p-6">
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-accent">
                 From my own work
             </p>
             <p className="mt-2 text-lg">
                 I used AI to rebuild an outdated Wix website. I built the new site with Claude
                 Code, and the job earned me about $500.
             </p>
-            <p className="mt-3 text-sm font-semibold text-[#1A1A1F]/75">
+            <p className="mt-3 text-sm font-semibold text-gray-500">
                 That is one real example, not a typical result or a promise. What you earn
                 depends on your skills, your market and the work you put in.
             </p>
             <p className="mt-4">
                 <a
                     href={PORTFOLIO_URL}
-                    className="font-bold text-[#D9540B] underline underline-offset-4 focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#D9540B]"
+                    className="font-bold text-accent underline underline-offset-4 focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent"
                 >
                     See my portfolio <span aria-hidden="true">→</span>
                 </a>
@@ -79,9 +79,9 @@ export function TableOfContents() {
                 <li key={item.id}>
                     <a
                         href={`#${item.id}`}
-                        className="flex gap-2 rounded-lg px-2 py-1.5 font-semibold text-[#1A1A1F]/80 hover:bg-[#FFF1E6] hover:text-[#D9540B] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#D9540B]"
+                        className="flex min-h-11 items-center gap-2 rounded-sm px-2 py-1.5 font-semibold text-gray-600 hover:bg-white hover:text-accent focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
-                        <span aria-hidden="true" className="text-[#D9540B]">{index + 1}.</span>
+                        <span aria-hidden="true" className="text-accent">{index + 1}.</span>
                         {item.title}
                     </a>
                 </li>
@@ -91,18 +91,18 @@ export function TableOfContents() {
 
     return (
         <>
-            <details className="group mb-8 rounded-2xl border border-[#EBDDD2] bg-[#FFF8F2] p-4 lg:hidden">
-                <summary className="flex cursor-pointer list-none items-center justify-between font-bold focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#D9540B] [&::-webkit-details-marker]:hidden">
+            <details className="group mb-8 rounded-sm border border-gray-100 bg-white p-4 lg:hidden">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center items-center justify-between font-bold focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
                     On this page
-                    <span aria-hidden="true" className="text-[#D9540B] transition-transform group-open:rotate-180">▾</span>
+                    <span aria-hidden="true" className="text-accent transition-transform group-open:rotate-180">▾</span>
                 </summary>
                 <nav aria-label="On this page" className="mt-3">{links}</nav>
             </details>
 
             <aside className="hidden lg:block">
-                <div className="sticky top-6 space-y-4">
-                    <nav aria-label="On this page" className="rounded-2xl border border-[#EBDDD2] bg-[#FFF8F2] p-4">
-                        <p className="mb-2 px-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#D9540B]">On this page</p>
+                <div className="sticky top-24 space-y-4">
+                    <nav aria-label="On this page" className="rounded-sm border border-gray-100 bg-white p-4">
+                        <p className="mb-2 px-2 text-xs font-black uppercase tracking-[0.2em] text-accent">On this page</p>
                         {links}
                     </nav>
                     <TocCtas />
@@ -123,8 +123,8 @@ export function WhatAiIs() {
                     <p key={paragraph}>{paragraph}</p>
                 ))}
             </div>
-            <div className="mt-6 rounded-2xl bg-[#1A1A1F] p-6 text-white">
-                <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#FF9B5E]">{WHAT_AI_IS.analogyTitle}</p>
+            <div className="mt-6 rounded-sm bg-black p-6 text-white">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-accent">{WHAT_AI_IS.analogyTitle}</p>
                 <p className="mt-2 text-lg">{WHAT_AI_IS.analogy}</p>
             </div>
         </section>
@@ -137,7 +137,7 @@ export function GoodAndBad() {
             <p className={EYEBROW}>Strengths and limits</p>
             <h2 className={H2}>What it&apos;s good at, and what it&apos;s bad at</h2>
             <div className="mt-6 grid gap-5 md:grid-cols-2">
-                <div className="rounded-2xl border-t-8 border-[#F26A1B] bg-[#FFF1E6] p-5">
+                <div className="rounded-sm border-t-8 border-accent bg-white p-5">
                     <h3 className="text-xl font-bold">Good at</h3>
                     <ul className="mt-3 space-y-3">
                         {GOOD_AT.map((item) => (
@@ -147,7 +147,7 @@ export function GoodAndBad() {
                         ))}
                     </ul>
                 </div>
-                <div className="rounded-2xl border-t-8 border-[#1A1A1F] bg-[#F6F3EF] p-5">
+                <div className="rounded-sm border-t-8 border-black bg-white p-5">
                     <h3 className="text-xl font-bold">Bad at</h3>
                     <ul className="mt-3 space-y-3">
                         {BAD_AT.map((item) => (
@@ -158,7 +158,7 @@ export function GoodAndBad() {
                     </ul>
                 </div>
             </div>
-            <p className="mt-6 rounded-2xl border-l-8 border-[#D9540B] bg-white p-5 text-lg font-bold shadow-sm">
+            <p className="mt-6 rounded-sm border-l-8 border-accent bg-white p-5 text-lg font-bold shadow-sm">
                 {MAKES_THINGS_UP}
             </p>
         </section>
@@ -173,12 +173,12 @@ export function Myths() {
             <dl className="mt-6 space-y-4">
                 {MYTHS.map((item) => (
                     <div key={item.myth} className={CARD}>
-                        <dt className="text-lg font-extrabold">
-                            <span className="mr-2 text-xs uppercase tracking-widest text-[#D9540B]">Myth</span>
+                        <dt className="text-lg font-black">
+                            <span className="mr-2 text-xs uppercase tracking-widest text-accent">Myth</span>
                             {item.myth}
                         </dt>
-                        <dd className="mt-2 text-[#1A1A1F]/85">
-                            <strong className="text-[#D9540B]">Truth: </strong>
+                        <dd className="mt-2 text-gray-600">
+                            <strong className="text-accent">Truth: </strong>
                             {item.answer}
                         </dd>
                     </div>
@@ -193,13 +193,13 @@ export function NextFewYears() {
         <section id="next-few-years" className={SECTION}>
             <p className={EYEBROW}>Looking ahead</p>
             <h2 className={H2}>What&apos;s likely in the next few years</h2>
-            <p className="mt-3 text-lg text-[#1A1A1F]/85">{FUTURE_NOTE}</p>
+            <p className="mt-3 text-lg text-gray-600">{FUTURE_NOTE}</p>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
                 {FUTURE_POINTS.map((point) => (
                     <li key={point.title} className={CARD}>
                         <Badge label={point.label} />
                         <h3 className="mt-3 text-lg font-bold">{point.title}</h3>
-                        <p className="mt-1 text-[#1A1A1F]/85">{point.text}</p>
+                        <p className="mt-1 text-gray-600">{point.text}</p>
                     </li>
                 ))}
             </ul>
@@ -217,7 +217,7 @@ export function BestHabits() {
                     <li key={habit.title} className={`${CARD} relative overflow-hidden`}>
                         <span aria-hidden="true" className="pb-letter">{index + 1}</span>
                         <h3 className="relative text-lg font-bold">{habit.title}</h3>
-                        <p className="relative mt-1 text-[#1A1A1F]/85">{habit.text}</p>
+                        <p className="relative mt-1 text-gray-600">{habit.text}</p>
                     </li>
                 ))}
             </ol>
@@ -237,7 +237,7 @@ export function WhyNigeria() {
                     <h3 className="text-xl font-bold">What helps</h3>
                     <ul className="mt-3 space-y-3">
                         {NIGERIA.opportunities.map((item) => (
-                            <li key={item.title} className="rounded-2xl bg-[#FFF1E6] p-4">
+                            <li key={item.title} className="rounded-sm bg-white p-4">
                                 <strong>{item.title}.</strong> {item.text}
                             </li>
                         ))}
@@ -247,7 +247,7 @@ export function WhyNigeria() {
                     <h3 className="text-xl font-bold">What gets in the way</h3>
                     <ul className="mt-3 space-y-3">
                         {NIGERIA.obstacles.map((item) => (
-                            <li key={item.title} className="rounded-2xl bg-[#F6F3EF] p-4">
+                            <li key={item.title} className="rounded-sm bg-white p-4">
                                 <strong>{item.title}.</strong> {item.text}
                             </li>
                         ))}
@@ -266,12 +266,12 @@ export function StartToday() {
             <ol className="mt-6 space-y-4">
                 {START_STEPS.map((step, index) => (
                     <li key={step.title} className="flex gap-4">
-                        <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-[#F26A1B] font-extrabold text-[#1A1A1F]">
+                        <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-accent font-black text-black">
                             {index + 1}
                         </span>
                         <div>
                             <h3 className="text-lg font-bold">{step.title}</h3>
-                            <p className="text-[#1A1A1F]/85">{step.text}</p>
+                            <p className="text-gray-600">{step.text}</p>
                         </div>
                     </li>
                 ))}
@@ -286,11 +286,11 @@ export function StartToday() {
 export function FullPlan() {
     return (
         <section id="full-plan" className={SECTION}>
-            <div className="pb-hero rounded-3xl p-7 md:p-10">
-                <h2 className="scroll-mt-6 text-3xl font-extrabold tracking-tight text-white md:text-4xl">Want the full plan?</h2>
-                <p className="mt-4 text-lg font-medium text-[#1A1A1F]">{PLAYBOOK_BLURB.text}</p>
-                <p className="mt-3 font-semibold text-[#1A1A1F]">{PLAYBOOK_BLURB.forYou}</p>
-                <p className="mt-1 font-semibold text-[#1A1A1F]">{PLAYBOOK_BLURB.notForYou}</p>
+            <div className="pb-hero rounded-sm p-7 md:p-10">
+                <h2 className="scroll-mt-24 text-3xl font-black tracking-tight text-white md:text-4xl">Want the full plan?</h2>
+                <p className="mt-4 text-lg font-medium text-black">{PLAYBOOK_BLURB.text}</p>
+                <p className="mt-3 font-semibold text-black">{PLAYBOOK_BLURB.forYou}</p>
+                <p className="mt-1 font-semibold text-black">{PLAYBOOK_BLURB.notForYou}</p>
                 <CtaLink href={PLAYBOOK_URL} location="ai_guide_playbook" variant="onOrange" large className="mt-6 w-full sm:w-auto">
                     See the Playbook
                 </CtaLink>
@@ -303,29 +303,29 @@ export function FullPlan() {
 export function SellPdfOffer() {
     return (
         <section id="sell-your-pdf" className="pb-12 md:pb-14">
-            <div className="flex flex-col gap-6 rounded-3xl border border-[#1A1A1F]/10 bg-[#FFF1E6] p-6 sm:flex-row sm:items-center md:p-8">
+            <div className="flex flex-col gap-6 rounded-sm border border-gray-100 bg-white p-6 sm:flex-row sm:items-center md:p-8">
                 <Image
                     src={SELL_PDF_COVER}
                     alt={`Cover of ${SELL_PDF_FULL_TITLE}`}
                     width={800}
                     height={800}
                     sizes="(min-width: 640px) 176px, 160px"
-                    className="size-40 shrink-0 rounded-2xl sm:size-44"
+                    className="size-40 shrink-0 rounded-sm sm:size-44"
                 />
                 <div>
-                    <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl">Sell Your PDF</h2>
-                    <p className="mt-3 text-lg text-[#1A1A1F]/90">
+                    <h2 className="text-2xl font-black tracking-tight md:text-3xl">Sell Your PDF</h2>
+                    <p className="mt-3 text-lg text-gray-600">
                         Ready to create and sell your own PDF product? A 51-page guide for Nigerian
                         creators, from picking a niche to a 30-day launch plan.
                     </p>
-                    <p className="mt-3 text-2xl font-extrabold text-[#D9540B]">{SELL_PDF_PRICE_LABEL}</p>
+                    <p className="mt-3 text-2xl font-black text-accent">{SELL_PDF_PRICE_LABEL}</p>
                     <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
                         <SellPdfBuyButton location="ai_guide_sellpdf" className="w-full sm:w-auto">
                             Get it on Selar
                         </SellPdfBuyButton>
                         <a
                             href={SELL_PDF_URL}
-                            className="text-center font-bold text-[#D9540B] underline underline-offset-4 focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#D9540B]"
+                            className="inline-flex min-h-11 items-center justify-center font-bold text-accent underline underline-offset-4 focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent"
                         >
                             Read more
                         </a>

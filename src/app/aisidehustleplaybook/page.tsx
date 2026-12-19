@@ -1,99 +1,116 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/playbook/PageShell";
-import PlaybookHero from "@/components/playbook/PlaybookHero";
-import StickyBuyBar from "@/components/playbook/StickyBuyBar";
+import EbookLanding from "@/components/ebook/EbookLanding";
 import { faqJsonLd } from "@/components/playbook/Faq";
 import {
-    AudienceSection,
+    FOR_YOU,
     FreeLessonSection,
     InsideSection,
+    NOT_FOR_YOU,
     PreviewSection,
     ProblemSection,
+    ResultsNote,
 } from "@/components/playbook/ContentSections";
+import { AuthorSection, PLAYBOOK_FAQS, PriceSection } from "@/components/playbook/CommerceSections";
 import {
-    AuthorSection,
-    FaqSection,
-    FinalCta,
-    PLAYBOOK_FAQS,
-    PriceSection,
-} from "@/components/playbook/CommerceSections";
-import {
-    BRAND_NAME,
+    COVER_IMAGE,
     OG_IMAGE_PLAYBOOK,
+    PAGE_RATIO,
     PLAYBOOK_URL,
-    PORTFOLIO_URL,
-    PRICE_AMOUNT,
-    PRICE_CURRENCY,
     PRICE_LABEL,
+    PROMPT_LESSON_URL,
     PRODUCT_NAME,
     SELAR_URL,
-    pageUrl,
+    PRICE_AMOUNT,
 } from "@/lib/playbook-config";
+import { ebookMetadata, ebookProductJsonLd } from "@/lib/seo";
+
+const HIGHLIGHTS = [
+    "46 pages",
+    "5 paths to a first client",
+    "12 copy-ready prompts",
+    "Outreach scripts",
+    "Nigeria payout guide",
+    "Scam-safety chapter",
+    "30-day plan",
+];
 
 const TITLE = `${PRODUCT_NAME}: a 46-page guide to your first AI client`;
 const DESCRIPTION =
     "Five paths to your first paying client using AI, with prompts, outreach scripts and a 30-day plan. 46-page PDF, instant download. " +
     PRICE_LABEL +
     ".";
-const CANONICAL = pageUrl(PLAYBOOK_URL);
 
-export const metadata: Metadata = {
-    metadataBase: new URL(PORTFOLIO_URL),
-    title: { absolute: TITLE },
+export const metadata: Metadata = ebookMetadata({
+    title: TITLE,
     description: DESCRIPTION,
-    alternates: { canonical: CANONICAL },
-    openGraph: {
-        type: "website",
-        url: CANONICAL,
-        title: TITLE,
-        description: DESCRIPTION,
-        siteName: BRAND_NAME,
-        images: [{ url: OG_IMAGE_PLAYBOOK, width: 1200, height: 630, alt: PRODUCT_NAME }],
-    },
-    twitter: {
-        card: "summary_large_image",
-        title: TITLE,
-        description: DESCRIPTION,
-        images: [OG_IMAGE_PLAYBOOK],
-    },
-};
+    path: PLAYBOOK_URL,
+    ogImage: OG_IMAGE_PLAYBOOK,
+    ogAlt: PRODUCT_NAME,
+});
 
-// Product + FAQ structured data. No ratings or reviews on purpose.
 const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-        {
-            "@type": "Product",
+        ebookProductJsonLd({
             name: PRODUCT_NAME,
             description: DESCRIPTION,
-            image: pageUrl(OG_IMAGE_PLAYBOOK),
-            brand: { "@type": "Brand", name: BRAND_NAME },
-            offers: {
-                "@type": "Offer",
-                url: SELAR_URL,
-                price: PRICE_AMOUNT,
-                priceCurrency: PRICE_CURRENCY,
-                availability: "https://schema.org/InStock",
-            },
-        },
+            image: OG_IMAGE_PLAYBOOK,
+            selarUrl: SELAR_URL,
+            priceAmount: PRICE_AMOUNT,
+        }),
         faqJsonLd(PLAYBOOK_FAQS),
     ],
 };
 
 export default function AiSideHustlePlaybookPage() {
     return (
-        <PageShell label="The AI Side Hustle Playbook" hasStickyBar jsonLd={jsonLd}>
-            <PlaybookHero />
-            <ProblemSection />
-            <InsideSection />
-            <PreviewSection />
-            <AudienceSection />
-            <FreeLessonSection />
-            <PriceSection />
-            <AuthorSection />
-            <FaqSection />
-            <FinalCta />
-            <StickyBuyBar />
+        <PageShell jsonLd={jsonLd}>
+            <EbookLanding
+                slug="playbook"
+                selarUrl={SELAR_URL}
+                priceLabel={PRICE_LABEL}
+                cover={{ src: COVER_IMAGE, alt: "Cover of The AI Side Hustle Playbook", ratio: PAGE_RATIO }}
+                badge="A 46-page PDF guide"
+                title={
+                    <>
+                        Turn AI into your first <span className="text-accent">paying client.</span>
+                    </>
+                }
+                promise="Five proven paths, with the prompts, scripts and checklists to do it."
+                buyLabel={`Get the Playbook, ${PRICE_LABEL}`}
+                heroNote="Instant PDF download via Selar"
+                highlights={HIGHLIGHTS}
+                secondaryCta={{ href: PROMPT_LESSON_URL, label: "Try the free prompt lesson first" }}
+                whoFor={FOR_YOU}
+                notFor={NOT_FOR_YOU}
+                faqs={PLAYBOOK_FAQS}
+                copy={{
+                    whoFor: { label: "Is this for you?", title: "This is for you if..." },
+                    notFor: { label: "Be honest with yourself", title: "This is NOT for you if..." },
+                }}
+                finalCta={{
+                    heading: "Ready to find your first client?",
+                    text: "Get the playbook and start with one path today.",
+                }}
+                slots={{
+                    afterHero: (
+                        <>
+                            <ProblemSection />
+                            <InsideSection />
+                            <PreviewSection />
+                        </>
+                    ),
+                    beforeFaq: (
+                        <>
+                            <ResultsNote />
+                            <FreeLessonSection />
+                            <PriceSection />
+                            <AuthorSection />
+                        </>
+                    ),
+                }}
+            />
         </PageShell>
     );
 }

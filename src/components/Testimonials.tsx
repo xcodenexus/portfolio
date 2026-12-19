@@ -1,8 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { getApprovedTestimonials } from "@/data/testimonials";
-import { REVEAL_VIEWPORT } from "@/lib/motion";
+import Reveal from "@/components/ui/Reveal";
+import SectionLabel from "@/components/ui/SectionLabel";
 
 /** Renders nothing at all unless at least one testimonial is approved. */
 export default function Testimonials() {
@@ -13,32 +13,31 @@ export default function Testimonials() {
 
     return (
         <div className="mt-24">
-            <div className="flex items-center gap-2 mb-6 uppercase tracking-[0.2em] font-bold text-xs text-accent">
-                <span className="text-lg">✱</span> Client Feedback
-            </div>
+            <SectionLabel>Client feedback</SectionLabel>
             <h2 className="text-3xl md:text-5xl font-black text-black leading-[1.1] tracking-tight mb-12">
                 What clients say
             </h2>
 
             <ul className={`grid grid-cols-1 gap-6 ${columns}`}>
                 {items.map((item, idx) => (
-                    <motion.li
+                    <Reveal
+                        as="li"
                         key={`${item.label}-${idx}`}
-                        initial={{ opacity: 0.35, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={REVEAL_VIEWPORT}
-                        transition={{ delay: idx * 0.1 }}
+                        delay={idx * 0.1}
                         className="bg-white rounded-sm border border-gray-100 p-10"
                     >
                         <figure className="flex h-full flex-col">
-                            <blockquote className="text-lg text-black font-medium leading-relaxed mb-8 flex-1">
-                                &ldquo;{item.quote}&rdquo;
+                            <span aria-hidden="true" className="block h-12 text-8xl font-black leading-[0.8] text-accent select-none">
+                                &ldquo;
+                            </span>
+                            <blockquote className="text-xl md:text-2xl text-black font-medium leading-relaxed mb-8 flex-1">
+                                {item.quote}
                             </blockquote>
                             <figcaption className="text-[10px] font-black uppercase tracking-[0.2em] text-accent">
                                 {item.label}
                             </figcaption>
                         </figure>
-                    </motion.li>
+                    </Reveal>
                 ))}
             </ul>
 

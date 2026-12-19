@@ -31,7 +31,7 @@ const jsonLd = {
 
 export default function HowToWriteBetterPromptsPage() {
     return (
-        <PageShell label="Free lesson" jsonLd={jsonLd}>
+        <PageShell jsonLd={jsonLd}>
             <LessonHero />
             <ProblemBlock />
             <MethodBlock />

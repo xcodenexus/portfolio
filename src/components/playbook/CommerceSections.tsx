@@ -1,6 +1,7 @@
 import { PORTFOLIO_URL, PRICE_LABEL, REFUND_TEXT } from "@/lib/playbook-config";
+import Reveal from "@/components/ui/Reveal";
 import BuyButton from "./BuyButton";
-import Faq, { type FaqItem } from "./Faq";
+import { type FaqItem } from "./Faq";
 
 const YOU_GET = [
     "The full 46-page PDF",
@@ -43,91 +44,62 @@ export const PLAYBOOK_FAQS: readonly FaqItem[] = [
     },
 ];
 
-const H2 = "text-3xl font-extrabold tracking-tight md:text-4xl";
+const H2 = "text-3xl md:text-5xl font-black leading-[1.1] tracking-tight";
 
 export function PriceSection() {
     return (
-        <section className="pb-glow px-5 py-16 md:py-24">
-            <div className="relative mx-auto max-w-xl">
-                <span className="absolute -top-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#F26A1B] px-4 py-1.5 text-sm font-extrabold text-[#1A1A1F] shadow-lg">
+        <section className="bg-white px-6 py-24 lg:px-20">
+            <Reveal className="relative mx-auto max-w-xl">
+                <span className="absolute -top-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent px-5 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-white shadow-lg shadow-accent/20">
                     Instant PDF download via Selar
                 </span>
-                <div className="rounded-3xl bg-white p-6 pt-10 text-center shadow-2xl md:p-10 md:pt-12">
-                    <h2 className={H2}>Get the Playbook</h2>
-                    <p className="mt-4 text-6xl font-extrabold text-[#D9540B]">{PRICE_LABEL}</p>
-                    <p className="mt-1 text-sm font-semibold text-[#1A1A1F]/75">One payment. No subscription.</p>
-                    <ul className="mx-auto mt-6 max-w-sm space-y-2 text-left text-[#1A1A1F]/90">
+                <div className="rounded-sm border border-gray-100 bg-[#F8F7F2] p-6 pt-12 text-center shadow-xl shadow-black/5 md:p-10 md:pt-14">
+                    <h2 className={`${H2} text-black`}>Get the Playbook</h2>
+                    <p className="mt-5 text-6xl font-black tracking-tighter text-accent">{PRICE_LABEL}</p>
+                    <p className="mt-2 text-sm font-bold text-gray-500">One payment. No subscription.</p>
+                    <ul className="mx-auto mt-8 max-w-sm space-y-3 text-left font-medium text-black">
                         {YOU_GET.map((item) => (
                             <li key={item} className="flex gap-3">
-                                <span aria-hidden="true" className="font-bold text-[#D9540B]">✓</span>
+                                <span aria-hidden="true" className="font-black text-accent">✓</span>
                                 <span>{item}</span>
                             </li>
                         ))}
                     </ul>
-                    <BuyButton location="price_box" large className="mt-8 w-full shadow-lg shadow-[#D9540B]/30">
+                    <BuyButton location="price_box" large className="mt-10 w-full">
                         Get the Playbook
                     </BuyButton>
-                    <p className="mt-4 text-sm text-[#1A1A1F]/75">Payment is handled securely by Selar.</p>
+                    <p className="mt-4 text-sm font-medium text-gray-500">Payment is handled securely by Selar.</p>
                 </div>
-            </div>
+            </Reveal>
         </section>
     );
 }
 
 export function AuthorSection() {
     return (
-        <section className="px-5 py-16 md:py-24">
-            <div className="pb-reveal mx-auto flex max-w-3xl flex-col gap-5 rounded-3xl border border-[#1A1A1F]/10 bg-[#FFF1E6] p-6 md:flex-row md:items-center md:p-10">
+        <section className="bg-[#F8F7F2] px-6 py-24 lg:px-20">
+            <Reveal className="mx-auto flex max-w-3xl flex-col gap-6 rounded-sm border border-gray-100 bg-white p-8 md:flex-row md:items-center md:p-10">
                 <span
                     aria-hidden="true"
-                    className="grid size-16 shrink-0 place-items-center rounded-2xl bg-[#1A1A1F] text-xl font-extrabold text-[#F26A1B]"
+                    className="grid size-16 shrink-0 place-items-center rounded-full bg-black text-xl font-black text-accent"
                 >
                     XN
                 </span>
                 <div>
-                    <h2 className={H2}>About the author</h2>
-                    <p className="mt-2 font-bold text-[#D9540B]">XcodeNexus: Build. Secure. Scale.</p>
-                    <p className="mt-3 text-lg text-[#1A1A1F]/85">
+                    <h2 className="text-3xl font-black leading-[1.1] tracking-tight text-black md:text-4xl">About the author</h2>
+                    <p className="mt-3 font-black text-accent">XcodeNexus: Build. Secure. Scale.</p>
+                    <p className="mt-3 text-lg font-medium leading-relaxed text-gray-500">
                         I&apos;m a solo full-stack developer with a cybersecurity background. I build
                         websites and web apps for clients.
                     </p>
                     <a
                         href={PORTFOLIO_URL}
-                        className="mt-4 inline-block font-bold text-[#D9540B] underline underline-offset-4 focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#D9540B]"
+                        className="mt-5 inline-flex min-h-11 items-center text-[10px] font-black uppercase tracking-[0.2em] text-black underline decoration-accent decoration-2 underline-offset-8 hover:text-accent focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent"
                     >
                         See my portfolio
                     </a>
                 </div>
-            </div>
-        </section>
-    );
-}
-
-export function FaqSection() {
-    return (
-        <section className="bg-[#FFF1E6] px-5 py-16 md:py-24">
-            <div className="mx-auto max-w-3xl">
-                <h2 className={`${H2} mb-8`}>Questions, answered</h2>
-                <Faq items={PLAYBOOK_FAQS} />
-            </div>
-        </section>
-    );
-}
-
-export function FinalCta() {
-    return (
-        <section className="pb-hero px-5 py-20 text-center md:py-28">
-            <div className="mx-auto max-w-2xl">
-                <h2 className="text-3xl font-extrabold tracking-tight text-white md:text-5xl">
-                    Ready to find your first client?
-                </h2>
-                <p className="mt-4 text-lg font-medium text-[#1A1A1F]">
-                    Get the playbook and start with one path today.
-                </p>
-                <BuyButton location="final_cta" variant="onOrange" large className="mt-8 w-full shadow-xl shadow-black/20 sm:w-auto">
-                    Get the Playbook, {PRICE_LABEL}
-                </BuyButton>
-            </div>
+            </Reveal>
         </section>
     );
 }

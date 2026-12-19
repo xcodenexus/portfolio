@@ -115,7 +115,7 @@ export function buildPrompt(fields: Fields, checks: Checks): string {
 }
 
 const FIELD_CLASSES =
-    "w-full rounded-xl border-2 border-[#EBDDD2] bg-white px-3 py-3 text-base text-[#1A1A1F] placeholder:text-[#5B5B66]/70 focus-visible:border-[#D9540B] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1F]";
+    "w-full rounded-sm border-2 border-gray-100 bg-white px-3 py-3 text-base text-black placeholder:text-gray-400 focus-visible:border-accent focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black";
 
 export default function PromptBuilder() {
     const [fields, setFields] = useState<Fields>(EXAMPLES.salon.fields);
@@ -181,14 +181,14 @@ export default function PromptBuilder() {
     }
 
     return (
-        <div className="rounded-3xl border border-[#EBDDD2] bg-white p-5 shadow-[0_10px_40px_rgba(26,26,31,0.08)] md:p-8">
+        <div className="rounded-sm border border-gray-100 bg-white p-5 shadow-[0_10px_40px_rgba(26,26,31,0.08)] md:p-8">
             <div role="group" aria-label="Examples" className="mb-4 flex flex-wrap gap-2">
                 {(Object.keys(EXAMPLES) as ExampleKey[]).map((key) => (
                     <button
                         key={key}
                         type="button"
                         onClick={() => applyPreset(key)}
-                        className="rounded-full bg-[#FFF1E6] px-4 py-2 text-sm font-bold text-[#D9540B] transition-colors hover:bg-[#FFE2CC] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1F]"
+                        className="min-h-11 rounded-full bg-[#F8F7F2] px-4 py-2 text-sm font-bold text-accent transition-colors hover:bg-white focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black"
                     >
                         {EXAMPLES[key].label}
                     </button>
@@ -196,7 +196,7 @@ export default function PromptBuilder() {
                 <button
                     type="button"
                     onClick={() => applyPreset("clear")}
-                    className="rounded-full border-2 border-[#EBDDD2] px-4 py-2 text-sm font-bold text-[#1A1A1F] transition-colors hover:bg-[#FFF8F2] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1F]"
+                    className="min-h-11 rounded-full border-2 border-gray-100 px-4 py-2 text-sm font-bold text-black transition-colors hover:bg-[#F8F7F2] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black"
                 >
                     Clear
                 </button>
@@ -205,7 +205,7 @@ export default function PromptBuilder() {
             {FIELD_META.map((meta) => (
                 <div key={meta.key} className="mt-4">
                     <label htmlFor={`f-${meta.key}`} className="mb-1 block text-sm font-bold">
-                        {meta.label} <small className="font-medium text-[#5B5B66]">{meta.hint}</small>
+                        {meta.label} <small className="font-medium text-gray-500">{meta.hint}</small>
                     </label>
                     {meta.multiline ? (
                         <textarea
@@ -238,7 +238,7 @@ export default function PromptBuilder() {
                                 type="checkbox"
                                 checked={checks[option.key]}
                                 onChange={(event) => updateCheck(option.key, event.target.checked)}
-                                className="mt-1 size-[18px] shrink-0 accent-[#F26A1B] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1F]"
+                                className="mt-1 size-[18px] shrink-0 accent-[#FF5C00] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black"
                             />
                             {option.label}
                         </label>
@@ -250,18 +250,18 @@ export default function PromptBuilder() {
                 {[1, 2, 3, 4].map((step) => (
                     <i
                         key={step}
-                        className={`h-2 flex-1 rounded-full transition-colors ${step <= filledCount ? "bg-[#F26A1B]" : "bg-[#EBDDD2]"}`}
+                        className={`h-2 flex-1 rounded-full transition-colors ${step <= filledCount ? "bg-accent" : "bg-gray-200"}`}
                     />
                 ))}
             </div>
-            <p role="status" aria-live="polite" className="mb-3 mt-1.5 min-h-[22px] text-sm font-semibold text-[#5B5B66]">
+            <p role="status" aria-live="polite" className="mb-3 mt-1.5 min-h-[22px] text-sm font-semibold text-gray-500">
                 {TIPS[filledCount]}
             </p>
 
             <div
                 role="region"
                 aria-label="Your finished prompt"
-                className={`min-h-[120px] whitespace-pre-wrap break-words rounded-xl bg-[#1A1A1F] p-4 text-[14.5px] leading-relaxed ${
+                className={`min-h-[120px] whitespace-pre-wrap break-words rounded-sm bg-black p-4 text-[14.5px] leading-relaxed ${
                     isEmpty ? "text-[#B4B4BF]" : "text-[#F4F1EE]"
                 }`}
             >
@@ -272,11 +272,11 @@ export default function PromptBuilder() {
                 <button
                     type="button"
                     onClick={handleCopy}
-                    className="rounded-full bg-[#D9540B] px-6 py-3 font-bold text-white transition-colors hover:bg-[#B94509] focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#1A1A1F]"
+                    className="rounded-full bg-accent px-6 py-3 font-bold text-white transition-colors hover:bg-black focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-black"
                 >
                     Copy prompt
                 </button>
-                <span role="status" aria-live="polite" className="text-sm font-bold text-[#D9540B]">
+                <span role="status" aria-live="polite" className="text-sm font-bold text-accent">
                     {copyMessage}
                 </span>
             </div>

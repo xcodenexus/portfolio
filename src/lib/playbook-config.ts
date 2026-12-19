@@ -10,8 +10,8 @@ export const PRICE_AMOUNT = "8500";
 export const PRICE_CURRENCY = "NGN";
 
 export const WHATSAPP_URL = "https://wa.me/2349033211222";
-/** Canonical host. The apex domain (xcodenexus.com) redirects here, so use www everywhere. */
-export const PORTFOLIO_URL = "https://www.xcodenexus.com";
+/** Canonical host. Use this everywhere instead of typing the domain. */
+export const PORTFOLIO_URL = "https://www.xcodenexus.com.ng";
 /** The contact form section on the portfolio homepage. */
 export const CONTACT_URL = `${PORTFOLIO_URL}/#contact`;
 /** WhatsApp chat with a pre-filled message, used on the /ai page. */
@@ -23,6 +23,7 @@ export const PLAYBOOK_URL = "/aisidehustleplaybook";
 export const PROMPT_LESSON_URL = "/how-to-write-better-prompts";
 export const AI_GUIDE_URL = "/ai";
 export const SELL_PDF_URL = "/sell-your-pdf";
+export const BUILD_WEBSITES_URL = "/build-websites-with-ai";
 
 /** ISO date. Shown as "Last updated" and used for Article dateModified. */
 export const LAST_UPDATED = "2026-11-18";
@@ -50,6 +51,17 @@ export const SELL_PDF_PRICE_AMOUNT = "8500";
 export const SELL_PDF_PAGES = 51;
 export const SELL_PDF_COVER = "/sell-your-pdf/cover.webp"; // 800x800
 export const SELL_PDF_OG_IMAGE = "/sell-your-pdf/og.jpg"; // 1200x630
+
+/** "Build Websites with AI" is a third book, with its own Selar link and assets. */
+export const BUILD_WEBSITES_SELAR_URL = "https://selar.com/9417i7u282";
+export const BUILD_WEBSITES_NAME = "Build Websites with AI";
+export const BUILD_WEBSITES_FULL_TITLE = "Build Websites with AI: The Absolute Beginner's Guide";
+export const BUILD_WEBSITES_PRICE_LABEL = "₦5,000";
+/** Numeric price for structured data. Keep in sync with BUILD_WEBSITES_PRICE_LABEL. */
+export const BUILD_WEBSITES_PRICE_AMOUNT = "5000";
+export const BUILD_WEBSITES_PAGES = 41;
+export const BUILD_WEBSITES_COVER = "/build-websites-with-ai/cover.webp"; // 800x1131 (A4)
+export const BUILD_WEBSITES_OG_IMAGE = "/build-websites-with-ai/og.jpg"; // 1200x630
 
 /** Aspect ratio of the PDF pages (A5-style), used to avoid layout shift. */
 export const PAGE_RATIO = "420 / 595";

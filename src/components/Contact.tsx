@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import Reveal from "@/components/ui/Reveal";
+import SectionLabel from "@/components/ui/SectionLabel";
 import { Mail, MapPin, Send, CheckCircle } from "lucide-react";
-import { REVEAL_VIEWPORT } from "@/lib/motion";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -41,12 +42,10 @@ export default function Contact() {
 
                     {/* Left: Contact Info */}
                     <div>
-                        <div className="flex items-center gap-2 mb-8 uppercase tracking-[0.2em] font-bold text-xs text-accent">
-                            <span className="text-lg">✱</span> Get In Touch
-                        </div>
-                        <h2 className="text-5xl md:text-6xl font-black text-black mb-10 leading-[1.1] tracking-tight">Let's Work Together</h2>
+                        <SectionLabel className="mb-8">Get in touch</SectionLabel>
+                        <h2 className="text-5xl md:text-6xl font-black text-black mb-10 leading-[1.1] tracking-tight">Let&apos;s work together</h2>
                         <p className="text-gray-500 text-lg mb-16 max-w-md leading-relaxed font-medium">
-                            Have a project in mind? Reach out and let's build something amazing together. I'm always open to discussing new opportunities.
+                            Tell me what you need and I&apos;ll reply within 24 hours.
                         </p>
 
                         <div className="space-y-12">
@@ -55,7 +54,7 @@ export default function Contact() {
                                     <Mail size={24} />
                                 </div>
                                 <div className="min-w-0">
-                                    <p className="text-[10px] font-black text-gray-400 border-b border-gray-100 pb-2 uppercase tracking-[0.2em] mb-3">Email Me</p>
+                                    <p className="text-[10px] font-black text-gray-400 border-b border-gray-100 pb-2 uppercase tracking-[0.2em] mb-3">Email me</p>
                                     <p className="text-2xl font-black tracking-tight break-words">xcodenexus@gmail.com</p>
                                 </div>
                             </div>
@@ -72,12 +71,7 @@ export default function Contact() {
                     </div>
 
                     {/* Right: Contact Form */}
-                    <motion.div
-                        initial={{ opacity: 0.35, x: 30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={REVEAL_VIEWPORT}
-                        className="bg-[#F8F7F2] p-12 rounded-sm"
-                    >
+                    <Reveal className="bg-[#F8F7F2] p-6 sm:p-12 rounded-sm">
                         {status === "success" ? (
                             <motion.div
                                 initial={{ opacity: 0, y: 20 }}
@@ -87,13 +81,13 @@ export default function Contact() {
                                 <div className="w-20 h-20 rounded-full bg-accent/10 flex items-center justify-center text-accent">
                                     <CheckCircle size={40} />
                                 </div>
-                                <h3 className="text-3xl font-black text-black tracking-tight">Message Sent!</h3>
+                                <h3 className="text-3xl font-black text-black tracking-tight">Message sent!</h3>
                                 <p className="text-gray-500 font-medium max-w-xs leading-relaxed">
                                     Thanks for reaching out. I'll get back to you as soon as possible.
                                 </p>
                                 <button
                                     onClick={() => setStatus("idle")}
-                                    className="text-[10px] font-black uppercase tracking-[0.2em] text-accent hover:text-black transition-colors mt-4"
+                                    className="min-h-11 text-[10px] font-black uppercase tracking-[0.2em] text-accent hover:text-black transition-colors mt-4"
                                 >
                                     Send Another Message
                                 </button>
@@ -164,7 +158,7 @@ export default function Contact() {
                                 </motion.button>
                             </form>
                         )}
-                    </motion.div>
+                    </Reveal>
 
                 </div>
             </div>

@@ -1,6 +1,5 @@
 import PageShell from "@/components/playbook/PageShell";
 import { ClosingBlock, HeroCtas, SellPdfStrip } from "@/components/ai/AuthorCtas";
-import StickyContactBar, { AI_HERO_ID } from "@/components/ai/StickyContactBar";
 import Faq, { faqJsonLd } from "@/components/playbook/Faq";
 import {
     AuthorExample,
@@ -49,24 +48,26 @@ const updatedLabel = new Date(LAST_UPDATED).toLocaleDateString("en-GB", {
 
 export default function AiGuidePage() {
     return (
-        <PageShell label="AI guide" hasStickyBar showAuthorCtas jsonLd={jsonLd}>
-            <header id={AI_HERO_ID} className="pb-hero pb-slant px-5 pt-14 text-white md:pt-20">
-                <div className="mx-auto max-w-5xl">
-                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1A1A1F]">
+        <PageShell jsonLd={jsonLd}>
+            <header className="relative overflow-hidden bg-[#F8F7F2] px-6 pb-12 pt-36 lg:px-20 lg:pt-44">
+                <div aria-hidden="true" className="absolute -right-24 -top-24 size-[28rem] rounded-full bg-accent/10" />
+                <div className="relative mx-auto max-w-[1400px]">
+                    <p className="mb-8 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
+                        <span aria-hidden="true" className="text-lg leading-none text-accent">✱</span>
                         The beginner&apos;s guide
                     </p>
-                    <h1 className="mt-3 text-5xl font-extrabold leading-[1.05] tracking-tight md:text-7xl">
+                    <h1 className="max-w-4xl text-[2.5rem] font-black leading-[1.1] tracking-tight text-black sm:text-5xl md:text-6xl lg:text-[4.25rem]">
                         {GUIDE_TITLE}
                     </h1>
-                    <p className="mt-5 max-w-xl text-lg font-medium text-[#1A1A1F] md:text-2xl">
+                    <p className="mt-8 max-w-2xl text-base font-medium leading-relaxed text-gray-500 md:text-lg">
                         {GUIDE_SUBHEAD}
                     </p>
                     <HeroCtas />
                 </div>
             </header>
 
-            <div className="mx-auto max-w-5xl px-5">
-                <p className="-mt-2 flex flex-wrap gap-x-4 gap-y-1 py-5 text-sm font-semibold text-[#1A1A1F]/75">
+            <div className="mx-auto max-w-[1400px] px-6 lg:px-20">
+                <p className="flex flex-wrap gap-x-4 gap-y-1 py-5 text-sm font-semibold text-gray-500">
                     <span>
                         Last updated: <time dateTime={LAST_UPDATED}>{updatedLabel}</time>
                     </span>
@@ -90,7 +91,7 @@ export default function AiGuidePage() {
                         <FullPlan />
                         <SellPdfOffer />
                         <section id="faq" className="py-12 md:py-14">
-                            <h2 className="scroll-mt-6 mb-6 text-3xl font-extrabold tracking-tight md:text-4xl">
+                            <h2 className="scroll-mt-24 mb-6 text-3xl font-extrabold tracking-tight md:text-4xl">
                                 Questions
                             </h2>
                             <Faq items={AI_FAQS} />
@@ -99,7 +100,6 @@ export default function AiGuidePage() {
                     </article>
                 </div>
             </div>
-            <StickyContactBar />
         </PageShell>
     );
 }

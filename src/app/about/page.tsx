@@ -1,10 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import XIcon from "@/components/XIcon";
 
 const focusAreas = [
     {
@@ -27,7 +26,7 @@ const focusAreas = [
 
 const socials = [
     { Icon: Mail, href: "mailto:xcodenexus@gmail.com", label: "xcodenexus@gmail.com" },
-    { Icon: Twitter, href: "https://x.com/xcodenexus", label: "@xcodenexus" },
+    { Icon: XIcon, href: "https://x.com/xcodenexus", label: "@xcodenexus" },
     { Icon: WhatsAppIcon, href: "https://wa.me/2349033211222", label: "+234 903 321 1222" },
     { Icon: Github, href: "https://github.com/xcodenexus", label: "github.com/xcodenexus" },
     { Icon: Linkedin, href: "https://www.linkedin.com/in/olakanlajohn/", label: "Olakanla Olayide" },
@@ -36,8 +35,7 @@ const socials = [
 export default function AboutPage() {
     return (
         <>
-            <Navbar />
-            <main className="cursor-default">
+            <main className="cursor-default overflow-x-clip">
 
                 {/* Intro */}
                 <section className="relative min-h-[70vh] flex items-center pt-40 pb-24 px-6 lg:px-20 bg-[#F8F7F2] overflow-hidden">
@@ -313,7 +311,6 @@ export default function AboutPage() {
                 </section>
 
             </main>
-            <Footer />
         </>
     );
 }

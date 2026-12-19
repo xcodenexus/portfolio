@@ -33,20 +33,20 @@ const EXERCISE = [
     "Keep the version that worked. Save it as a template you can reuse.",
 ];
 
-const H2 = "text-3xl font-extrabold tracking-tight md:text-4xl";
+const H2 = "text-3xl font-black tracking-tight md:text-4xl";
 const H3 = "text-lg font-bold";
-const EYEBROW = "mb-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#D9540B]";
+const EYEBROW = "mb-2 text-xs font-black uppercase tracking-[0.2em] text-accent";
 const WRAP = "mx-auto w-full max-w-3xl px-5";
 
 function BeforeAfter({ weak, strong }: { weak: string; strong: string }) {
     return (
         <div className="my-5 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl border border-[#EBDDD2] bg-[#F6F3EF] p-4 text-[15.5px]">
-                <span className="mb-1.5 block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#5B5B66]">Weak prompt</span>
+            <div className="rounded-sm border border-gray-100 bg-white p-4 text-[15.5px]">
+                <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.2em] text-gray-500">Weak prompt</span>
                 <p>{weak}</p>
             </div>
-            <div className="rounded-2xl border-l-[5px] border-[#F26A1B] bg-[#FFF1E6] p-4 text-[15.5px]">
-                <span className="mb-1.5 block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#D9540B]">Strong prompt</span>
+            <div className="rounded-sm border-l-[5px] border-accent bg-[#F8F7F2] p-4 text-[15.5px]">
+                <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.2em] text-accent">Strong prompt</span>
                 <p>{strong}</p>
             </div>
         </div>
@@ -55,21 +55,24 @@ function BeforeAfter({ weak, strong }: { weak: string; strong: string }) {
 
 export function LessonHero() {
     return (
-        <header className="pb-hero pb-slant px-5 pt-14 text-white">
-            <div className="mx-auto max-w-3xl">
-                <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1A1A1F]">
+        <header className="relative overflow-hidden bg-[#F8F7F2] px-6 pb-16 pt-36 lg:px-20 lg:pt-44">
+            <div aria-hidden="true" className="absolute -right-24 -top-24 size-[28rem] rounded-full bg-accent/10" />
+            <div className="relative mx-auto max-w-[1400px]">
+                <p className="mb-8 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
+                    <span aria-hidden="true" className="text-lg leading-none text-accent">✱</span>
                     Free lesson · 10 minutes · no signup
                 </p>
-                <h1 className="mt-3 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
-                    How to write AI prompts that actually work
+                <h1 className="max-w-4xl text-[2.5rem] font-black leading-[1.1] tracking-tight text-black sm:text-5xl md:text-6xl lg:text-[4.25rem]">
+                    How to write AI prompts that <span className="text-accent">actually work</span>
                 </h1>
-                <p className="mt-5 max-w-xl text-lg font-medium text-[#1A1A1F] md:text-xl">
+                <p className="mt-8 max-w-2xl text-base font-medium leading-relaxed text-gray-500 md:text-lg">
                     Most people get weak answers from AI because they ask weak questions. Learn
                     one simple method, then practise it with the builder below.
                 </p>
-                <ul className="mt-6 flex flex-wrap gap-2">
+                <ul className="mt-8 flex flex-wrap gap-3">
                     {["The R-C-T-F method", "Live prompt builder", "3 real examples"].map((chip) => (
-                        <li key={chip} className="rounded-full border border-white/50 bg-white/20 px-3 py-1 text-sm font-semibold text-[#1A1A1F]">
+                        <li key={chip} className="flex items-center gap-2 rounded-full border border-gray-100 bg-white px-4 py-2 text-xs font-black text-black">
+                            <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
                             {chip}
                         </li>
                     ))}
@@ -104,7 +107,7 @@ export function ProblemBlock() {
 
 export function MethodBlock() {
     return (
-        <section className="bg-[#FFF8F2] py-12 md:py-16">
+        <section className="bg-white py-12 md:py-16">
             <div className="mx-auto w-full max-w-4xl px-5">
                 <p className={EYEBROW}>The method</p>
                 <h2 className={H2}>R-C-T-F: four parts of a good prompt</h2>
@@ -114,12 +117,12 @@ export function MethodBlock() {
                 </p>
                 <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     {RCTF.map((card) => (
-                        <li key={card.letter} className="pb-card rounded-2xl border border-[#EBDDD2] bg-white p-4">
-                            <span className="mb-3 grid size-9 place-items-center rounded-full bg-[#F26A1B] font-extrabold text-[#1A1A1F]">
+                        <li key={card.letter} className="pb-card rounded-sm border border-gray-100 bg-white p-4">
+                            <span className="mb-3 grid size-9 place-items-center rounded-full bg-accent font-black text-black">
                                 {card.letter}
                             </span>
                             <h3 className={H3}>{card.title}</h3>
-                            <p className="mt-1 text-[15px] text-[#5B5B66]">{card.text}</p>
+                            <p className="mt-1 text-[15px] text-gray-500">{card.text}</p>
                         </li>
                     ))}
                 </ul>
@@ -146,7 +149,7 @@ export function BuilderBlock() {
 
 export function ExamplesBlock() {
     return (
-        <section className="bg-[#FFF8F2] py-12 md:py-16">
+        <section className="bg-white py-12 md:py-16">
             <div className={WRAP}>
                 <p className={EYEBROW}>Examples</p>
                 <h2 className={H2}>Two more before-and-afters</h2>
@@ -187,8 +190,8 @@ export function HabitsBlock() {
                     weaknesses in its own work.
                 </p>
 
-                <div className="my-5 rounded-2xl bg-[#1A1A1F] p-5 text-white">
-                    <span className="mb-1.5 block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#FF9B5E]">
+                <div className="my-5 rounded-sm bg-black p-5 text-white">
+                    <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.2em] text-accent">
                         Copy this follow-up
                     </span>
                     <p>
@@ -198,8 +201,8 @@ export function HabitsBlock() {
                     </p>
                 </div>
 
-                <div className="rounded-2xl bg-[#FFF1E6] p-5">
-                    <span className="mb-1.5 block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#D9540B]">
+                <div className="rounded-sm bg-[#F8F7F2] p-5">
+                    <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.2em] text-accent">
                         Protect private information
                     </span>
                     <p>
@@ -215,14 +218,14 @@ export function HabitsBlock() {
 
 export function ExerciseBlock() {
     return (
-        <section className="bg-[#FFF8F2] py-12 md:py-16">
+        <section className="bg-white py-12 md:py-16">
             <div className={WRAP}>
                 <p className={EYEBROW}>Your 5-minute exercise</p>
                 <h2 className={H2}>Do this today</h2>
                 <ol className="mt-5 space-y-3">
                     {EXERCISE.map((step, index) => (
                         <li key={step} className="flex gap-4">
-                            <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-[#F26A1B] text-sm font-extrabold text-[#1A1A1F]">
+                            <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-sm font-black text-black">
                                 {index + 1}
                             </span>
                             <span>{step}</span>
@@ -239,16 +242,16 @@ export function LessonCtaAndFaq() {
     return (
         <section className="py-12 md:py-16">
             <div className={WRAP}>
-                <div className="pb-hero rounded-3xl p-7 text-white md:p-10">
-                    <h2 className="text-3xl font-extrabold tracking-tight">Ready to turn this skill into income?</h2>
-                    <p className="mt-3 text-lg font-medium text-[#1A1A1F]">
+                <div className="pb-hero rounded-sm p-7 text-white md:p-10">
+                    <h2 className="text-3xl font-black tracking-tight">Ready to turn this skill into income?</h2>
+                    <p className="mt-3 text-lg font-medium text-black">
                         The AI Side Hustle Playbook shows you five paths to your first paying
                         client, with prompts, scripts and a 30-day plan.
                     </p>
                     <CtaLink href={PLAYBOOK_URL} location="lesson_cta" variant="onOrange" large className="mt-6 w-full sm:w-auto">
                         See the Playbook
                     </CtaLink>
-                    <p className="mt-4 text-sm font-medium text-[#1A1A1F]">
+                    <p className="mt-4 text-sm font-medium text-black">
                         Free to read. No income promises: results depend on your effort and market.
                     </p>
                 </div>
@@ -259,7 +262,7 @@ export function LessonCtaAndFaq() {
                     </CtaLink>
                 </p>
 
-                <h2 className="mb-5 mt-12 text-2xl font-extrabold tracking-tight">Quick questions</h2>
+                <h2 className="mb-5 mt-12 text-2xl font-black tracking-tight">Quick questions</h2>
                 <Faq items={LESSON_FAQS} />
             </div>
         </section>

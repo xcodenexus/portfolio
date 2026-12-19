@@ -5,6 +5,8 @@ import {
     PREVIEW_IMAGES,
     PROMPT_LESSON_URL,
 } from "@/lib/playbook-config";
+import Reveal from "@/components/ui/Reveal";
+import SectionLabel from "@/components/ui/SectionLabel";
 import CtaLink from "./CtaLink";
 
 const PATHS = [
@@ -29,31 +31,30 @@ const MISSING = [
     { n: "3", label: "A first client", note: "A real person who pays you for it." },
 ];
 
-const FOR_YOU = [
+export const FOR_YOU = [
     "You are a beginner who wants clear, practical steps.",
     "You have a phone or laptop and an internet connection.",
     "You are ready to put in the hours, even small ones each day.",
     "You are comfortable messaging business owners to offer your help.",
 ];
 
-const NOT_FOR_YOU = [
+export const NOT_FOR_YOU = [
     "You want money overnight. This is not a get-rich-quick scheme.",
     "You want a guaranteed income. No one can promise that, and we don't.",
     "You are not willing to reach out to people or do the work.",
     "You want an advanced coding course.",
 ];
 
-const H2 = "text-3xl font-extrabold tracking-tight md:text-4xl";
-const CONTAINER = "mx-auto w-full max-w-5xl";
-const EYEBROW = "text-sm font-bold uppercase tracking-[0.18em] text-[#D9540B]";
+const H2 = "text-3xl md:text-5xl font-black leading-[1.1] tracking-tight";
+const CONTAINER = "mx-auto w-full max-w-[1400px]";
 
 export function ProblemSection() {
     return (
-        <section className="pb-dark px-5 py-16 text-white md:py-24">
+        <section className="pb-dark px-6 py-24 text-white lg:px-20">
             <div className={CONTAINER}>
-                <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#F26A1B]">The honest problem</p>
-                <h2 className={`${H2} mt-3 max-w-2xl`}>Tools are not your problem.</h2>
-                <div className="mt-6 max-w-2xl space-y-4 text-lg text-white/85">
+                <SectionLabel>The honest problem</SectionLabel>
+                <h2 className={`${H2} max-w-2xl`}>Tools are not your problem.</h2>
+                <div className="mt-6 max-w-2xl space-y-4 text-lg font-medium text-gray-400">
                     <p>Most &quot;make money with AI&quot; guides give you a list of tools.</p>
                     <p>
                         But beginners don&apos;t fail for lack of tools. They fail for lack of an
@@ -61,18 +62,16 @@ export function ProblemSection() {
                     </p>
                 </div>
 
-                <ol className="mt-10 grid gap-4 md:grid-cols-3">
-                    {MISSING.map((item) => (
-                        <li key={item.n} className="pb-reveal rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
-                            <span className="grid size-10 place-items-center rounded-full bg-[#F26A1B] font-extrabold text-[#1A1A1F]">
-                                {item.n}
-                            </span>
-                            <p className="mt-4 text-xl font-bold">{item.label}</p>
-                            <p className="mt-1 text-white/75">{item.note}</p>
-                        </li>
+                <ol className="mt-12 grid gap-4 md:grid-cols-3">
+                    {MISSING.map((item, idx) => (
+                        <Reveal as="li" key={item.n} delay={idx * 0.1} className="rounded-sm border border-gray-800 bg-white/5 p-8">
+                            <span className="text-5xl font-black leading-none tracking-tighter text-accent">{item.n}</span>
+                            <p className="mt-5 text-xl font-black tracking-tight">{item.label}</p>
+                            <p className="mt-2 font-medium text-gray-400">{item.note}</p>
+                        </Reveal>
                     ))}
                 </ol>
-                <p className="mt-8 max-w-2xl text-lg text-white/85">
+                <p className="mt-10 max-w-2xl text-lg font-medium text-gray-300">
                     This playbook starts there. You get a clear offer to sell, a way to build
                     proof of your work, and scripts to reach your first client.
                 </p>
@@ -83,35 +82,42 @@ export function ProblemSection() {
 
 export function InsideSection() {
     return (
-        <section className="bg-[#FFF1E6] px-5 py-16 md:py-24">
+        <section className="bg-white px-6 py-24 lg:px-20">
             <div className={CONTAINER}>
-                <p className={EYEBROW}>What&apos;s inside</p>
-                <h2 className={`${H2} mt-3`}>Five paths. Pick the one that fits you.</h2>
+                <Reveal className="mb-12 max-w-2xl">
+                    <SectionLabel>What&apos;s inside</SectionLabel>
+                    <h2 className={`${H2} text-black`}>Five paths. Pick the one that fits you.</h2>
+                </Reveal>
 
-                <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {PATHS.map((path) => (
-                        <li key={path.id} className="pb-card pb-reveal relative overflow-hidden rounded-2xl bg-white p-6 shadow-sm">
+                <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {PATHS.map((path, idx) => (
+                        <Reveal
+                            as="li"
+                            key={path.id}
+                            delay={(idx % 3) * 0.1}
+                            className="pb-card relative overflow-hidden rounded-sm border border-gray-100 bg-[#F8F7F2] p-8"
+                        >
                             <span aria-hidden="true" className="pb-letter">{path.id}</span>
-                            <p className={EYEBROW}>Path {path.id}</p>
-                            <h3 className="mt-2 text-xl font-bold">{path.title}</h3>
-                            <p className="mt-2 text-[#1A1A1F]/85">{path.promise}</p>
-                        </li>
+                            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent">Path {path.id}</p>
+                            <h3 className="mt-3 text-xl font-black tracking-tight text-black">{path.title}</h3>
+                            <p className="mt-3 font-medium leading-relaxed text-gray-500">{path.promise}</p>
+                        </Reveal>
                     ))}
-                    <li className="pb-reveal flex items-center rounded-2xl bg-[#F26A1B] p-6 text-[#1A1A1F]">
-                        <p className="text-xl font-extrabold leading-snug">
+                    <Reveal as="li" delay={0.2} className="flex items-center rounded-sm bg-accent p-8 text-white">
+                        <p className="text-xl font-black leading-snug tracking-tight">
                             Start with one path, not all five.
                         </p>
-                    </li>
+                    </Reveal>
                 </ul>
 
-                <h3 className="mt-14 text-xl font-bold">Plus these extras</h3>
-                <ul className="mt-4 flex flex-wrap gap-3">
+                <h3 className="mt-16 text-2xl font-black tracking-tight text-black">Plus these extras</h3>
+                <ul className="mt-5 flex flex-wrap gap-3">
                     {EXTRAS.map((extra) => (
                         <li
                             key={extra}
-                            className="flex items-center gap-2 rounded-full border-2 border-[#D9540B] bg-white px-4 py-2 font-semibold"
+                            className="flex items-center gap-2 rounded-full border border-gray-200 bg-[#F8F7F2] px-5 py-2.5 text-sm font-bold text-black"
                         >
-                            <span aria-hidden="true" className="size-2 rounded-full bg-[#F26A1B]" />
+                            <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
                             {extra}
                         </li>
                     ))}
@@ -123,22 +129,22 @@ export function InsideSection() {
 
 export function PreviewSection() {
     return (
-        <section className="px-5 py-16 md:py-24">
+        <section className="bg-[#F8F7F2] px-6 py-24 lg:px-20">
             <div className={CONTAINER}>
-                <p className={EYEBROW}>A look inside</p>
-                <h2 className={`${H2} mt-3`}>Real pages from the book</h2>
-                <p className="mt-3 text-lg text-[#1A1A1F]/85">Swipe to see them.</p>
+                <SectionLabel>A look inside</SectionLabel>
+                <h2 className={`${H2} text-black`}>Real pages from the book</h2>
+                <p className="mt-4 text-lg font-medium text-gray-500">Swipe to see them.</p>
             </div>
             <div
                 role="region"
                 aria-label="Sample pages from the ebook"
                 tabIndex={0}
-                className={`${CONTAINER} mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 pb-6 focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#D9540B]`}
+                className={`${CONTAINER} mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-1 pb-6 focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent`}
             >
                 {PREVIEW_IMAGES.map((image) => (
                     <figure key={image.src} className="w-56 shrink-0 snap-center md:w-64">
                         <div
-                            className="pb-card relative overflow-hidden rounded-xl border border-[#1A1A1F]/10 bg-[#FFF1E6] shadow-lg"
+                            className="pb-card relative overflow-hidden rounded-sm border border-gray-100 bg-white shadow-lg shadow-black/5"
                             style={{ aspectRatio: PAGE_RATIO }}
                         >
                             <Image
@@ -150,7 +156,7 @@ export function PreviewSection() {
                                 className="object-cover"
                             />
                         </div>
-                        <figcaption className="mt-3 text-center text-sm font-bold text-[#D9540B]">
+                        <figcaption className="mt-3 text-center text-[10px] font-black uppercase tracking-[0.2em] text-accent">
                             {image.label}
                         </figcaption>
                     </figure>
@@ -160,55 +166,27 @@ export function PreviewSection() {
     );
 }
 
-export function AudienceSection() {
+export function ResultsNote() {
     return (
-        <section className="bg-[#FFF1E6] px-5 py-16 md:py-24">
-            <div className={CONTAINER}>
-                <p className={EYEBROW}>Be honest with yourself</p>
-                <h2 className={`${H2} mt-3`}>Is this for you?</h2>
-                <div className="mt-10 grid gap-5 md:grid-cols-2">
-                    <div className="pb-reveal rounded-2xl border-t-8 border-[#F26A1B] bg-white p-6 shadow-sm">
-                        <h3 className="text-xl font-bold">This is for you if...</h3>
-                        <ul className="mt-4 space-y-3 text-[#1A1A1F]/90">
-                            {FOR_YOU.map((item) => (
-                                <li key={item} className="flex gap-3">
-                                    <span aria-hidden="true" className="font-bold text-[#D9540B]">✓</span>
-                                    <span><span className="sr-only">Yes: </span>{item}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                    <div className="pb-reveal rounded-2xl border-t-8 border-[#1A1A1F] bg-white p-6 shadow-sm">
-                        <h3 className="text-xl font-bold">This is NOT for you if...</h3>
-                        <ul className="mt-4 space-y-3 text-[#1A1A1F]/90">
-                            {NOT_FOR_YOU.map((item) => (
-                                <li key={item} className="flex gap-3">
-                                    <span aria-hidden="true" className="font-bold">✕</span>
-                                    <span><span className="sr-only">No: </span>{item}</span>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
-                <p className="mt-6 font-semibold">
-                    Results depend on your effort, your skills and your market. There are no income promises.
-                </p>
-            </div>
+        <section className="bg-[#F8F7F2] px-6 pb-4 lg:px-20">
+            <p className={`${CONTAINER} text-lg font-black tracking-tight text-black`}>
+                Results depend on your effort, your skills and your market. There are no income promises.
+            </p>
         </section>
     );
 }
 
 export function FreeLessonSection() {
     return (
-        <section className="px-5 py-16 md:py-24">
-            <div className="pb-reveal mx-auto max-w-5xl overflow-hidden rounded-3xl bg-[#1A1A1F] p-8 text-white md:p-12">
-                <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#F26A1B]">Not sure yet?</p>
-                <h2 className={`${H2} mt-3 max-w-xl`}>Start with the free prompt lesson.</h2>
-                <p className="mt-4 max-w-xl text-lg text-white/85">
+        <section className="bg-[#F8F7F2] px-6 py-24 lg:px-20">
+            <Reveal className="pb-dark mx-auto max-w-[1400px] overflow-hidden rounded-sm p-8 text-white md:p-14">
+                <SectionLabel>Not sure yet?</SectionLabel>
+                <h2 className={`${H2} max-w-xl`}>Start with the free prompt lesson.</h2>
+                <p className="mt-5 max-w-xl text-lg font-medium text-gray-400">
                     Learn the R-C-T-F method and try the prompt builder. It takes about 10
                     minutes, and there is nothing to sign up for.
                 </p>
-                <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+                <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
                     <CtaLink href={PROMPT_LESSON_URL} location="playbook_free_lesson" variant="onDark" large>
                         Take the free lesson
                     </CtaLink>
@@ -216,12 +194,12 @@ export function FreeLessonSection() {
                         href={AI_GUIDE_URL}
                         location="playbook_ai_guide"
                         variant="ghost"
-                        className="!border-white/60 !text-white hover:!bg-white/10"
+                        className="!border-white/60 !text-white hover:!bg-white hover:!text-black"
                     >
                         New to AI? Read the beginner&apos;s guide
                     </CtaLink>
                 </div>
-            </div>
+            </Reveal>
         </section>
     );
 }

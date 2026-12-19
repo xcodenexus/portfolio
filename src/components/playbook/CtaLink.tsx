@@ -23,11 +23,15 @@ interface CtaLinkProps {
 }
 
 const VARIANT_CLASSES: Record<Variant, string> = {
-    onOrange: "bg-[#1A1A1F] text-white hover:bg-black focus-visible:outline-white",
-    onWhite: "bg-[#D9540B] text-white hover:bg-[#B94509] focus-visible:outline-[#1A1A1F]",
-    onDark: "bg-[#F26A1B] text-[#1A1A1F] hover:bg-[#FF8040] focus-visible:outline-white",
-    ghost: "border-2 border-[#D9540B] text-[#D9540B] hover:bg-[#FFF1E6] focus-visible:outline-[#1A1A1F]",
-    light: "bg-white text-[#1A1A1F] hover:bg-[#FFF1E6] focus-visible:outline-[#1A1A1F]",
+    /** Black pill, for use on orange surfaces. */
+    onOrange: "bg-black text-white hover:bg-white hover:text-black focus-visible:outline-black",
+    /** The homepage's main button: orange fill. */
+    onWhite: "bg-accent text-white hover:bg-black shadow-xl shadow-accent/20 focus-visible:outline-black",
+    /** Orange fill that turns white on black sections. */
+    onDark: "bg-accent text-white hover:bg-white hover:text-black focus-visible:outline-white",
+    /** The homepage's outlined button. */
+    ghost: "border-2 border-black text-black hover:bg-black hover:text-white focus-visible:outline-black",
+    light: "bg-white text-black border border-gray-100 hover:bg-black hover:text-white focus-visible:outline-black",
 };
 
 /** Internal call-to-action link: passes utm_* along and records a click event. */
@@ -43,14 +47,18 @@ export default function CtaLink({
     children,
 }: CtaLinkProps) {
     const target = useHrefWithUtm(href);
-    const size = compact ? "px-4 py-2 text-sm" : large ? "px-8 py-5 text-lg" : "px-6 py-4 text-base";
+    const size = compact
+        ? "min-h-11 px-5 py-2.5 text-xs"
+        : large
+          ? "min-h-14 px-10 py-5 text-sm"
+          : "min-h-12 px-8 py-4 text-sm";
 
     return (
         <a
             href={target}
             onClick={() => track("cta_click", { location, target: href })}
             {...(newTab ? { target: "_blank", rel } : {})}
-            className={`inline-flex items-center justify-center rounded-full font-bold text-center transition-colors focus-visible:outline-[3px] focus-visible:outline-offset-4 ${size} ${VARIANT_CLASSES[variant]} ${className}`}
+            className={`inline-flex items-center justify-center rounded-full font-black uppercase tracking-widest text-center transition-all focus-visible:outline-[3px] focus-visible:outline-offset-4 ${size} ${VARIANT_CLASSES[variant]} ${className}`}
         >
             {children}
         </a>

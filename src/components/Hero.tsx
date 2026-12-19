@@ -2,8 +2,13 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Twitter, ArrowUpRight } from "lucide-react";
+import { Github, Linkedin, ArrowUpRight } from "lucide-react";
+import { SOCIAL_URLS } from "@/lib/site";
 import WhatsAppIcon from "./WhatsAppIcon";
+import XIcon from "./XIcon";
+
+/** Only the tools actually used to build client sites. */
+const STACK = ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js"];
 
 const WHATSAPP_NUMBER = "2349033211222";
 const WHATSAPP_MESSAGE = "Hi Olakanla, I'd like a website for my business.";
@@ -51,13 +56,13 @@ export default function Hero() {
                         </motion.a>
                         <motion.a
                             href="#projects"
-                            className="text-black font-black text-sm tracking-widest uppercase flex items-center gap-2 hover:text-accent transition-all group"
+                            className="text-black font-black text-sm tracking-widest uppercase flex items-center gap-2 min-h-11 hover:text-accent transition-all group"
                         >
                             View Projects <ArrowUpRight size={18} strokeWidth={3} className="group-hover:translate-x-1 transition-transform" />
                         </motion.a>
                         <motion.a
                             href="/about"
-                            className="text-black font-black text-sm tracking-widest uppercase flex items-center gap-2 hover:text-accent transition-all group"
+                            className="text-black font-black text-sm tracking-widest uppercase flex items-center gap-2 min-h-11 hover:text-accent transition-all group"
                         >
                             My Story <ArrowUpRight size={18} strokeWidth={3} className="group-hover:translate-x-1 transition-transform" />
                         </motion.a>
@@ -68,24 +73,41 @@ export default function Hero() {
                             <span className="text-xs font-bold uppercase tracking-widest text-black border-r border-gray-300 pr-8">Socials</span>
                             <div className="flex gap-4">
                                 {[
-                                    { Icon: Github, href: "https://github.com/xcodenexus" },
-                                    { Icon: Linkedin, href: "https://www.linkedin.com/in/olakanlajohn/" },
-                                    { Icon: Twitter, href: "https://x.com/xcodenexus" },
-                                    { Icon: WhatsAppIcon, href: "https://wa.me/2349033211222" },
-                                ].map(({ Icon, href }) => (
+                                    { Icon: Github, href: SOCIAL_URLS.github, label: "GitHub" },
+                                    { Icon: Linkedin, href: SOCIAL_URLS.linkedin, label: "LinkedIn" },
+                                    { Icon: XIcon, href: SOCIAL_URLS.x, label: "X" },
+                                    { Icon: WhatsAppIcon, href: SOCIAL_URLS.whatsapp, label: "WhatsApp" },
+                                ].map(({ Icon, href, label }) => (
                                     <motion.a
                                         key={href}
                                         href={href}
                                         target="_blank"
                                         rel="noopener noreferrer"
+                                        aria-label={label}
                                         whileHover={{ scale: 1.1, backgroundColor: "#000" }}
-                                        className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center hover:bg-accent transition-all"
+                                        className="w-11 h-11 rounded-full bg-black text-white flex items-center justify-center hover:bg-accent transition-all"
                                     >
                                         <Icon size={16} />
                                     </motion.a>
                                 ))}
                             </div>
                         </div>
+                    </div>
+
+                    {/* Proof strip: the stack this site and its client sites are built with */}
+                    <div className="mt-12 pt-8 border-t border-gray-200 max-w-xl">
+                        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-4">Built with</p>
+                        <ul className="flex flex-wrap gap-3">
+                            {STACK.map((tool) => (
+                                <li
+                                    key={tool}
+                                    className="flex items-center gap-2 bg-white border border-gray-100 rounded-full px-4 py-2 text-xs font-black tracking-wide text-black"
+                                >
+                                    <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+                                    {tool}
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 </motion.div>
 
@@ -108,6 +130,8 @@ export default function Hero() {
 
                     {/* Portrait Container: fixed aspect ratio, so there is no layout shift while it loads */}
                     <div className="relative w-full max-w-[480px] aspect-[4/5] z-10">
+                        {/* Offset accent frame so the photo card does not sit flat */}
+                        <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border-2 border-accent" />
                         <Image
                             src="/pic.PNG"
                             alt="Olakanla Olayide"

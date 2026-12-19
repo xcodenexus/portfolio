@@ -1,12 +1,10 @@
-import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import BuildItYourself from "@/components/BuildItYourself";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import AIResources from "@/components/AIResources";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import MotionProvider from "@/components/MotionProvider";
 import type { Metadata } from "next";
 import { PORTFOLIO_URL, pageUrl } from "@/lib/playbook-config";
 
@@ -81,8 +79,7 @@ const NO_JS_VISIBLE = '[style*="opacity:0"]{opacity:1!important;transform:none!i
 
 export default function Home() {
   return (
-    <MotionProvider>
-      <main className="min-h-screen">
+    <main className="min-h-screen">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
@@ -90,15 +87,13 @@ export default function Home() {
         <noscript>
           <style dangerouslySetInnerHTML={{ __html: NO_JS_VISIBLE }} />
         </noscript>
-        <Navbar />
         <Hero />
         <About />
+        <BuildItYourself />
         <Skills />
         <Projects />
         <AIResources />
         <Contact />
-        <Footer />
       </main>
-    </MotionProvider>
   );
 }

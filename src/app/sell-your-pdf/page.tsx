@@ -1,21 +1,16 @@
-import type { Metadata } from "next";
 import PageShell from "@/components/playbook/PageShell";
+import EbookLanding from "@/components/ebook/EbookLanding";
 import { faqJsonLd } from "@/components/playbook/Faq";
-import SellPdfStickyBar from "@/components/sellpdf/SellPdfStickyBar";
 import {
-    HonestNote,
-    SellPdfFaq,
-    SellPdfFinalCta,
-    SellPdfHero,
-    WhatYouWillLearn,
-    WhatsInside,
-    WhoItIsFor,
-    WhoItIsNotFor,
-} from "@/components/sellpdf/SellPdfSections";
-import { SELL_PDF_FAQS } from "@/content/sell-your-pdf";
+    HONEST_NOTE,
+    NOT_FOR,
+    SELL_PDF_FAQS,
+    SELL_PDF_PROMISE,
+    WHAT_YOU_LEARN,
+    WHATS_INSIDE,
+    WHO_FOR,
+} from "@/content/sell-your-pdf";
 import {
-    BRAND_NAME,
-    PORTFOLIO_URL,
     SELL_PDF_COVER,
     SELL_PDF_FULL_TITLE,
     SELL_PDF_NAME,
@@ -25,68 +20,58 @@ import {
     SELL_PDF_PRICE_LABEL,
     SELL_PDF_SELAR_URL,
     SELL_PDF_URL,
-    pageUrl,
 } from "@/lib/playbook-config";
+import { ebookMetadata, ebookProductJsonLd } from "@/lib/seo";
 
 const TITLE = `${SELL_PDF_NAME}: a ${SELL_PDF_PAGES}-page guide to selling digital products in Nigeria`;
 const DESCRIPTION = `Pick a niche, build a PDF with AI and sell it on Selar, Gumroad or Stan Store. A ${SELL_PDF_PAGES}-page guide for Nigerian creators. ${SELL_PDF_PRICE_LABEL}, instant download.`;
-const CANONICAL = pageUrl(SELL_PDF_URL);
 
-export const metadata: Metadata = {
-    metadataBase: new URL(PORTFOLIO_URL),
-    title: { absolute: TITLE },
+export const metadata = ebookMetadata({
+    title: TITLE,
     description: DESCRIPTION,
-    alternates: { canonical: CANONICAL },
-    openGraph: {
-        type: "website",
-        url: CANONICAL,
-        title: TITLE,
-        description: DESCRIPTION,
-        siteName: BRAND_NAME,
-        images: [{ url: SELL_PDF_OG_IMAGE, width: 1200, height: 630, alt: SELL_PDF_FULL_TITLE }],
-    },
-    twitter: {
-        card: "summary_large_image",
-        title: TITLE,
-        description: DESCRIPTION,
-        images: [SELL_PDF_OG_IMAGE],
-    },
-};
+    path: SELL_PDF_URL,
+    ogImage: SELL_PDF_OG_IMAGE,
+    ogAlt: SELL_PDF_FULL_TITLE,
+});
 
-// Product + FAQ structured data. No ratings or reviews on purpose.
 const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-        {
-            "@type": "Product",
+        ebookProductJsonLd({
             name: SELL_PDF_FULL_TITLE,
             description: DESCRIPTION,
-            image: pageUrl(SELL_PDF_COVER),
-            brand: { "@type": "Brand", name: BRAND_NAME },
-            offers: {
-                "@type": "Offer",
-                url: SELL_PDF_SELAR_URL,
-                price: SELL_PDF_PRICE_AMOUNT,
-                priceCurrency: "NGN",
-                availability: "https://schema.org/InStock",
-            },
-        },
+            image: SELL_PDF_COVER,
+            selarUrl: SELL_PDF_SELAR_URL,
+            priceAmount: SELL_PDF_PRICE_AMOUNT,
+        }),
         faqJsonLd(SELL_PDF_FAQS),
     ],
 };
 
 export default function SellYourPdfPage() {
     return (
-        <PageShell label="Sell Your PDF" hasStickyBar jsonLd={jsonLd}>
-            <SellPdfHero />
-            <WhoItIsFor />
-            <WhatYouWillLearn />
-            <WhatsInside />
-            <WhoItIsNotFor />
-            <HonestNote />
-            <SellPdfFaq />
-            <SellPdfFinalCta />
-            <SellPdfStickyBar />
+        <PageShell jsonLd={jsonLd}>
+            <EbookLanding
+                slug="sellpdf"
+                selarUrl={SELL_PDF_SELAR_URL}
+                priceLabel={SELL_PDF_PRICE_LABEL}
+                cover={{ src: SELL_PDF_COVER, alt: `Cover of ${SELL_PDF_FULL_TITLE}`, ratio: "1 / 1" }}
+                badge={`A ${SELL_PDF_PAGES}-page PDF guide`}
+                title={<>{SELL_PDF_NAME}<span className="text-accent">.</span></>}
+                subtitle="The Nigerian Creator's Guide to Making and Selling Digital Products"
+                promise={SELL_PDF_PROMISE}
+                heroNote="Instant PDF download via Selar. Visitors outside Nigeria see the price converted at checkout."
+                whoFor={WHO_FOR}
+                whatYouLearn={WHAT_YOU_LEARN}
+                whatsInside={WHATS_INSIDE}
+                notFor={NOT_FOR}
+                note={HONEST_NOTE}
+                faqs={SELL_PDF_FAQS}
+                finalCta={{
+                    heading: "Ready to create and sell your own PDF product?",
+                    text: `${SELL_PDF_PRICE_LABEL}. Instant PDF download via Selar.`,
+                }}
+            />
         </PageShell>
     );
 }

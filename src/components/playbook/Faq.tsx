@@ -8,17 +8,17 @@ export default function Faq({ items }: { items: readonly FaqItem[] }) {
     return (
         <div className="space-y-3">
             {items.map((item) => (
-                <details key={item.q} className="group rounded-2xl border border-[#1A1A1F]/10 bg-white p-5 shadow-sm open:border-[#F26A1B]">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold text-[#1A1A1F] focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#D9540B] [&::-webkit-details-marker]:hidden">
+                <details key={item.q} className="group rounded-sm border border-gray-100 bg-white p-5 open:border-accent">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 min-h-11 text-lg font-black text-black focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
                         {item.q}
                         <span
                             aria-hidden="true"
-                            className="grid size-8 shrink-0 place-items-center rounded-full bg-[#FFF1E6] text-xl text-[#D9540B] transition-transform group-open:rotate-45"
+                            className="grid size-8 shrink-0 place-items-center rounded-full bg-[#F8F7F2] text-xl text-accent transition-transform group-open:rotate-45"
                         >
                             +
                         </span>
                     </summary>
-                    <p className="mt-3 text-[#1A1A1F]/85">{item.a}</p>
+                    <p className="mt-3 font-medium text-gray-600">{item.a}</p>
                 </details>
             ))}
         </div>
