@@ -63,7 +63,7 @@ export const BUILD_WEBSITES_FAQS: readonly FaqItem[] = [
         a: "No. The book is written for complete beginners, and every new word is explained the first time it appears.",
     },
     {
-        q: "What about refunds and support?",
-        a: `${REFUND_TEXT} For questions about the book itself, message me on WhatsApp.`,
+        q: "What about refunds?",
+        a: REFUND_TEXT,
     },
 ];

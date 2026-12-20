@@ -75,9 +75,9 @@ export const PREVIEW_IMAGES = [
     { src: `${ASSET_BASE}/preview-4.webp`, alt: "Outreach scripts page", label: "Outreach scripts" },
 ];
 
-/** Refunds are handled on Selar, not by you. */
+/** Instant digital downloads: all sales are final. Keep in step with the return policy in lib/jsonld.ts. */
 export const REFUND_TEXT =
-    "I don't handle payments or refunds myself. Your purchase is processed by Selar, so check Selar's refund terms on the checkout page before you buy.";
+    "Because this is an instant digital download, all sales are final and there are no refunds. If you have trouble downloading your file, message me on WhatsApp and I'll sort it out.";
 
 export function pageUrl(path: string): string {
     return `${PORTFOLIO_URL}${path}`;

@@ -59,8 +59,8 @@ export const SELL_PDF_FAQS: readonly FaqItem[] = [
         a: "Yes. It is written for Nigerian creators. Prices are in naira and the platform comparison covers Nigeria payouts. The ideas also work if you are elsewhere.",
     },
     {
-        q: "What about refunds and support?",
-        a: `${REFUND_TEXT} For questions about the book itself, message me on WhatsApp.`,
+        q: "What about refunds?",
+        a: REFUND_TEXT,
     },
     {
         q: "Is it beginner friendly?",
