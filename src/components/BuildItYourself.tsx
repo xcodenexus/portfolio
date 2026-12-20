@@ -11,10 +11,10 @@ import {
     BUILD_WEBSITES_URL,
 } from "@/lib/playbook-config";
 
-/** Strip that sits directly after Services, for visitors who would rather learn to build it themselves. */
+/** Strip at the end of the Learn section, for visitors who would rather learn to build it themselves. */
 export default function BuildItYourself() {
     return (
-        <section aria-labelledby="build-it-yourself" className="py-20 px-6 lg:px-20 bg-white border-y border-gray-100">
+        <div aria-labelledby="build-it-yourself" role="group" className="mt-20 border-t border-gray-100 pt-20">
             <Reveal className="max-w-[1400px] mx-auto">
                 <div className="flex flex-col md:flex-row md:items-center gap-10 md:gap-16">
                     <div className="relative mx-auto md:mx-0 w-32 sm:w-40 shrink-0">
@@ -59,6 +59,6 @@ export default function BuildItYourself() {
                     </div>
                 </div>
             </Reveal>
-        </section>
+        </div>
     );
 }

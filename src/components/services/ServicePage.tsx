@@ -17,7 +17,7 @@ const CONTAINER = "max-w-[1400px] mx-auto";
 const CARD = "bg-white p-8 rounded-sm border border-gray-100";
 
 function whatsappLink(service: ServiceContent): string {
-    const text = `Hi Olakanla, I'd like to talk about: ${service.title.toLowerCase()}.`;
+    const text = `Hi XcodeNexus, I'd like to talk about: ${service.title.toLowerCase()}.`;
     return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
 }
 
@@ -53,7 +53,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                             Start a project <ArrowUpRight size={18} strokeWidth={3} className="ml-2" aria-hidden="true" />
                         </CtaLink>
                         <CtaLink href={whatsapp} location={`service_${service.slug}_hero_whatsapp`} variant="ghost" large newTab className="w-full sm:w-auto">
-                            <WhatsAppIcon size={18} className="mr-2" /> WhatsApp me
+                            <WhatsAppIcon size={18} className="mr-2" /> WhatsApp us
                         </CtaLink>
                     </div>
                 </div>
@@ -155,7 +155,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
             <section className="pb-dark px-6 py-24 text-center text-white lg:px-20 lg:py-32">
                 <Reveal className="mx-auto max-w-3xl">
                     <h2 className="text-3xl font-black leading-[1.1] tracking-tight md:text-5xl">Ready to start your project?</h2>
-                    <p className="mt-5 text-lg font-medium text-gray-400">Tell me what you need and I&apos;ll reply within 24 hours.</p>
+                    <p className="mt-5 text-lg font-medium text-gray-400">Tell us what you need and we&apos;ll reply within 24 hours.</p>
                     <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
                         <CtaLink href="/#contact" location={`service_${service.slug}_final`} variant="onDark" large className="w-full sm:w-auto">
                             Start a project
@@ -168,7 +168,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                             newTab
                             className="w-full !border-white/60 !text-white hover:!bg-white hover:!text-black sm:w-auto"
                         >
-                            <WhatsAppIcon size={18} className="mr-2" /> WhatsApp me
+                            <WhatsAppIcon size={18} className="mr-2" /> WhatsApp us
                         </CtaLink>
                     </div>
                 </Reveal>

@@ -5,12 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { projectPath } from "@/data/project-pages";
 import { motion } from "framer-motion";
-import { Github, ExternalLink, ArrowRight, ChevronDown } from "lucide-react";
+import { Github, ExternalLink, ArrowRight, ChevronDown, FileSearch, Workflow, type LucideIcon } from "lucide-react";
 import { LogoMark } from "./Logo";
-import Testimonials from "./Testimonials";
 import { FEATURED_PROJECTS, MORE_PROJECTS, type Project } from "@/data/projects";
 import Reveal from "@/components/ui/Reveal";
 import SectionLabel from "@/components/ui/SectionLabel";
+import { AUTOMATION_PATH } from "@/content/automation";
+import { SECURITY_SAMPLE_REPORT_PATH } from "@/content/security";
 
 function ProjectCard({ project, idx }: { project: Project; idx: number }) {
     return (
@@ -74,6 +75,37 @@ function ProjectCard({ project, idx }: { project: Project; idx: number }) {
     );
 }
 
+interface AgencyCardProps {
+    Icon: LucideIcon;
+    kicker: string;
+    title: string;
+    text: string;
+    href: string;
+    cta: string;
+}
+
+/** A card for something we offer rather than a client project, so it carries an icon instead of a screenshot. */
+function AgencyCard({ Icon, kicker, title, text, href, cta }: AgencyCardProps) {
+    return (
+        <Reveal className="group flex flex-col gap-6 rounded-sm border border-gray-100 bg-white p-10 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/10 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:flex-row sm:items-start">
+            <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                <Icon size={26} aria-hidden="true" />
+            </span>
+            <div className="flex flex-1 flex-col">
+                <p className="mb-3 text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong">{kicker}</p>
+                <h3 className="mb-4 text-2xl font-black tracking-tight text-black transition-colors group-hover:text-accent">{title}</h3>
+                <p className="mb-8 font-medium leading-relaxed text-gray-500">{text}</p>
+                <Link
+                    href={href}
+                    className="mt-auto inline-flex min-h-11 items-center gap-3 text-[10px] font-black uppercase tracking-[0.2em] transition-all group-hover:gap-5"
+                >
+                    {cta}<span className="sr-only">: {title}</span> <ArrowRight size={16} className="text-accent" aria-hidden />
+                </Link>
+            </div>
+        </Reveal>
+    );
+}
+
 export default function Projects() {
     const [showMore, setShowMore] = useState(false);
 
@@ -82,9 +114,9 @@ export default function Projects() {
             <div className="max-w-[1400px] mx-auto">
                 <div className="grid grid-cols-1 lg:grid-cols-2 lg:items-end justify-between mb-24 gap-12">
                     <div>
-                        <SectionLabel>Latest projects</SectionLabel>
+                        <SectionLabel>Selected work</SectionLabel>
                         <h2 className="text-4xl md:text-6xl font-black text-black leading-[1.1] tracking-tight">
-                            Take a look at <br /> my projects
+                            Take a look at <br /> our projects
                         </h2>
                     </div>
                     <p className="max-w-md text-gray-500 text-lg leading-relaxed font-medium lg:mb-1">
@@ -96,6 +128,26 @@ export default function Projects() {
                     {FEATURED_PROJECTS.map((project, idx) => (
                         <ProjectCard key={project.name} project={project} idx={idx} />
                     ))}
+
+                    {/* What we offer, shown the same way as the client work */}
+                    <div className="col-span-full grid grid-cols-1 gap-10 md:grid-cols-2">
+                        <AgencyCard
+                            Icon={FileSearch}
+                            kicker="Security"
+                            title="Sample security report"
+                            text="A real, redacted report from a passive review of our own website: findings ranked by severity, with fixes."
+                            href={SECURITY_SAMPLE_REPORT_PATH}
+                            cta="Read the report"
+                        />
+                        <AgencyCard
+                            Icon={Workflow}
+                            kicker="Automation"
+                            title="Automation demos"
+                            text="Try a live AI assistant, a WhatsApp order bot and a workflow, each clearly labelled as a demo."
+                            href={`${AUTOMATION_PATH}#demos`}
+                            cta="Try the demos"
+                        />
+                    </div>
 
                     {/* Expands in place. All of this data stays in src/data/projects.ts either way. */}
                     <div className="col-span-full flex justify-center">
@@ -155,8 +207,8 @@ export default function Projects() {
                                 </h3>
 
                                 <p className="text-gray-400 leading-relaxed font-medium mb-8 max-w-md mx-auto lg:mx-0">
-                                    There is room on this grid for what you are building. Tell me the idea and I will
-                                    tell you exactly how I would ship it — scope, stack and timeline.
+                                    There is room on this grid for what you are building. Tell us the idea and we will
+                                    tell you exactly how we would ship it — scope, stack and timeline.
                                 </p>
 
                                 <a
@@ -169,9 +221,6 @@ export default function Projects() {
                         </div>
                     </Reveal>
                 </div>
-
-                {/* Testimonials render here (between the project grid and the NDA note), and only when approved */}
-                <Testimonials />
 
                 {/* Work that can't be shown publicly */}
                 <Reveal
@@ -186,7 +235,7 @@ export default function Projects() {
                         href="#contact"
                         className="shrink-0 text-[10px] font-black uppercase tracking-[0.2em] text-black hover:text-accent transition-colors inline-flex min-h-11 items-center gap-2"
                     >
-                        Ask Me About Them <ArrowRight size={14} className="text-accent" />
+                        Ask us about them <ArrowRight size={14} className="text-accent" />
                     </a>
                 </Reveal>
             </div>

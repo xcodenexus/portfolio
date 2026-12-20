@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import Reveal from "@/components/ui/Reveal";
 import SectionLabel from "@/components/ui/SectionLabel";
 import { Mail, MapPin, Send, CheckCircle } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { CONTACT_EMAIL, WHATSAPP_CHAT } from "@/lib/site";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -45,7 +47,7 @@ export default function Contact() {
                         <SectionLabel className="mb-8">Get in touch</SectionLabel>
                         <h2 className="text-5xl md:text-6xl font-black text-black mb-10 leading-[1.1] tracking-tight">Let&apos;s work together</h2>
                         <p className="text-gray-500 text-lg mb-16 max-w-md leading-relaxed font-medium">
-                            Tell me what you need and I&apos;ll reply within 24 hours.
+                            Tell us what you need and we&apos;ll reply within 24 hours.
                         </p>
 
                         <div className="space-y-12">
@@ -54,8 +56,17 @@ export default function Contact() {
                                     <Mail size={24} />
                                 </div>
                                 <div className="min-w-0">
-                                    <p className="text-[10px] font-black text-gray-600 border-b border-gray-100 pb-2 uppercase tracking-[0.2em] mb-3">Email me</p>
-                                    <p className="text-2xl font-black tracking-tight break-words">xcodenexus@gmail.com</p>
+                                    <p className="text-[10px] font-black text-gray-600 border-b border-gray-100 pb-2 uppercase tracking-[0.2em] mb-3">Email us</p>
+                                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-2xl font-black tracking-tight break-words hover:text-accent-strong transition-colors">{CONTACT_EMAIL}</a>
+                                </div>
+                            </div>
+                            <div className="flex gap-8 items-center">
+                                <div className="w-16 h-16 rounded-full bg-[#F8F7F2] flex items-center justify-center text-accent">
+                                    <WhatsAppIcon size={24} />
+                                </div>
+                                <div className="min-w-0">
+                                    <p className="text-[10px] font-black text-gray-600 border-b border-gray-100 pb-2 uppercase tracking-[0.2em] mb-3">WhatsApp us</p>
+                                    <a href={WHATSAPP_CHAT} target="_blank" rel="noopener noreferrer" className="text-2xl font-black tracking-tight hover:text-accent-strong transition-colors">Chat on WhatsApp</a>
                                 </div>
                             </div>
                             <div className="flex gap-8 items-center">
@@ -135,7 +146,7 @@ export default function Contact() {
                                         id="message"
                                         name="message"
                                         rows={4}
-                                        placeholder="Tell me about your project..."
+                                        placeholder="Tell us about your project..."
                                         required
                                         className="w-full bg-white border-none rounded-sm px-6 py-4 focus:ring-2 focus:ring-accent transition-all resize-none font-medium text-black placeholder:text-gray-300"
                                     />

@@ -21,8 +21,8 @@ const SMARTSUPP_KEY = "9493ecafa61c11c304e8d1290bd4370a6ee5e1ce";
 
 export const metadata: Metadata = {
   metadataBase: new URL(PORTFOLIO_URL),
-  title: "Olakanla Olayide | Web Developer & Cybersecurity Enthusiast",
-  description: "Portfolio of Olakanla Olayide, a modern Web Developer specializing in React, Next.js, and Cybersecurity.",
+  title: "XcodeNexus | Web, Security and AI Automation in Nigeria",
+  description: "XcodeNexus builds websites and web apps, runs website security reviews, and automates work with chatbots and workflows. Based in Nigeria.",
 };
 
 export default function RootLayout({

@@ -1,10 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { CONTACT_LINK, HIRE_LINK, SECTION_LINKS, SECURITY_LINK } from "@/lib/site";
+import {
+    ABOUT_LINK,
+    CONTACT_LINK,
+    SECURITY_CHECK_LINK,
+    SERVICE_GROUPS,
+    START_PROJECT_LINK,
+    WORK_LINK,
+} from "@/lib/site";
 import { LEARN_LINKS } from "@/lib/learn-links";
 import Logo from "./Logo";
 
@@ -13,10 +20,22 @@ const SCROLL_THRESHOLD_PX = 50;
 const NAV_LINK =
     "text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 hover:text-accent transition-colors";
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+const MENU_ITEM = `${FOCUS} flex min-h-11 items-center justify-between gap-3 rounded-sm px-4 py-3 text-sm font-bold normal-case tracking-normal text-black transition-colors hover:bg-[#F8F7F2] hover:text-accent`;
+const MOBILE_LINK = "flex min-h-12 items-center text-sm font-black uppercase tracking-widest hover:text-accent transition-colors";
+const MOBILE_SUBLINK = "flex min-h-11 items-center text-sm font-bold text-gray-700 hover:text-accent transition-colors";
 
-function LearnDropdown() {
+interface DropdownProps {
+    label: string;
+    /** The menu's contents. Rendered inside a <ul>. */
+    children: (close: () => void) => React.ReactNode;
+}
+
+/** A button that opens a small menu. Closes on outside click, Escape, or choosing a link. */
+function Dropdown({ label, children }: DropdownProps) {
     const [open, setOpen] = useState(false);
     const wrapperRef = useRef<HTMLDivElement>(null);
+    const menuId = useId();
+    const close = useCallback(() => setOpen(false), []);
 
     useEffect(() => {
         if (!open) return;
@@ -40,36 +59,65 @@ function LearnDropdown() {
                 type="button"
                 aria-haspopup="true"
                 aria-expanded={open}
-                aria-controls="learn-menu"
+                aria-controls={menuId}
                 onClick={() => setOpen((value) => !value)}
                 className={`${NAV_LINK} ${FOCUS} inline-flex min-h-11 items-center gap-1.5 ${open ? "text-accent" : ""}`}
             >
-                Learn
+                {label}
                 <ChevronDown size={12} aria-hidden className={`transition-transform ${open ? "rotate-180" : ""}`} />
             </button>
 
             {open && (
                 <ul
-                    id="learn-menu"
+                    id={menuId}
                     className="absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 rounded-sm border border-gray-100 bg-white p-2 shadow-xl shadow-black/10"
                 >
-                    {LEARN_LINKS.map((item) => (
-                        <li key={item.href}>
-                            <Link
-                                href={item.href}
-                                onClick={() => setOpen(false)}
-                                className={`${FOCUS} flex min-h-11 items-center justify-between gap-3 rounded-sm px-4 py-3 text-sm font-bold normal-case tracking-normal text-black transition-colors hover:bg-[#F8F7F2] hover:text-accent`}
-                            >
-                                {item.navLabel}
-                                {item.kind === "free" && (
-                                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong">Free</span>
-                                )}
-                            </Link>
-                        </li>
-                    ))}
+                    {children(close)}
                 </ul>
             )}
         </div>
+    );
+}
+
+function ServicesDropdown() {
+    return (
+        <Dropdown label="Services">
+            {(close) =>
+                SERVICE_GROUPS.map((group) => (
+                    <li key={group.heading}>
+                        <p className="px-4 pb-1 pt-3 text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong">{group.heading}</p>
+                        <ul>
+                            {group.links.map((link) => (
+                                <li key={link.href}>
+                                    <Link href={link.href} onClick={close} className={MENU_ITEM}>
+                                        {link.name}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </li>
+                ))
+            }
+        </Dropdown>
+    );
+}
+
+function LearnDropdown() {
+    return (
+        <Dropdown label="Learn">
+            {(close) =>
+                LEARN_LINKS.map((item) => (
+                    <li key={item.href}>
+                        <Link href={item.href} onClick={close} className={MENU_ITEM}>
+                            {item.navLabel}
+                            {item.kind === "free" && (
+                                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong">Free</span>
+                            )}
+                        </Link>
+                    </li>
+                ))
+            }
+        </Dropdown>
     );
 }
 
@@ -89,6 +137,8 @@ export default function Navbar() {
     }, []);
 
     const closeMenu = useCallback(() => setIsOpen(false), []);
+    const flatLinks = [SECURITY_CHECK_LINK, WORK_LINK];
+    const trailingLinks = [ABOUT_LINK, CONTACT_LINK];
 
     return (
         <header
@@ -103,23 +153,23 @@ export default function Navbar() {
 
                 {/* Desktop */}
                 <div className="hidden xl:flex gap-8 2xl:gap-10 items-center">
-                    {SECTION_LINKS.map((link) => (
+                    <ServicesDropdown />
+                    {flatLinks.map((link) => (
                         <Link key={link.name} href={link.href} className={`${NAV_LINK} ${FOCUS}`}>
                             {link.name}
                         </Link>
                     ))}
-                    <Link href={SECURITY_LINK.href} className={`${NAV_LINK} ${FOCUS}`}>
-                        {SECURITY_LINK.name}
-                    </Link>
                     <LearnDropdown />
-                    <Link href={CONTACT_LINK.href} className={`${NAV_LINK} ${FOCUS}`}>
-                        {CONTACT_LINK.name}
-                    </Link>
+                    {trailingLinks.map((link) => (
+                        <Link key={link.name} href={link.href} className={`${NAV_LINK} ${FOCUS}`}>
+                            {link.name}
+                        </Link>
+                    ))}
                     <Link
-                        href={HIRE_LINK.href}
+                        href={START_PROJECT_LINK.href}
                         className="bg-accent-strong text-white px-8 py-3.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] hover:bg-black transition-all shadow-lg shadow-accent/10"
                     >
-                        {HIRE_LINK.name}
+                        {START_PROJECT_LINK.name}
                     </Link>
                 </div>
 
@@ -143,58 +193,54 @@ export default function Navbar() {
                     className="xl:hidden mt-3 -mx-6 max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-gray-100 bg-white px-6 py-6"
                 >
                     <ul className="flex flex-col">
-                        {SECTION_LINKS.map((link) => (
+                        <li className="py-2">
+                            <p className={MOBILE_LINK}>Services</p>
+                            <ul className="border-l-2 border-accent/30 pl-4">
+                                {SERVICE_GROUPS.flatMap((group) =>
+                                    group.links.map((link) => (
+                                        <li key={link.href}>
+                                            <Link href={link.href} onClick={closeMenu} className={MOBILE_SUBLINK}>
+                                                {link.name}
+                                                <span className="ml-2 text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong">{group.heading}</span>
+                                            </Link>
+                                        </li>
+                                    )),
+                                )}
+                            </ul>
+                        </li>
+                        {flatLinks.map((link) => (
                             <li key={link.name}>
-                                <Link
-                                    href={link.href}
-                                    onClick={closeMenu}
-                                    className="flex min-h-12 items-center text-sm font-black uppercase tracking-widest hover:text-accent transition-colors"
-                                >
+                                <Link href={link.href} onClick={closeMenu} className={MOBILE_LINK}>
                                     {link.name}
                                 </Link>
                             </li>
                         ))}
-                        <li>
-                            <Link
-                                href={SECURITY_LINK.href}
-                                onClick={closeMenu}
-                                className="flex min-h-12 items-center text-sm font-black uppercase tracking-widest hover:text-accent transition-colors"
-                            >
-                                {SECURITY_LINK.name}
-                            </Link>
-                        </li>
                         <li className="py-2">
-                            <p className="flex min-h-12 items-center text-sm font-black uppercase tracking-widest">Learn</p>
+                            <p className={MOBILE_LINK}>Learn</p>
                             <ul className="border-l-2 border-accent/30 pl-4">
                                 {LEARN_LINKS.map((item) => (
                                     <li key={item.href}>
-                                        <Link
-                                            href={item.href}
-                                            onClick={closeMenu}
-                                            className="flex min-h-11 items-center text-sm font-bold text-gray-700 hover:text-accent transition-colors"
-                                        >
+                                        <Link href={item.href} onClick={closeMenu} className={MOBILE_SUBLINK}>
                                             {item.navLabel}
                                         </Link>
                                     </li>
                                 ))}
                             </ul>
                         </li>
-                        <li>
-                            <Link
-                                href={CONTACT_LINK.href}
-                                onClick={closeMenu}
-                                className="flex min-h-12 items-center text-sm font-black uppercase tracking-widest hover:text-accent transition-colors"
-                            >
-                                {CONTACT_LINK.name}
-                            </Link>
-                        </li>
+                        {trailingLinks.map((link) => (
+                            <li key={link.name}>
+                                <Link href={link.href} onClick={closeMenu} className={MOBILE_LINK}>
+                                    {link.name}
+                                </Link>
+                            </li>
+                        ))}
                     </ul>
                     <Link
-                        href={HIRE_LINK.href}
+                        href={START_PROJECT_LINK.href}
                         onClick={closeMenu}
                         className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-accent-strong px-8 text-xs font-black uppercase tracking-[0.2em] text-white hover:bg-black transition-all"
                     >
-                        {HIRE_LINK.name}
+                        {START_PROJECT_LINK.name}
                     </Link>
                 </div>
             )}

@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { LEARN_LINKS, type LearnLink } from "@/lib/learn-links";
 import Reveal from "@/components/ui/Reveal";
 import SectionLabel from "@/components/ui/SectionLabel";
+import BuildItYourself from "@/components/BuildItYourself";
 
 const FREE_LINKS = LEARN_LINKS.filter((item) => item.kind === "free");
 const EBOOK_LINKS = LEARN_LINKS.filter((item) => item.kind === "ebook");
@@ -41,7 +42,7 @@ export default function AIResources() {
                     <SectionLabel>Free guides and ebooks</SectionLabel>
                     <h2 className="text-3xl md:text-5xl font-black text-black leading-[1.1] tracking-tight mb-6">Learn</h2>
                     <p className="text-gray-500 text-lg leading-relaxed font-medium">
-                        I also teach. Start with the free pieces, and go deeper with an ebook if you want a full plan.
+                        We also teach. Start with the free pieces, and go deeper with an ebook if you want a full plan.
                     </p>
                 </Reveal>
 
@@ -79,6 +80,8 @@ export default function AIResources() {
                         </Reveal>
                     ))}
                 </div>
+
+                <BuildItYourself />
             </div>
         </section>
     );

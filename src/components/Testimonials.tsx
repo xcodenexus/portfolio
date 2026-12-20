@@ -12,7 +12,8 @@ export default function Testimonials() {
     const columns = items.length >= 3 ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2";
 
     return (
-        <div className="mt-24">
+        <section id="feedback" className="bg-[#F8F7F2] px-6 py-24 lg:px-20">
+          <div className="mx-auto max-w-[1400px]">
             <SectionLabel>Client feedback</SectionLabel>
             <h2 className="text-3xl md:text-5xl font-black text-black leading-[1.1] tracking-tight mb-12">
                 What clients say
@@ -41,9 +42,10 @@ export default function Testimonials() {
                 ))}
             </ul>
 
-            <p className="mt-8 text-sm text-gray-400 font-medium">
+            <p className="mt-8 text-sm text-gray-600 font-medium">
                 Some clients prefer to stay anonymous. Their words are shared with their permission.
             </p>
-        </div>
+          </div>
+        </section>
     );
 }

@@ -55,23 +55,23 @@ export const SERVICES: readonly ServiceContent[] = [
         faqs: [
             {
                 q: "How much does a business website cost?",
-                a: "It depends on the scope: the number of pages, whether you need a booking form or online payments, and how much content and design work is involved. Send me the idea and you get a clear scope, price and timeline before anything starts.",
+                a: "It depends on the scope: the number of pages, whether you need a booking form or online payments, and how much content and design work is involved. Send us the idea and you get a clear scope, price and timeline before anything starts.",
             },
             {
                 q: "How long does it take?",
-                a: "Live in weeks, not months. A simple site is faster than one with many pages or custom features, and I share progress as I build.",
+                a: "Live in weeks, not months. A simple site is faster than one with many pages or custom features, and we share progress as we build.",
             },
             {
                 q: "What do I need to give you?",
-                a: "A short description of your business, your logo and brand colours if you have them, the text and photos you want on the site, and examples of sites you like. If you do not have some of these, tell me and we will work it out.",
+                a: "A short description of your business, your logo and brand colours if you have them, the text and photos you want on the site, and examples of sites you like. If you do not have some of these, tell us and we will work it out.",
             },
             {
                 q: "Do I need to buy hosting and a domain?",
-                a: "A live website needs a domain name and hosting. I can advise on the options and help you set them up, so you know what you are paying for and who owns what.",
+                a: "A live website needs a domain name and hosting. We can advise on the options and help you set them up, so you know what you are paying for and who owns what.",
             },
             {
                 q: "Will you maintain the site after launch?",
-                a: "Yes. I stay on after launch for fixes and updates, so you are not left on your own.",
+                a: "Yes. We stay on after launch for fixes and updates, so you are not left on your own.",
             },
         ],
         ogImage: "/og/service-business-websites.jpg",
@@ -105,11 +105,11 @@ export const SERVICES: readonly ServiceContent[] = [
         faqs: [
             {
                 q: "How much does a web app cost?",
-                a: "It depends on the scope: what the app does, how many screens it has, and whether it needs accounts, a database or payments. I send you a clear scope, price and timeline before I start.",
+                a: "It depends on the scope: what the app does, how many screens it has, and whether it needs accounts, a database or payments. We send you a clear scope, price and timeline before we start.",
             },
             {
                 q: "How long does it take to build?",
-                a: "Weeks, not months. Smaller tools are quicker, and bigger apps can be built in stages so you can start using the first version early. I share progress as I go.",
+                a: "Weeks, not months. Smaller tools are quicker, and bigger apps can be built in stages so you can start using the first version early. We share progress as we go.",
             },
             {
                 q: "What do I need to bring?",
@@ -117,11 +117,11 @@ export const SERVICES: readonly ServiceContent[] = [
             },
             {
                 q: "Who owns the code, and where does it run?",
-                a: "Hosting and a domain are needed to put the app online. I can advise on the options and help you set them up. Agree ownership of the code and accounts with me in the scope before work starts.",
+                a: "Hosting and a domain are needed to put the app online. We can advise on the options and help you set them up. Agree ownership of the code and accounts with us in the scope before work starts.",
             },
             {
                 q: "Do you maintain the app after launch?",
-                a: "Yes. I stay on after launch for fixes and updates, and we can plan new features as the app grows.",
+                a: "Yes. We stay on after launch for fixes and updates, and we can plan new features as the app grows.",
             },
         ],
         ogImage: "/og/service-web-apps.jpg",

@@ -1,16 +1,35 @@
+import { AUTOMATION_PATH } from "@/content/automation";
+import { SECURITY_PATH } from "@/content/security";
 import { WHATSAPP_URL } from "@/lib/playbook-config";
 
-/** Section links on the homepage. Always absolute so they also work from subpages. */
-export const SECTION_LINKS = [
-    { name: "Home", href: "/" },
-    { name: "Services", href: "/#services" },
-    { name: "Projects", href: "/#projects" },
-    { name: "Skills", href: "/#skills" },
-] as const;
+export interface NavLink {
+    name: string;
+    href: string;
+}
 
-export const SECURITY_LINK = { name: "Security", href: "/security" } as const;
-export const CONTACT_LINK = { name: "Contact", href: "/#contact" } as const;
-export const HIRE_LINK = { name: "Hire me", href: "/#contact" } as const;
+export interface NavGroup {
+    heading: string;
+    links: readonly NavLink[];
+}
+
+/** The Services dropdown, grouped by pillar. Links are always absolute so they also work from subpages. */
+export const SERVICE_GROUPS: readonly NavGroup[] = [
+    {
+        heading: "Build",
+        links: [
+            { name: "Business websites", href: "/services/business-websites" },
+            { name: "Web apps", href: "/services/web-apps" },
+        ],
+    },
+    { heading: "Secure", links: [{ name: "Security reviews", href: SECURITY_PATH }] },
+    { heading: "Scale", links: [{ name: "AI automation", href: AUTOMATION_PATH }] },
+];
+
+export const SECURITY_CHECK_LINK: NavLink = { name: "Free security check", href: `${SECURITY_PATH}#check` };
+export const WORK_LINK: NavLink = { name: "Work", href: "/#projects" };
+export const ABOUT_LINK: NavLink = { name: "About", href: "/about" };
+export const CONTACT_LINK: NavLink = { name: "Contact", href: "/#contact" };
+export const START_PROJECT_LINK: NavLink = { name: "Start a project", href: "/#contact" };
 
 export const CONTACT_EMAIL = "xcodenexus@gmail.com";
 export const WHATSAPP_CHAT = WHATSAPP_URL;
