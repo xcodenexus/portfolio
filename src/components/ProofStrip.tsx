@@ -23,7 +23,7 @@ export default async function ProofStrip() {
             ? [
                   {
                       value: `Grade ${own.grade}`,
-                      caption: "Our own site, checked daily with our free tool",
+                      caption: "Our own site, re-checked with our free tool every few hours",
                       action: { label: "Check yours", href: SECURITY_CHECK_LINK.href },
                   },
               ]

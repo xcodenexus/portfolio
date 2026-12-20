@@ -8,16 +8,17 @@ export interface OwnGrade {
 }
 
 const OWN_HOST = new URL(PORTFOLIO_URL).hostname;
-const ONE_DAY_SECONDS = 86_400;
+/** How long a computed grade is reused. Short enough that a header change shows up the same day. */
+const CACHE_SECONDS = 6 * 3600;
 
-/** Cached for a day. A failed check throws, and errors are not cached, so the next request simply tries again. */
+/** Cached for six hours. A failed check throws, and errors are not cached, so the next request simply tries again. */
 const cachedOwnGrade = unstable_cache(
     async (): Promise<OwnGrade> => {
         const result = await runSecurityCheck(OWN_HOST);
         return { grade: result.grade, score: result.score };
     },
-    ["own-site-security-grade"],
-    { revalidate: ONE_DAY_SECONDS },
+    ["own-site-security-grade", "v2"],
+    { revalidate: CACHE_SECONDS },
 );
 
 /**
