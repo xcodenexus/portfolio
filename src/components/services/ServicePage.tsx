@@ -57,7 +57,7 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                                 <Link href="/#services" className="inline-flex min-h-11 items-center hover:text-accent-strong">Services</Link>
                             </li>
                             <li aria-hidden="true" className="text-accent">✱</li>
-                            <li className="text-accent-strong">Build</li>
+                            <li aria-current="page" className="text-black">Build</li>
                         </ol>
                     </nav>
                     <h1 className="max-w-4xl text-[2.5rem] font-black leading-[1.1] tracking-tight text-black sm:text-5xl md:text-6xl">
@@ -88,19 +88,19 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                               </li>
                           ))}
                       </ul>
-                      <dl className="mt-6 space-y-4">
+                      <ul className="mt-6 space-y-4">
                           {AT_A_GLANCE.map(({ Icon, label, value }) => (
-                              <div key={label} className="flex items-center gap-4">
+                              <li key={label} className="flex items-center gap-4">
                                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#F8F7F2] text-accent">
                                       <Icon size={18} aria-hidden="true" />
                                   </span>
-                                  <div>
-                                      <dt className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">{label}</dt>
-                                      <dd className="font-bold text-black">{value}</dd>
-                                  </div>
-                              </div>
+                                  <p>
+                                      <span className="block text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">{label}</span>
+                                      <span className="block font-bold text-black">{value}</span>
+                                  </p>
+                              </li>
                           ))}
-                      </dl>
+                      </ul>
                   </aside>
                 </div>
             </header>
