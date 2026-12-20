@@ -95,6 +95,25 @@ interface BookInput {
     priceAmount: string;
 }
 
+/** Ebooks are instant PDF downloads sold on Selar, and the author does not offer refunds on them. */
+const EBOOK_RETURN_POLICY = {
+    "@type": "MerchantReturnPolicy",
+    applicableCountry: "NG",
+    returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+} as const;
+
+/** Free, instant digital delivery, so shipping cost and delivery time are all zero. */
+const EBOOK_SHIPPING_DETAILS = {
+    "@type": "OfferShippingDetails",
+    shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "NGN" },
+    shippingDestination: { "@type": "DefinedRegion", addressCountry: "NG" },
+    deliveryTime: {
+        "@type": "ShippingDeliveryTime",
+        handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+        transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+    },
+} as const;
+
 /** schema.org Book for an ebook sold on Selar. No ratings or reviews on purpose. */
 export function bookJsonLd({ name, description, path, cover, pages, selarUrl, priceAmount }: BookInput) {
     return {
@@ -113,6 +132,8 @@ export function bookJsonLd({ name, description, path, cover, pages, selarUrl, pr
             price: priceAmount,
             priceCurrency: "NGN",
             availability: "https://schema.org/InStock",
+            hasMerchantReturnPolicy: EBOOK_RETURN_POLICY,
+            shippingDetails: EBOOK_SHIPPING_DETAILS,
         },
     };
 }
