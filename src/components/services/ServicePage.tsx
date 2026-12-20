@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Clock, MessageCircle, Receipt } from "lucide-react";
 import Faq from "@/components/playbook/Faq";
 import CtaLink from "@/components/playbook/CtaLink";
 import Reveal from "@/components/ui/Reveal";
@@ -20,6 +20,13 @@ function whatsappLink(service: ServiceContent): string {
     const text = `Hi XcodeNexus, I'd like to talk about: ${service.title.toLowerCase()}.`;
     return `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
 }
+
+/** Facts that hold for every build project, taken from the FAQ answers. */
+const AT_A_GLANCE = [
+    { Icon: Clock, label: "Timeline", value: "Weeks, not months" },
+    { Icon: Receipt, label: "Price", value: "Quoted once we agree the scope" },
+    { Icon: MessageCircle, label: "First reply", value: "Within 24 hours" },
+] as const;
 
 function SectionHeader({ label, title }: { label: string; title: string }) {
     return (
@@ -42,12 +49,21 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
         <>
             <header className="relative overflow-hidden bg-[#F8F7F2] px-6 pb-20 pt-36 lg:px-20 lg:pt-44">
                 <div aria-hidden="true" className="absolute -right-24 -top-24 size-[28rem] rounded-full bg-accent/10" />
-                <div className={`${CONTAINER} relative`}>
-                    <SectionLabel tone="muted" className="mb-8">Services</SectionLabel>
-                    <h1 className="max-w-4xl text-[2.5rem] font-black leading-[1.1] tracking-tight text-black sm:text-5xl md:text-6xl lg:text-[4.25rem]">
+                <div className={`${CONTAINER} relative grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16`}>
+                  <div className="lg:col-span-7">
+                    <nav aria-label="Breadcrumb" className="mb-8">
+                        <ol className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-600">
+                            <li>
+                                <Link href="/#services" className="inline-flex min-h-11 items-center hover:text-accent-strong">Services</Link>
+                            </li>
+                            <li aria-hidden="true" className="text-accent">✱</li>
+                            <li className="text-accent-strong">Build</li>
+                        </ol>
+                    </nav>
+                    <h1 className="max-w-4xl text-[2.5rem] font-black leading-[1.1] tracking-tight text-black sm:text-5xl md:text-6xl">
                         {service.h1}
                     </h1>
-                    <p className="mt-8 max-w-2xl text-base font-medium leading-relaxed text-gray-500 md:text-lg">{service.intro}</p>
+                    <p className="mt-8 max-w-2xl text-base font-medium leading-relaxed text-gray-600 md:text-lg">{service.intro}</p>
                     <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
                         <CtaLink href="/#contact" location={`service_${service.slug}_hero`} variant="onWhite" large className="w-full sm:w-auto">
                             Start a project <ArrowUpRight size={18} strokeWidth={3} className="ml-2" aria-hidden="true" />
@@ -56,6 +72,36 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                             <WhatsAppIcon size={18} className="mr-2" /> WhatsApp us
                         </CtaLink>
                     </div>
+                  </div>
+
+                  {/* At a glance: what is included and how the project runs */}
+                  <aside aria-label="At a glance" className="rounded-sm border border-gray-100 bg-white p-8 shadow-xl shadow-black/5 lg:col-span-5 lg:p-10">
+                      <p className="mb-5 text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong">At a glance</p>
+                      <p className="mb-6 text-2xl font-black tracking-tight text-black">{service.promise}</p>
+                      <ul className="space-y-3 border-b border-gray-100 pb-6">
+                          {service.includes.map((item) => (
+                              <li key={item} className="flex items-start gap-3 font-bold text-black">
+                                  <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-strong text-white">
+                                      <Check size={14} strokeWidth={3} aria-hidden="true" />
+                                  </span>
+                                  {item}
+                              </li>
+                          ))}
+                      </ul>
+                      <dl className="mt-6 space-y-4">
+                          {AT_A_GLANCE.map(({ Icon, label, value }) => (
+                              <div key={label} className="flex items-center gap-4">
+                                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#F8F7F2] text-accent">
+                                      <Icon size={18} aria-hidden="true" />
+                                  </span>
+                                  <div>
+                                      <dt className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">{label}</dt>
+                                      <dd className="font-bold text-black">{value}</dd>
+                                  </div>
+                              </div>
+                          ))}
+                      </dl>
+                  </aside>
                 </div>
             </header>
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
+import { headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -10,6 +11,8 @@ import MotionProvider from "@/components/MotionProvider";
 import { PORTFOLIO_URL } from "@/lib/playbook-config";
 import GoogleAnalyticsEvents from "@/components/GoogleAnalyticsEvents";
 import "./globals.css";
+// The shared pb-* surfaces (black call-to-action bands, accent cards) are used across the site, not just on the guides.
+import "@/components/playbook/pb.css";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -25,11 +28,14 @@ export const metadata: Metadata = {
   description: "XcodeNexus builds websites and web apps, runs website security reviews, and automates work with chatbots and workflows. Based in Nigeria.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Set per request by src/proxy.ts. Our own inline scripts must carry it to pass the Content-Security-Policy.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     <html lang="en">
       <body
@@ -40,8 +46,9 @@ export default function RootLayout({
           id="ga-loader"
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="lazyOnload"
+          nonce={nonce}
         />
-        <Script id="ga-init" strategy="lazyOnload">
+        <Script id="ga-init" strategy="lazyOnload" nonce={nonce}>
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
@@ -61,7 +68,7 @@ gtag('config', '${GA_MEASUREMENT_ID}');`}
             NOTE: the id must not be "smartsupp" — an element id becomes a window
             property, so window.smartsupp would resolve to this script element and
             the snippet's own window.smartsupp guard would skip loading the chat. */}
-        <Script id="smartsupp-live-chat" strategy="lazyOnload">
+        <Script id="smartsupp-live-chat" strategy="lazyOnload" nonce={nonce}>
           {`var _smartsupp = _smartsupp || {};
 _smartsupp.key = '${SMARTSUPP_KEY}';
 window.smartsupp||(function(d) {

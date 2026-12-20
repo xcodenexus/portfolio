@@ -115,7 +115,7 @@ export default async function ProjectRoute({ params }: ProjectRouteProps) {
 
                         {/* TODO(Olakanla): fill in `built` for this project in src/data/projects.ts. Until then the overview text is used. */}
                         <Reveal>
-                            <h2 className={H2}>What I built</h2>
+                            <h2 className={H2}>What we built</h2>
                             <p className="text-lg font-medium leading-relaxed text-gray-500">{project.built ?? project.desc}</p>
                         </Reveal>
 
@@ -159,7 +159,7 @@ export default async function ProjectRoute({ params }: ProjectRouteProps) {
             <section className="pb-dark px-6 py-24 text-center text-white lg:px-20 lg:py-32">
                 <Reveal className="mx-auto max-w-3xl">
                     <h2 className="text-3xl font-black leading-[1.1] tracking-tight md:text-5xl">Want something like this?</h2>
-                    <p className="mt-5 text-lg font-medium text-gray-400">Tell me what you need and I&apos;ll reply within 24 hours.</p>
+                    <p className="mt-5 text-lg font-medium text-gray-400">Tell us what you need and we&apos;ll reply within 24 hours.</p>
                     <CtaLink href="/#contact" location={`project_${slug}_cta`} variant="onDark" large className="mt-10 w-full sm:w-auto">
                         Start a project
                     </CtaLink>

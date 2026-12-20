@@ -66,7 +66,7 @@ export default function Contact() {
                                 </div>
                                 <div className="min-w-0">
                                     <p className="text-[10px] font-black text-gray-600 border-b border-gray-100 pb-2 uppercase tracking-[0.2em] mb-3">WhatsApp us</p>
-                                    <a href={WHATSAPP_CHAT} target="_blank" rel="noopener noreferrer" className="text-2xl font-black tracking-tight hover:text-accent-strong transition-colors">Chat on WhatsApp</a>
+                                    <a href={WHATSAPP_CHAT} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-2xl font-black tracking-tight hover:text-accent-strong transition-colors">Chat on WhatsApp</a>
                                 </div>
                             </div>
                             <div className="flex gap-8 items-center">

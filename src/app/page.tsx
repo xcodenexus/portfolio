@@ -4,7 +4,6 @@ import ProofStrip from "@/components/ProofStrip";
 import HowWeWork from "@/components/HowWeWork";
 import Founder from "@/components/Founder";
 import Testimonials from "@/components/Testimonials";
-import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import AIResources from "@/components/AIResources";
 import Contact from "@/components/Contact";
@@ -55,9 +54,6 @@ const jsonLd = {
   ],
 };
 
-// Rebuilt at most once a day, so the proof strip's own-site security grade stays current.
-export const revalidate = 86400;
-
 // Without JavaScript, scroll-reveal sections would stay invisible. This makes them readable.
 const NO_JS_VISIBLE = '[style*="opacity:0"]{opacity:1!important;transform:none!important}';
 
@@ -77,7 +73,6 @@ export default function Home() {
         <Projects />
         <HowWeWork />
         <Founder />
-        <Skills />
         <Testimonials />
         <AIResources />
         <Contact />

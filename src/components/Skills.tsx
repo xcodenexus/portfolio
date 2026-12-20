@@ -62,9 +62,14 @@ function Timeline({ title, entries }: { title: string; entries: TimelineEntry[] 
     );
 }
 
-export default function Skills() {
+interface SkillsProps {
+    /** Adds a divider line, for when the section follows another black section. */
+    divided?: boolean;
+}
+
+export default function Skills({ divided = false }: SkillsProps) {
     return (
-        <section id="skills" className="py-32 px-6 lg:px-20 bg-black text-white">
+        <section id="skills" className={`py-32 px-6 lg:px-20 bg-black text-white ${divided ? "border-t border-gray-800" : ""}`}>
             <div className="max-w-[1400px] mx-auto">
                 <Reveal className="text-center mb-24">
                     <SectionLabel className="mb-6 justify-center">Skills / experience</SectionLabel>

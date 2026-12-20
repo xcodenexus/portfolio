@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Github, Linkedin, Mail } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import XIcon from "@/components/XIcon";
+import Skills from "@/components/Skills";
 
 const focusAreas = [
     {
@@ -178,6 +179,9 @@ export default function AboutPage() {
                     </div>
                 </section>
 
+                {/* Skills and experience, below the founder story */}
+                <Skills divided />
+
                 {/* Focus Areas */}
                 <section className="py-32 px-6 lg:px-20 bg-[#F8F7F2]">
                     <div className="max-w-[1400px] mx-auto">
@@ -251,7 +255,7 @@ export default function AboutPage() {
                                 ].map((stat) => (
                                     <div key={stat.label} className="border-b border-gray-200 pb-10 last:border-0 last:pb-0">
                                         <p className="text-5xl font-black text-black tracking-tighter mb-2">{stat.number}</p>
-                                        <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">{stat.label}</p>
+                                        <p className="text-xs font-bold text-gray-600 uppercase tracking-widest">{stat.label}</p>
                                     </div>
                                 ))}
                             </div>

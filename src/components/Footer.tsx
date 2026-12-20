@@ -18,7 +18,7 @@ const SOCIALS = [
 /** Split at the "@" so the address can only wrap there on very small screens. */
 const CONTACT_EMAIL_PARTS = [CONTACT_EMAIL.split("@")[0], `@${CONTACT_EMAIL.split("@")[1]}`] as const;
 
-const COLUMN_TITLE = "text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-5";
+const COLUMN_TITLE = "text-[10px] font-black uppercase tracking-[0.2em] text-gray-600 mb-5";
 const FOOTER_LINK =
     "inline-flex min-h-11 items-center text-sm font-bold text-black hover:text-accent transition-colors";
 
@@ -121,7 +121,7 @@ export default function Footer() {
                     </div>
                 </div>
 
-                <p className="mt-16 pt-8 border-t border-gray-200 text-gray-400 text-[10px] font-black uppercase tracking-[0.2em] text-center md:text-left">
+                <p className="mt-16 pt-8 border-t border-gray-200 text-gray-600 text-[10px] font-black uppercase tracking-[0.2em] text-center md:text-left">
                     © {new Date().getFullYear()} Olakanla Olayide. All rights reserved. <br className="md:hidden" />
                     <span className="hidden md:inline"> | </span>
                     Built with Next.js & Framer Motion.

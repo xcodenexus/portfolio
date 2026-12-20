@@ -1,6 +1,5 @@
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import RelatedPages, { type RelatedItem } from "./RelatedPages";
-import "./pb.css";
 
 interface PageShellProps {
     jsonLd: Record<string, unknown>;
