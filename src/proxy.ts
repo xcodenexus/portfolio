@@ -12,7 +12,7 @@ import { NextResponse, type NextRequest } from "next/server";
  */
 
 /** true: the browser only reports violations. false: it blocks them. */
-const REPORT_ONLY = true;
+const REPORT_ONLY = false;
 
 const IS_DEV = process.env.NODE_ENV === "development";
 
