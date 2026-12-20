@@ -8,6 +8,8 @@ import Projects from "@/components/Projects";
 import AIResources from "@/components/AIResources";
 import Contact from "@/components/Contact";
 import type { Metadata } from "next";
+import type { HeroGrade } from "@/components/OwnGradeCard";
+import { checkedAgo, getOwnGrade } from "@/lib/security-check/own-grade";
 import { AUTOMATION_PATH } from "@/content/automation";
 import { SERVICES, servicePath } from "@/content/services";
 import { personNode, professionalServiceNode, websiteNode } from "@/lib/jsonld";
@@ -54,14 +56,29 @@ const jsonLd = {
   ],
 };
 
-export default function Home() {
+/** Our own site's grade for the hero card, worded on the server. */
+async function heroGrade(): Promise<HeroGrade | null> {
+  const own = await getOwnGrade();
+  if (!own) return null;
+  return {
+    grade: own.grade,
+    host: new URL(PORTFOLIO_URL).hostname.replace(/^www\./, ""),
+    passed: own.passed,
+    total: own.total,
+    passedIds: own.passedIds,
+    checkedAgo: checkedAgo(own.checkedAt),
+  };
+}
+
+export default async function Home() {
+  const ownGrade = await heroGrade();
   return (
     <main className="min-h-screen">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
-        <Hero />
+        <Hero ownGrade={ownGrade} />
         <Pillars />
         <ProofStrip />
         <Projects />

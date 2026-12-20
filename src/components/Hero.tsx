@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
+import OwnGradeCard, { type HeroGrade } from "@/components/OwnGradeCard";
 import SecurityCheck from "@/components/security/SecurityCheck";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { buttonClass, TEXT_LINK, TEXT_LINK_ARROW } from "@/components/ui/button-styles";
@@ -25,10 +26,14 @@ const TABS: readonly { key: Tab; label: string }[] = [
     { key: "secure", label: "Secure" },
 ];
 
+interface PathPanelProps {
+    baseId: string;
+    tab: Tab;
+    onTabChange: (tab: Tab) => void;
+}
+
 /** One panel, two paths: a new project, or a site that already exists. */
-function PathPanel() {
-    const [tab, setTab] = useState<Tab>("build");
-    const baseId = useId();
+function PathPanel({ baseId, tab, onTabChange: setTab }: PathPanelProps) {
 
     function onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
         if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
@@ -105,9 +110,25 @@ function PathPanel() {
     );
 }
 
-export default function Hero() {
+interface HeroProps {
+    /** Our own site's grade from the free checker. Null when the check could not run: the card is then left out. */
+    ownGrade: HeroGrade | null;
+}
+
+export default function Hero({ ownGrade }: HeroProps) {
+    const [tab, setTab] = useState<Tab>("build");
+    const baseId = useId();
+
+    /** Switch the panel to Secure and put the cursor in the website field. */
+    function openChecker() {
+        setTab("secure");
+        requestAnimationFrame(() => {
+            document.querySelector<HTMLInputElement>(`[id="${baseId}-panel-secure"] input`)?.focus();
+        });
+    }
+
     return (
-        <section id="home" className="bg-paper px-6 pb-20 pt-32 md:pb-28 md:pt-40">
+        <section id="home" className="bg-paper px-6 pb-20 pt-32 md:pb-28 md:pt-32">
             <div className={CONTAINER}>
                 {/* Rendered visible on the server; only the rise animates, so the headline never waits for JavaScript. */}
                 <div className="animate-rise">
@@ -121,23 +142,22 @@ export default function Hero() {
                             We are a tech agency in Nigeria. We build websites and web apps, find and fix the security risks in them, and automate
                             repeat work with chatbots and workflows.
                         </p>
-                        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                             <Link href={START_PROJECT_LINK.href} className={`${buttonClass("primary", "lg")} w-full sm:w-auto`}>
                                 Start a project <ArrowUpRight size={18} aria-hidden="true" />
                             </Link>
                             <Link href={SECURITY_CHECK_LINK.href} className={`${buttonClass("secondary", "lg")} w-full sm:w-auto`}>
                                 Free security check
                             </Link>
-                        </div>
-                        <p className="mt-6">
-                            <Link href={WORK_LINK.href} className={`${TEXT_LINK} text-[15px]`}>
+                            <Link href={WORK_LINK.href} className={`${TEXT_LINK} text-[15px] sm:ml-3`}>
                                 See our work <ArrowUpRight size={16} aria-hidden="true" className={TEXT_LINK_ARROW} />
                             </Link>
-                        </p>
+                        </div>
+                        {ownGrade && <OwnGradeCard result={ownGrade} onCheckYours={openChecker} />}
                     </div>
 
                     <div className="lg:col-span-6">
-                        <PathPanel />
+                        <PathPanel baseId={baseId} tab={tab} onTabChange={setTab} />
                     </div>
                 </div>
 
