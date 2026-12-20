@@ -10,10 +10,6 @@ import XIcon from "./XIcon";
 /** Only the tools actually used to build client sites. */
 const STACK = ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js"];
 
-const WHATSAPP_NUMBER = "2349033211222";
-const WHATSAPP_MESSAGE = "Hi Olakanla, I'd like a website for my business.";
-const WHATSAPP_CHAT_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
-
 export default function Hero() {
     return (
         <section id="home" className="relative min-h-[90vh] flex items-center pt-32 pb-20 px-6 lg:px-20 overflow-hidden bg-[#F8F7F2]">
@@ -35,7 +31,7 @@ export default function Hero() {
                     </h1>
 
                     <p className="text-base md:text-lg text-gray-500 max-w-2xl mb-12 leading-relaxed font-medium">
-                        I build modern websites and web apps with React and Next.js, with security built in from day one. Live in weeks, not months.
+                        I build modern websites and web apps, and review existing ones for security risks, then fix what I find.
                     </p>
 
                     <div className="flex flex-wrap items-center gap-x-8 gap-y-6 mb-16">
@@ -47,12 +43,10 @@ export default function Hero() {
                             Start A Project <ArrowUpRight size={18} strokeWidth={3} />
                         </motion.a>
                         <motion.a
-                            href={WHATSAPP_CHAT_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href="/security"
                             className="border-2 border-black text-black px-8 py-[18px] rounded-full font-black text-sm tracking-widest uppercase inline-flex items-center gap-2 hover:bg-black hover:text-white transition-all"
                         >
-                            <WhatsAppIcon size={18} /> WhatsApp Me
+                            Get A Free Security Check
                         </motion.a>
                         <motion.a
                             href="#projects"

@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import SecurityBanner from "@/components/SecurityBanner";
 import BuildItYourself from "@/components/BuildItYourself";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
@@ -62,6 +63,7 @@ export default function Home() {
           <style dangerouslySetInnerHTML={{ __html: NO_JS_VISIBLE }} />
         </noscript>
         <Hero />
+        <SecurityBanner />
         <About />
         <BuildItYourself />
         <Skills />

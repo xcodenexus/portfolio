@@ -1,4 +1,5 @@
 import type { FaqItem } from "@/components/playbook/Faq";
+import { SECURITY_META_DESCRIPTION, SECURITY_META_TITLE, SECURITY_PATH } from "@/content/security";
 
 export type ServiceSlug = "business-websites" | "web-apps" | "website-security";
 
@@ -127,50 +128,19 @@ export const SERVICES: readonly ServiceContent[] = [
     },
     {
         slug: "website-security",
-        title: "Security check and hardening",
-        footerLabel: "Website security",
-        promise: "Protect your site or app from common attacks.",
-        includes: ["Review against common vulnerabilities (OWASP Top 10)", "Fixes", "Advice"],
-        metaTitle: "Website Security Audit & Hardening in Nigeria | XcodeNexus",
-        metaDescription:
-            "A website security review against the OWASP Top 10, with fixes and clear advice, to protect your site or web app from common attacks. Based in Nigeria.",
-        h1: "Website security audit and hardening in Nigeria",
-        intro:
-            "For owners of websites and web apps who want to know how exposed they are, and have the common weak spots found and fixed before someone else finds them.",
-        audience: [
-            "Businesses whose site handles customer details, logins or payments",
-            "Owners who have noticed suspicious activity, like attempts to get into the site",
-            "Anyone about to launch who wants a second pair of eyes on the security",
-        ],
-        included: [
-            { title: "OWASP Top 10 review", text: "Your site or app is checked against the most common web vulnerabilities." },
-            { title: "Fixes", text: "The problems found are fixed, not just listed in a report." },
-            { title: "Clear advice", text: "Plain-language advice on what was found and how to stay safe going forward." },
-            { title: "Hardening", text: "Tightening the setup so the common attacks have less to work with." },
-        ],
-        projectNames: ["Agape Comfort Care"],
-        faqs: [
-            {
-                q: "How much does a security check cost?",
-                a: "It depends on the size of the site or app and how much needs fixing. Tell me what you have and I send you a clear scope, price and timeline.",
-            },
-            {
-                q: "How long does a security review take?",
-                a: "It depends on the scope. I share what I find as I go, and fixes follow in the same engagement.",
-            },
-            {
-                q: "What do you need from me?",
-                a: "The address of the site or access to the app, a description of what it does, and any areas you are most worried about. I will tell you exactly what access I need and agree it with you first.",
-            },
-            {
-                q: "Can you fix a site that has already been attacked?",
-                a: "I can help with the review and fixes. If you suspect an attack, contact me early with what you have noticed so we can look at it quickly.",
-            },
-            {
-                q: "Will you keep checking after the fixes?",
-                a: "I stay on for follow-up fixes and advice, and we can agree a regular check if you want one.",
-            },
-        ],
+        title: "Security review",
+        footerLabel: "Security",
+        promise: "Find out what puts your site at risk, then get it fixed.",
+        includes: ["Free quick check", "Private report ranked by risk", "Fixes and a re-check"],
+        // The full page lives at /security (see src/content/security.ts). These fields are kept for the homepage card and footer.
+        metaTitle: SECURITY_META_TITLE,
+        metaDescription: SECURITY_META_DESCRIPTION,
+        h1: "Find out what puts your website at risk, then get it fixed.",
+        intro: "",
+        audience: [],
+        included: [],
+        projectNames: [],
+        faqs: [],
         ogImage: "/og/service-website-security.jpg",
     },
 ];
@@ -180,5 +150,7 @@ export function getService(slug: string): ServiceContent | undefined {
 }
 
 export function servicePath(slug: ServiceSlug): string {
+    // The security service has its own landing page at /security.
+    if (slug === "website-security") return SECURITY_PATH;
     return `/services/${slug}`;
 }

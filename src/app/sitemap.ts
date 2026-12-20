@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SERVICES, servicePath } from "@/content/services";
+import { SECURITY_SAMPLE_REPORT_PATH } from "@/content/security";
 import { CASE_STUDY_PROJECTS, projectPath } from "@/data/project-pages";
 import {
     AI_GUIDE_URL,
@@ -22,6 +23,7 @@ const ENTRIES: readonly Entry[] = [
     { path: "/", lastModified: SITE_LAST_MODIFIED, priority: 1 },
     { path: "/about", lastModified: SITE_LAST_MODIFIED, priority: 0.6 },
     ...SERVICES.map((service) => ({ path: servicePath(service.slug), lastModified: SITE_LAST_MODIFIED, priority: 0.9 })),
+    { path: SECURITY_SAMPLE_REPORT_PATH, lastModified: SITE_LAST_MODIFIED, priority: 0.7 },
     ...CASE_STUDY_PROJECTS.map((project) => ({ path: projectPath(project), lastModified: SITE_LAST_MODIFIED, priority: 0.6 })),
     { path: AI_GUIDE_URL, lastModified: LAST_UPDATED, priority: 0.7 },
     { path: PROMPT_LESSON_URL, lastModified: LAST_UPDATED, priority: 0.7 },

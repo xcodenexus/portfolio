@@ -39,3 +39,12 @@ body {
   background-color: var(--accent);
   color: white;
 }
+
+/* Printing (for example "Save as PDF" on /security/authorization): hide the site chrome. */
+@media print {
+  header[class*="fixed"],
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}

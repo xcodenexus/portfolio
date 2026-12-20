@@ -12,12 +12,13 @@ interface ServiceRouteProps {
 }
 
 export function generateStaticParams() {
-    return SERVICES.map((service) => ({ slug: service.slug }));
+    // The security service lives at /security, so it has no page here.
+    return SERVICES.filter((service) => service.slug !== "website-security").map((service) => ({ slug: service.slug }));
 }
 
 export async function generateMetadata({ params }: ServiceRouteProps): Promise<Metadata> {
     const service = getService((await params).slug);
-    if (!service) return {};
+    if (!service || service.slug === "website-security") return {};
     const url = pageUrl(servicePath(service.slug));
     return {
         metadataBase: new URL(PORTFOLIO_URL),
@@ -43,7 +44,7 @@ export async function generateMetadata({ params }: ServiceRouteProps): Promise<M
 
 export default async function ServiceRoute({ params }: ServiceRouteProps) {
     const service = getService((await params).slug);
-    if (!service) notFound();
+    if (!service || service.slug === "website-security") notFound();
 
     const path = servicePath(service.slug);
     const jsonLd = {

@@ -15,6 +15,9 @@ const SERVICE_ICONS: Record<ServiceSlug, LucideIcon> = {
 
 const steps = HOW_IT_WORKS_STEPS;
 
+/** The security review is the featured offer, so it comes first. */
+const OFFERS = [...SERVICES].sort((a, b) => Number(b.slug === "website-security") - Number(a.slug === "website-security"));
+
 const strengths = ["AI-assisted workflow, faster delivery", "Security-first builds"];
 
 export default function About() {
@@ -68,9 +71,14 @@ export default function About() {
 
                 {/* The three offers sit in one row, so there is no empty column beside them */}
                 <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {SERVICES.map((offer, idx) => (
+                    {OFFERS.map((offer, idx) => {
+                        const featured = offer.slug === "website-security";
+                        return (
                         <Reveal as="li" key={offer.title} delay={idx * 0.1} className="flex">
-                            <div className="flex w-full flex-col bg-white p-8 rounded-sm border border-gray-100 hover:shadow-xl hover:shadow-black/5 hover:-translate-y-1 transition-all duration-300">
+                            <div className={`flex w-full flex-col bg-white p-8 rounded-sm border ${featured ? "border-accent shadow-xl shadow-accent/10" : "border-gray-100"} hover:shadow-xl hover:shadow-black/5 hover:-translate-y-1 transition-all duration-300`}>
+                                {featured && (
+                                    <span className="mb-4 w-fit rounded-full bg-[#F8F7F2] px-4 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong">New</span>
+                                )}
                                 <span className="mb-6 flex size-12 items-center justify-center rounded-full bg-accent/10 text-accent">
                                     {(() => { const Icon = SERVICE_ICONS[offer.slug]; return <Icon size={22} aria-hidden="true" />; })()}
                                 </span>
@@ -88,10 +96,10 @@ export default function About() {
 
                                 <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2">
                                     <a
-                                        href="#contact"
+                                        href={featured ? "/security#request" : "#contact"}
                                         className="inline-flex min-h-11 w-fit items-center gap-2 border border-black text-black px-6 py-3 rounded-full text-[10px] font-black uppercase tracking-[0.2em] hover:bg-accent-strong hover:text-white hover:border-accent transition-all"
                                     >
-                                        Get a quote <ArrowUpRight size={14} strokeWidth={3} />
+                                        {featured ? "Free quick check" : "Get a quote"} <ArrowUpRight size={14} strokeWidth={3} />
                                     </a>
                                     <Link
                                         href={servicePath(offer.slug)}
@@ -102,7 +110,8 @@ export default function About() {
                                 </div>
                             </div>
                         </Reveal>
-                    ))}
+                        );
+                    })}
                 </ul>
 
                 {/* How it works */}

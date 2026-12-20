@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Github, Linkedin } from "lucide-react";
+import { SECURITY_SAMPLE_REPORT_PATH } from "@/content/security";
 import { SERVICES, servicePath } from "@/content/services";
 import { LEARN_LINKS } from "@/lib/learn-links";
 import { CONTACT_EMAIL, CONTACT_LINK, SECTION_LINKS, SOCIAL_URLS, WHATSAPP_CHAT } from "@/lib/site";
@@ -70,6 +71,11 @@ export default function Footer() {
                                     </Link>
                                 </li>
                             ))}
+                            <li>
+                                <Link href={SECURITY_SAMPLE_REPORT_PATH} className={FOOTER_LINK}>
+                                    Sample security report
+                                </Link>
+                            </li>
                         </ul>
                     </nav>
 

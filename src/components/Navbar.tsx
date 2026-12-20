@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { CONTACT_LINK, HIRE_LINK, SECTION_LINKS } from "@/lib/site";
+import { CONTACT_LINK, HIRE_LINK, SECTION_LINKS, SECURITY_LINK } from "@/lib/site";
 import { LEARN_LINKS } from "@/lib/learn-links";
 import Logo from "./Logo";
 
@@ -108,6 +108,9 @@ export default function Navbar() {
                             {link.name}
                         </Link>
                     ))}
+                    <Link href={SECURITY_LINK.href} className={`${NAV_LINK} ${FOCUS}`}>
+                        {SECURITY_LINK.name}
+                    </Link>
                     <LearnDropdown />
                     <Link href={CONTACT_LINK.href} className={`${NAV_LINK} ${FOCUS}`}>
                         {CONTACT_LINK.name}
@@ -151,6 +154,15 @@ export default function Navbar() {
                                 </Link>
                             </li>
                         ))}
+                        <li>
+                            <Link
+                                href={SECURITY_LINK.href}
+                                onClick={closeMenu}
+                                className="flex min-h-12 items-center text-sm font-black uppercase tracking-widest hover:text-accent transition-colors"
+                            >
+                                {SECURITY_LINK.name}
+                            </Link>
+                        </li>
                         <li className="py-2">
                             <p className="flex min-h-12 items-center text-sm font-black uppercase tracking-widest">Learn</p>
                             <ul className="border-l-2 border-accent/30 pl-4">

@@ -8,6 +8,7 @@ export const SECTION_LINKS = [
     { name: "Skills", href: "/#skills" },
 ] as const;
 
+export const SECURITY_LINK = { name: "Security", href: "/security" } as const;
 export const CONTACT_LINK = { name: "Contact", href: "/#contact" } as const;
 export const HIRE_LINK = { name: "Hire me", href: "/#contact" } as const;
 

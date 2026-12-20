@@ -79,17 +79,18 @@ function requestOnce(url: URL, { rejectUnauthorized = true, readBody, deadline }
                 ...(isHttps ? { rejectUnauthorized, servername: url.hostname } : {}),
             },
             (response) => {
+                // Read the certificate now: once the body is cut off the socket is closed and it is no longer available.
+                const socket = response.socket as TLSSocket;
+                const tls: Response["tls"] = isHttps
+                    ? {
+                          authorized: socket.authorized,
+                          authorizationError: socket.authorizationError?.toString(),
+                          validTo: typeof socket.getPeerCertificate === "function" ? socket.getPeerCertificate().valid_to : undefined,
+                      }
+                    : undefined;
                 const finish = (body: string) => {
                     clearTimeout(timer);
-                    const socket = response.socket as TLSSocket;
-                    const certificate = isHttps && typeof socket.getPeerCertificate === "function" ? socket.getPeerCertificate() : undefined;
-                    resolve({
-                        status: response.statusCode ?? 0,
-                        headers: response.headers,
-                        body,
-                        url,
-                        tls: isHttps ? { authorized: socket.authorized, authorizationError: socket.authorizationError?.toString(), validTo: certificate?.valid_to } : undefined,
-                    });
+                    resolve({ status: response.statusCode ?? 0, headers: response.headers, body, url, tls });
                 };
                 if (!readBody) {
                     response.destroy();

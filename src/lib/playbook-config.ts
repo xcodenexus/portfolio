@@ -28,7 +28,7 @@ export const BUILD_WEBSITES_URL = "/build-websites-with-ai";
 /** ISO date. Shown as "Last updated" and used for Article dateModified. */
 export const LAST_UPDATED = "2026-11-18";
 /** ISO date of the last site-wide content update, used as lastModified in the sitemap. */
-export const SITE_LAST_MODIFIED = "2026-12-19";
+export const SITE_LAST_MODIFIED = "2026-12-20";
 export const DATE_PUBLISHED = "2026-11-17";
 
 export const PRODUCT_NAME = "The AI Side Hustle Playbook";
