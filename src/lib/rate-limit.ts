@@ -24,9 +24,16 @@ function redisConfig(): { url: string; token: string } | null {
     return url && token ? { url: url.replace(/\/$/, ""), token } : null;
 }
 
+/**
+ * The visitor's address, from headers the platform sets rather than ones a visitor can forge. On Vercel,
+ * `x-vercel-forwarded-for` (and `x-real-ip`) are written by the platform. If neither is present, the rightmost
+ * `x-forwarded-for` hop is used, because that is the one our own proxy appended; the leftmost can be supplied by the client.
+ */
 export function clientIp(headers: Headers): string {
-    const forwarded = headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-    return forwarded || headers.get("x-real-ip")?.trim() || "unknown";
+    const platform = headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() || headers.get("x-real-ip")?.trim();
+    if (platform) return platform;
+    const hops = headers.get("x-forwarded-for")?.split(",").map((hop) => hop.trim()).filter(Boolean) ?? [];
+    return hops[hops.length - 1] || "unknown";
 }
 
 function bucketKey(scope: string, ip: string): string {

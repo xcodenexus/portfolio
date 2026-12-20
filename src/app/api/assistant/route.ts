@@ -11,6 +11,9 @@ const MAX_HISTORY = 21; // 10 questions, 10 answers, plus the one being asked
 const MAX_OUTPUT_TOKENS = 500;
 const HOURLY_LIMIT = 20;
 const WINDOW_SECONDS = 3600;
+const DAY_SECONDS = 86_400;
+/** Everyone together, per day: a ceiling on spend that spoofed or rotating addresses cannot get around. Override with AI_DAILY_CAP. */
+const DEFAULT_DAILY_CAP = 500;
 const UPSTREAM_TIMEOUT_MS = 20_000;
 
 interface ChatMessage {
@@ -90,6 +93,15 @@ export async function POST(request: Request) {
         return NextResponse.json(
             { error: "You have used the demo a lot this hour. Please try again later, or chat with us on WhatsApp." },
             { status: 429, headers: { ...NO_STORE, "Retry-After": String(limit.retryAfter) } },
+        );
+    }
+
+    const dailyCap = Number(process.env.AI_DAILY_CAP) > 0 ? Number(process.env.AI_DAILY_CAP) : DEFAULT_DAILY_CAP;
+    const global = await checkRateLimit("assistant-global", "all", dailyCap, DAY_SECONDS);
+    if (!global.allowed) {
+        return NextResponse.json(
+            { error: "The demo has reached its daily limit. Please try again tomorrow, or chat with us on WhatsApp." },
+            { status: 429, headers: { ...NO_STORE, "Retry-After": String(global.retryAfter) } },
         );
     }
 
