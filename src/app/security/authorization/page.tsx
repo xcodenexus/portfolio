@@ -66,7 +66,7 @@ const SECTIONS: readonly Section[] = [
         title: "5. Allowed and not-allowed methods",
         body: (
             <>
-                <p className="font-bold">Allowed:</p>
+                <p className="font-semibold">Allowed:</p>
                 <ul className="mt-2 list-disc space-y-1 pl-6">
                     <li>Looking at what a visitor can see: pages, headers, certificates, visible software versions.</li>
                     <li>Checking for exposed files and pages that should not be public.</li>
@@ -75,7 +75,7 @@ const SECTIONS: readonly Section[] = [
                         client has agreed to it in writing.
                     </li>
                 </ul>
-                <p className="mt-4 font-bold">Not allowed:</p>
+                <p className="mt-4 font-semibold">Not allowed:</p>
                 <ul className="mt-2 list-disc space-y-1 pl-6">
                     <li>Denial-of-service testing, or anything meant to overload or take the site down.</li>
                     <li>Social engineering, such as phishing you, your staff or your customers.</li>
@@ -139,21 +139,21 @@ const SECTIONS: readonly Section[] = [
 
 export default function AuthorizationPage() {
     return (
-        <main className="bg-[#F8F7F2] px-6 pb-24 pt-36 text-black print:bg-white print:p-0 lg:px-20 lg:pt-44">
+        <main className="bg-paper px-6 pb-24 pt-36 text-ink print:bg-white print:p-0 lg:pt-44">
             <div className="mx-auto max-w-3xl">
                 <div className="no-print mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-sm font-bold text-gray-600">Read this, fill it in with us, then confirm it before any review beyond the free quick check.</p>
+                    <p className="text-sm font-semibold text-gray-600">Read this, fill it in with us, then confirm it before any review beyond the free quick check.</p>
                     <PrintButton />
                 </div>
 
                 <p
                     role="note"
-                    className="mb-10 rounded-sm border-2 border-black bg-white p-4 text-sm font-black uppercase tracking-[0.15em]"
+                    className="mb-10 rounded-2xl border-2 border-black bg-white p-4 text-sm font-mono"
                 >
                     This template is not legal advice.
                 </p>
 
-                <h1 className="text-4xl font-black leading-[1.1] tracking-tight md:text-5xl">Security review: scope and authorization</h1>
+                <h1 className="text-display">Security review: scope and authorization</h1>
                 <p className="mt-6 text-lg font-medium leading-relaxed text-gray-700">
                     This page says what we will test, what we will not, and that the person asking has the right to ask. Nothing beyond
                     the free quick check starts until it is filled in and confirmed.
@@ -162,7 +162,7 @@ export default function AuthorizationPage() {
                 <div className="mt-12 space-y-10">
                     {SECTIONS.map((section) => (
                         <section key={section.title} className="break-inside-avoid font-medium leading-relaxed text-gray-800">
-                            <h2 className="mb-3 text-xl font-black tracking-tight text-black md:text-2xl">{section.title}</h2>
+                            <h2 className="mb-3 text-xl font-semibold tracking-tight text-ink md:text-2xl">{section.title}</h2>
                             {section.body}
                         </section>
                     ))}

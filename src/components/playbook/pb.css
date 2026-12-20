@@ -14,28 +14,26 @@
 .pb-glow {
     position: relative;
     isolation: isolate;
-    background:
-        radial-gradient(700px 320px at 10% 0%, rgba(255, 92, 0, 0.22), transparent 65%),
-        #000;
+    background: var(--ink-surface);
 }
 
 .pb-card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: border-color 0.2s ease;
 }
 .pb-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+    border-color: var(--line-strong);
 }
 
 .pb-letter {
     position: absolute;
     right: 0.75rem;
     top: -0.5rem;
-    font-size: 6.5rem;
-    font-weight: 900;
+    font-size: 5rem;
+    font-weight: 500;
     line-height: 1;
-    color: var(--accent);
-    opacity: 0.12;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    color: var(--ink);
+    opacity: 0.05;
     pointer-events: none;
     user-select: none;
 }
@@ -43,8 +41,5 @@
 @media (prefers-reduced-motion: reduce) {
     .pb-card {
         transition: none;
-    }
-    .pb-card:hover {
-        transform: none;
     }
 }

@@ -18,7 +18,7 @@ export default function PageShell({ jsonLd, breadcrumb, related, children }: Pag
     const graph = [...((jsonLd["@graph"] as unknown[] | undefined) ?? []), breadcrumbJsonLd([breadcrumb])];
     const structuredData = { "@context": "https://schema.org", "@graph": graph };
     return (
-        <div className="bg-[#F8F7F2] font-sans text-black">
+        <div className="bg-paper font-sans text-ink">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
@@ -27,8 +27,8 @@ export default function PageShell({ jsonLd, breadcrumb, related, children }: Pag
             />
             <main className="min-h-screen">{children}</main>
             {related && related.length > 0 && <RelatedPages items={related} />}
-            <aside aria-label="Notice" className="border-t border-gray-100 bg-white px-6 py-10 lg:px-20">
-                <p className="mx-auto max-w-[1400px] text-sm font-medium leading-relaxed text-gray-500">
+            <aside aria-label="Notice" className="border-t border-line bg-white px-6 py-10">
+                <p className="mx-auto max-w-6xl text-sm font-medium leading-relaxed text-muted">
                     This is educational content. It makes no income promises. It is not legal,
                     tax or financial advice. AI tools change often and can be wrong, so always
                     check the results. Your results depend on your effort, skills and market.

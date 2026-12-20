@@ -60,10 +60,12 @@ const jsonLd = {
 };
 
 export default function AutomationRoute() {
+    // Read on the server per request. Without a provider the page shows a scripted sample and never calls /api/assistant.
+    const aiEnabled = Boolean(process.env.AI_API_KEY && process.env.AI_BASE_URL);
     return (
         <main>
             <JsonLd data={jsonLd} />
-            <AutomationPage />
+            <AutomationPage aiEnabled={aiEnabled} />
         </main>
     );
 }

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { AlertTriangle, CheckCircle2, Search, XCircle } from "lucide-react";
+import { buttonClass } from "@/components/ui/button-styles";
 import type { CheckResult, CheckStatus, Evaluation, Grade } from "@/lib/security-check/evaluate";
 
 type Variant = "full" | "compact";
@@ -24,7 +25,7 @@ const DISCLAIMER = "This checks only basic public settings. A good grade does no
 const GRADE_STYLE: Record<Grade, string> = {
     A: "bg-green-700 text-white",
     B: "bg-lime-700 text-white",
-    C: "bg-yellow-600 text-black",
+    C: "bg-yellow-600 text-ink",
     D: "bg-orange-700 text-white",
     F: "bg-red-700 text-white",
 };
@@ -63,12 +64,12 @@ function EmailSummary({ result }: { result: CheckResponse }) {
     }
 
     if (status === "sent") {
-        return <p role="status" className="font-bold text-green-800">Thanks. We will email this summary to you.</p>;
+        return <p role="status" className="font-medium text-green-800">Thanks. We will email this summary to you.</p>;
     }
 
     return (
         <form onSubmit={handleSubmit} className="space-y-3">
-            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">Email me this summary</p>
+            <p className="text-label text-muted">Email me this summary</p>
             <input type="hidden" name="_gotcha" />
             <label className="sr-only" htmlFor="check-email">Your email address</label>
             <input
@@ -78,17 +79,17 @@ function EmailSummary({ result }: { result: CheckResponse }) {
                 required
                 autoComplete="email"
                 placeholder="you@example.com"
-                className="min-h-12 w-full rounded-sm border border-gray-200 bg-white px-4 font-medium text-black placeholder:text-gray-500"
+                className="min-h-12 w-full rounded-[10px] border border-line bg-surface px-4 text-ink placeholder:text-muted"
             />
-            <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm font-medium leading-relaxed text-black">
+            <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm leading-relaxed text-body">
                 <input name="consent" type="checkbox" value="yes" required className="mt-1 size-5 shrink-0 accent-[#C2410C]" />
                 <span>I agree that XcodeNexus may email me this summary and follow up about it.</span>
             </label>
-            {status === "error" && <p role="alert" className="text-xs font-bold text-red-700">Something went wrong. Please try again.</p>}
+            {status === "error" && <p role="alert" className="text-sm font-medium text-red-700">Something went wrong. Please try again.</p>}
             <button
                 type="submit"
                 disabled={status === "loading"}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-black px-8 text-xs font-black uppercase tracking-[0.2em] text-black transition-all hover:bg-black hover:text-white disabled:opacity-70"
+                className={buttonClass("secondary", "md")}
             >
                 {status === "loading" ? "Sending..." : "Email me this summary"}
             </button>
@@ -98,50 +99,50 @@ function EmailSummary({ result }: { result: CheckResponse }) {
 
 function Results({ result }: { result: CheckResponse }) {
     return (
-        <div className="mt-8 space-y-6">
+        <div className="mt-8 space-y-5">
             <div className="flex flex-wrap items-center gap-5">
                 <span
                     aria-label={`Grade ${result.grade}`}
-                    className={`flex size-24 shrink-0 items-center justify-center rounded-sm text-6xl font-black ${GRADE_STYLE[result.grade]}`}
+                    className={`flex size-20 shrink-0 items-center justify-center rounded-2xl font-mono text-5xl font-medium ${GRADE_STYLE[result.grade]}`}
                 >
                     {result.grade}
                 </span>
                 <div>
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">Result for</p>
-                    <p className="break-all text-xl font-black tracking-tight text-black">{result.host}</p>
-                    <p className="mt-1 font-bold text-gray-700">Score {result.score} out of 100</p>
+                    <p className="text-label text-muted">Result for</p>
+                    <p className="break-all text-h3 text-ink">{result.host}</p>
+                    <p className="mt-1 font-mono text-sm text-muted">Score {result.score}/100</p>
                 </div>
             </div>
 
-            {result.skippedNote && <p className="font-medium text-gray-700">{result.skippedNote}</p>}
+            {result.skippedNote && <p className="text-body">{result.skippedNote}</p>}
 
-            <ul className="space-y-3">
+            <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
                 {result.checks.map((check: CheckResult) => (
-                    <li key={check.id} className="flex gap-3 rounded-sm border border-gray-100 bg-white p-4">
+                    <li key={check.id} className="flex gap-3 p-4 md:p-5">
                         <StatusIcon status={check.status} />
                         <div className="min-w-0">
-                            <p className="font-black text-black">
-                                {check.title} <span className={`ml-1 text-[10px] uppercase tracking-[0.2em] ${STATUS_TEXT[check.status]}`}>{STATUS_LABEL[check.status]}</span>
+                            <p className="font-medium text-ink">
+                                {check.title} <span className={`ml-1 text-label ${STATUS_TEXT[check.status]}`}>{STATUS_LABEL[check.status]}</span>
                             </p>
-                            <p className="mt-1 font-medium leading-relaxed text-gray-700">{check.explanation}</p>
-                            {check.fix && <p className="mt-1 text-sm font-medium leading-relaxed text-gray-600"><strong className="text-black">Fix:</strong> {check.fix}</p>}
+                            <p className="mt-1 leading-relaxed text-body">{check.explanation}</p>
+                            {check.fix && <p className="mt-1 text-sm leading-relaxed text-muted"><strong className="font-medium text-ink">Fix:</strong> {check.fix}</p>}
                         </div>
                     </li>
                 ))}
             </ul>
 
-            <p className="rounded-sm border-2 border-black bg-white p-4 text-sm font-bold text-black">{DISCLAIMER}</p>
+            <p className="rounded-2xl border border-line bg-paper p-4 text-sm text-body">{DISCLAIMER}</p>
 
             <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
                 <Link
                     href="/security#request"
-                    className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent-strong px-8 text-xs font-black uppercase tracking-[0.2em] text-white transition-colors hover:bg-black"
+                    className={buttonClass("primary", "md")}
                 >
                     Get the full private review
                 </Link>
             </div>
 
-            <div className="rounded-sm bg-white p-5">
+            <div className="rounded-2xl border border-line bg-surface p-5">
                 <EmailSummary result={result} />
             </div>
         </div>
@@ -176,7 +177,10 @@ export default function SecurityCheck({ variant = "full" }: { variant?: Variant 
 
     return (
         <div id="check" className="scroll-mt-24">
-            <form onSubmit={handleSubmit} className={`flex flex-col gap-3 ${compact ? "" : "sm:flex-row"}`}>
+            <form
+                onSubmit={handleSubmit}
+                className="flex flex-col gap-1.5 rounded-[14px] border border-line bg-surface p-1.5 transition-colors focus-within:border-line-strong has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-accent-strong sm:flex-row sm:items-center"
+            >
                 <label htmlFor={inputId} className="sr-only">Website address</label>
                 <input
                     id={inputId}
@@ -186,24 +190,24 @@ export default function SecurityCheck({ variant = "full" }: { variant?: Variant 
                     autoComplete="url"
                     required
                     placeholder="yourwebsite.com"
-                    className="min-h-14 w-full flex-1 rounded-sm border border-gray-200 bg-white px-5 font-medium text-black placeholder:text-gray-500 focus:ring-2 focus:ring-accent"
+                    className="min-h-12 w-full min-w-0 flex-1 rounded-[10px] bg-transparent px-3.5 text-base text-ink placeholder:text-muted focus:outline-none focus-visible:outline-none"
                 />
                 <button
                     type="submit"
                     disabled={loading}
-                    className="inline-flex min-h-14 shrink-0 items-center justify-center gap-2 rounded-full bg-accent-strong px-8 text-xs font-black uppercase tracking-[0.2em] text-white shadow-xl shadow-accent/20 transition-colors hover:bg-black disabled:cursor-wait disabled:opacity-70"
+                    className={`${buttonClass("primary", "md")} shrink-0`}
                 >
                     <Search size={16} aria-hidden="true" /> {loading ? "Checking..." : "Check my site"}
                 </button>
             </form>
 
             <div aria-live="polite">
-                {loading && <p className="mt-6 font-bold text-gray-700">Checking the site. This takes a few seconds.</p>}
-                {state.phase === "error" && <p role="alert" className="mt-6 font-bold text-red-700">{state.message}</p>}
+                {loading && <p className="mt-5 font-mono text-sm text-muted">Checking the site. This takes a few seconds.</p>}
+                {state.phase === "error" && <p role="alert" className="mt-5 font-medium text-red-700">{state.message}</p>}
                 {state.phase === "done" && <Results result={state.result} />}
             </div>
 
-            {state.phase !== "done" && !compact && <p className="mt-4 text-sm font-medium text-gray-600">{DISCLAIMER}</p>}
+            {state.phase !== "done" && !compact && <p className="mt-4 text-sm text-muted">{DISCLAIMER}</p>}
         </div>
     );
 }

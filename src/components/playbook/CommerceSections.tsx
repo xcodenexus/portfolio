@@ -44,23 +44,21 @@ export const PLAYBOOK_FAQS: readonly FaqItem[] = [
     },
 ];
 
-const H2 = "text-3xl md:text-5xl font-black leading-[1.1] tracking-tight";
+const H2 = "text-h2";
 
 export function PriceSection() {
     return (
-        <section className="bg-white px-6 py-24 lg:px-20">
-            <Reveal className="relative mx-auto max-w-xl">
-                <span className="absolute -top-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-accent-strong px-5 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-white shadow-lg shadow-accent/20">
-                    Instant PDF download via Selar
-                </span>
-                <div className="rounded-sm border border-gray-100 bg-[#F8F7F2] p-6 pt-12 text-center shadow-xl shadow-black/5 md:p-10 md:pt-14">
-                    <h2 className={`${H2} text-black`}>Get the Playbook</h2>
-                    <p className="mt-5 text-6xl font-black tracking-tighter text-accent-large">{PRICE_LABEL}</p>
-                    <p className="mt-2 text-sm font-bold text-gray-500">One payment. No subscription.</p>
-                    <ul className="mx-auto mt-8 max-w-sm space-y-3 text-left font-medium text-black">
+        <section className="border-t border-line bg-paper px-6 py-24 md:py-32">
+            <Reveal className="mx-auto max-w-xl">
+                <div className="rounded-2xl border border-ink bg-surface p-7 text-center md:p-10">
+                    <p className="mb-5 text-label text-muted">Instant PDF download via Selar</p>
+                    <h2 className={`${H2} text-ink`}>Get the Playbook</h2>
+                    <p className="mt-5 font-mono text-3xl font-medium text-ink">{PRICE_LABEL}</p>
+                    <p className="mt-2 text-sm text-muted">One payment. No subscription.</p>
+                    <ul className="mx-auto mt-8 max-w-sm space-y-2.5 border-t border-line pt-6 text-left text-body">
                         {YOU_GET.map((item) => (
                             <li key={item} className="flex gap-3">
-                                <span aria-hidden="true" className="font-black text-accent">✓</span>
+                                <span aria-hidden="true" className="text-ink">✓</span>
                                 <span>{item}</span>
                             </li>
                         ))}
@@ -68,7 +66,7 @@ export function PriceSection() {
                     <BuyButton location="price_box" large className="mt-10 w-full">
                         Get the Playbook
                     </BuyButton>
-                    <p className="mt-4 text-sm font-medium text-gray-500">Payment is handled securely by Selar.</p>
+                    <p className="mt-4 text-sm text-muted">Payment is handled securely by Selar.</p>
                 </div>
             </Reveal>
         </section>
@@ -77,24 +75,24 @@ export function PriceSection() {
 
 export function AuthorSection() {
     return (
-        <section className="bg-[#F8F7F2] px-6 py-24 lg:px-20">
-            <Reveal className="mx-auto flex max-w-3xl flex-col gap-6 rounded-sm border border-gray-100 bg-white p-8 md:flex-row md:items-center md:p-10">
+        <section className="border-t border-line bg-paper px-6 py-24 md:py-32">
+            <Reveal className="mx-auto flex max-w-3xl flex-col gap-6 rounded-2xl border border-line bg-surface p-7 md:flex-row md:items-center md:p-10">
                 <span
                     aria-hidden="true"
-                    className="grid size-16 shrink-0 place-items-center rounded-full bg-black text-xl font-black text-accent"
+                    className="grid size-16 shrink-0 place-items-center rounded-full border border-line font-mono text-lg text-ink"
                 >
                     XN
                 </span>
                 <div>
-                    <h2 className="text-3xl font-black leading-[1.1] tracking-tight text-black md:text-4xl">About the author</h2>
-                    <p className="mt-3 font-black text-accent-strong">XcodeNexus: Build. Secure. Scale.</p>
-                    <p className="mt-3 text-lg font-medium leading-relaxed text-gray-500">
+                    <h2 className="text-ink text-h2">About the author</h2>
+                    <p className="mt-3 text-label text-muted">XcodeNexus: Build. Secure. Scale.</p>
+                    <p className="mt-3 text-lg leading-relaxed text-body">
                         I&apos;m a solo full-stack developer with a cybersecurity background. I build
                         websites and web apps for clients.
                     </p>
                     <a
                         href={PORTFOLIO_URL}
-                        className="mt-5 inline-flex min-h-11 items-center text-[10px] font-black uppercase tracking-[0.2em] text-black underline decoration-accent decoration-2 underline-offset-8 hover:text-accent focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent"
+                        className="mt-5 inline-flex min-h-11 items-center font-medium text-ink underline underline-offset-4"
                     >
                         See my portfolio
                     </a>

@@ -19,13 +19,13 @@ const WHATSAPP_CHAT = `${WHATSAPP_URL}?text=${encodeURIComponent("Hi XcodeNexus,
 
 function OfflineNotice() {
     return (
-        <div className="flex flex-col items-start gap-4 rounded-sm bg-[#F8F7F2] p-6">
-            <p className="font-bold text-black">Demo offline. Chat with us on WhatsApp</p>
+        <div className="flex flex-col items-start gap-4 rounded-2xl bg-paper p-6">
+            <p className="font-semibold text-ink">Demo offline. Chat with us on WhatsApp</p>
             <a
                 href={WHATSAPP_CHAT}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent-strong px-8 text-xs font-black uppercase tracking-[0.2em] text-white transition-colors hover:bg-black"
+                className="inline-flex items-center justify-center gap-2 rounded-[10px] font-medium text-center transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 bg-accent-strong text-white hover:bg-[#9A3412] min-h-12 px-5 text-[15px]"
             >
                 <WhatsAppIcon size={18} /> WhatsApp us
             </a>
@@ -92,15 +92,15 @@ export default function AskAssistant() {
     if (availability === "offline") return <OfflineNotice />;
 
     return (
-        <div className="flex flex-col overflow-hidden rounded-sm border border-gray-100 bg-white">
-            <div className="flex items-center gap-3 bg-black px-5 py-4 text-white">
+        <div className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white">
+            <div className="flex items-center gap-3 bg-ink-surface px-5 py-4 text-white">
                 <span className="flex size-9 items-center justify-center rounded-full bg-accent-strong" aria-hidden="true">
                     <Bot size={18} />
                 </span>
-                <p className="text-sm font-black uppercase tracking-[0.15em]">Ask XcodeNexus</p>
+                <p className="text-sm font-mono">Ask XcodeNexus</p>
             </div>
 
-            <div ref={logRef} className="flex h-80 flex-col gap-3 overflow-y-auto bg-[#F8F7F2] p-5" role="log" aria-live="polite" aria-label="Chat">
+            <div ref={logRef} className="flex h-80 flex-col gap-3 overflow-y-auto bg-paper p-5" role="log" aria-live="polite" aria-label="Chat">
                 {messages.length === 0 && (
                     <div className="flex flex-col items-start gap-2">
                         <p className="mb-1 text-sm font-medium text-gray-600">
@@ -112,7 +112,7 @@ export default function AskAssistant() {
                                 type="button"
                                 onClick={() => send(suggestion)}
                                 disabled={availability !== "online"}
-                                className="min-h-11 rounded-full border-2 border-black bg-white px-5 text-left text-sm font-bold text-black transition-colors hover:bg-black hover:text-white disabled:opacity-50"
+                                className="inline-flex items-center justify-center gap-2 rounded-[10px] font-medium text-center transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 border border-line bg-surface text-ink hover:border-line-strong hover:bg-paper min-h-12 px-5 text-[15px]"
                             >
                                 {suggestion}
                             </button>
@@ -131,7 +131,7 @@ export default function AskAssistant() {
                 ))}
                 {isSending && <p className="self-start rounded-2xl bg-white px-4 py-3 text-sm font-medium text-gray-600">Thinking…</p>}
                 {error && (
-                    <p role="alert" className="self-start rounded-2xl bg-white px-4 py-3 text-sm font-bold text-red-700">
+                    <p role="alert" className="self-start rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-red-700">
                         {error}
                     </p>
                 )}
@@ -142,7 +142,7 @@ export default function AskAssistant() {
                     event.preventDefault();
                     void send(draft);
                 }}
-                className="flex items-center gap-3 border-t border-gray-100 p-4"
+                className="flex items-center gap-3 border-t border-line p-4"
             >
                 <label htmlFor="assistant-input" className="sr-only">
                     Your question
@@ -155,23 +155,23 @@ export default function AskAssistant() {
                     disabled={isLimitReached || availability !== "online"}
                     placeholder={isLimitReached ? "Demo limit reached" : "Ask about our services…"}
                     autoComplete="off"
-                    className="min-h-12 min-w-0 flex-1 rounded-sm bg-[#F8F7F2] px-4 font-medium text-black placeholder:text-gray-500 focus:ring-2 focus:ring-accent"
+                    className="min-h-12 min-w-0 flex-1 rounded-2xl bg-paper px-4 font-medium text-ink placeholder:text-muted focus:ring-2 focus:ring-accent"
                 />
                 <button
                     type="submit"
                     disabled={isSending || isLimitReached || availability !== "online" || !draft.trim()}
                     aria-label="Send question"
-                    className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent-strong text-white transition-colors hover:bg-black disabled:opacity-50"
+                    className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent-strong text-white transition-colors hover:bg-ink-surface disabled:opacity-50"
                 >
                     <Send size={18} aria-hidden="true" />
                 </button>
             </form>
 
-            <p className="border-t border-gray-100 px-5 py-3 text-xs font-medium leading-relaxed text-gray-600">
+            <p className="border-t border-line px-5 py-3 text-xs font-medium leading-relaxed text-gray-600">
                 {isLimitReached ? (
                     <>
                         Demo limit reached ({MAX_QUESTIONS} questions).{" "}
-                        <a href={WHATSAPP_CHAT} target="_blank" rel="noopener noreferrer" className="font-black text-black underline underline-offset-4">
+                        <a href={WHATSAPP_CHAT} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline underline-offset-4">
                             Continue on WhatsApp
                         </a>
                         .

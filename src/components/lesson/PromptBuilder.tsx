@@ -115,7 +115,7 @@ export function buildPrompt(fields: Fields, checks: Checks): string {
 }
 
 const FIELD_CLASSES =
-    "w-full rounded-sm border-2 border-gray-100 bg-white px-3 py-3 text-base text-black placeholder:text-gray-400 focus-visible:border-accent focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black";
+    "w-full rounded-2xl border-2 border-line bg-white px-3 py-3 text-base text-ink placeholder:text-gray-400 focus-visible:border-accent focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black";
 
 export default function PromptBuilder() {
     const [fields, setFields] = useState<Fields>(EXAMPLES.salon.fields);
@@ -181,14 +181,14 @@ export default function PromptBuilder() {
     }
 
     return (
-        <div className="rounded-sm border border-gray-100 bg-white p-5 shadow-[0_10px_40px_rgba(26,26,31,0.08)] md:p-8">
+        <div className="rounded-2xl border border-line bg-white p-5 md:p-8">
             <div role="group" aria-label="Examples" className="mb-4 flex flex-wrap gap-2">
                 {(Object.keys(EXAMPLES) as ExampleKey[]).map((key) => (
                     <button
                         key={key}
                         type="button"
                         onClick={() => applyPreset(key)}
-                        className="min-h-11 rounded-full bg-[#F8F7F2] px-4 py-2 text-sm font-bold text-accent-strong transition-colors hover:bg-white focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black"
+                        className="min-h-11 rounded-[10px] border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-line-strong focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black"
                     >
                         {EXAMPLES[key].label}
                     </button>
@@ -196,7 +196,7 @@ export default function PromptBuilder() {
                 <button
                     type="button"
                     onClick={() => applyPreset("clear")}
-                    className="min-h-11 rounded-full border-2 border-gray-100 px-4 py-2 text-sm font-bold text-black transition-colors hover:bg-[#F8F7F2] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black"
+                    className="min-h-11 rounded-[10px] border-2 border-line px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-[#F8F7F2] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black"
                 >
                     Clear
                 </button>
@@ -204,8 +204,8 @@ export default function PromptBuilder() {
 
             {FIELD_META.map((meta) => (
                 <div key={meta.key} className="mt-4">
-                    <label htmlFor={`f-${meta.key}`} className="mb-1 block text-sm font-bold">
-                        {meta.label} <small className="font-medium text-gray-500">{meta.hint}</small>
+                    <label htmlFor={`f-${meta.key}`} className="mb-1 block text-sm font-semibold">
+                        {meta.label} <small className="font-medium text-muted">{meta.hint}</small>
                     </label>
                     {meta.multiline ? (
                         <textarea
@@ -229,7 +229,7 @@ export default function PromptBuilder() {
             ))}
 
             <fieldset className="mt-5">
-                <legend className="text-sm font-bold">Extra safety habits</legend>
+                <legend className="text-sm font-semibold">Extra safety habits</legend>
                 <div className="mt-2 grid gap-2">
                     {CHECK_OPTIONS.map((option) => (
                         <label key={option.key} htmlFor={`r-${option.key}`} className="flex items-start gap-3 text-[15px]">
@@ -238,7 +238,7 @@ export default function PromptBuilder() {
                                 type="checkbox"
                                 checked={checks[option.key]}
                                 onChange={(event) => updateCheck(option.key, event.target.checked)}
-                                className="mt-1 size-[18px] shrink-0 accent-[#FF5C00] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black"
+                                className="mt-1 size-[18px] shrink-0 accent-[#0B0B0C] focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-black"
                             />
                             {option.label}
                         </label>
@@ -250,18 +250,18 @@ export default function PromptBuilder() {
                 {[1, 2, 3, 4].map((step) => (
                     <i
                         key={step}
-                        className={`h-2 flex-1 rounded-full transition-colors ${step <= filledCount ? "bg-accent" : "bg-gray-200"}`}
+                        className={`h-2 flex-1 rounded-full transition-colors ${step <= filledCount ? "bg-ink" : "bg-line"}`}
                     />
                 ))}
             </div>
-            <p role="status" aria-live="polite" className="mb-3 mt-1.5 min-h-[22px] text-sm font-semibold text-gray-500">
+            <p role="status" aria-live="polite" className="mb-3 mt-1.5 min-h-[22px] text-sm font-semibold text-muted">
                 {TIPS[filledCount]}
             </p>
 
             <div
                 role="region"
                 aria-label="Your finished prompt"
-                className={`min-h-[120px] whitespace-pre-wrap break-words rounded-sm bg-black p-4 text-[14.5px] leading-relaxed ${
+                className={`min-h-[120px] whitespace-pre-wrap break-words rounded-2xl bg-ink-surface p-4 text-[14.5px] leading-relaxed ${
                     isEmpty ? "text-[#B4B4BF]" : "text-[#F4F1EE]"
                 }`}
             >
@@ -272,11 +272,11 @@ export default function PromptBuilder() {
                 <button
                     type="button"
                     onClick={handleCopy}
-                    className="rounded-full bg-accent-strong px-6 py-3 font-bold text-white transition-colors hover:bg-black focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-black"
+                    className="inline-flex items-center justify-center gap-2 rounded-[10px] font-medium text-center transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 bg-accent-strong text-white hover:bg-[#9A3412] min-h-12 px-5 text-[15px]"
                 >
                     Copy prompt
                 </button>
-                <span role="status" aria-live="polite" className="text-sm font-bold text-accent-strong">
+                <span role="status" aria-live="polite" className="text-sm font-medium text-ink">
                     {copyMessage}
                 </span>
             </div>

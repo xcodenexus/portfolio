@@ -1,8 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F8F7F2;
-  --foreground: #000000;
+  /* Calm studio palette. Orange is used for one thing per view at most. */
+  --ink: #0B0B0C;
+  --text: #2A2A28;
+  --muted: #5F5E5A;
+  --paper: #FAFAF7;
+  --surface: #FFFFFF;
+  --line: #E7E5DF;
+  --line-strong: #D6D3CC;
+  --ink-surface: #111110;
+  --background: var(--paper);
+  --foreground: var(--ink);
   --accent: #FF5C00;
   /* Darker orange for white-on-orange buttons and small orange text on light backgrounds (>= 4.5:1). */
   --accent-strong: #C2410C;
@@ -18,18 +27,74 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-large: var(--accent-large);
   --color-secondary: var(--secondary);
-  --font-sans: var(--font-inter);
+  --color-ink: var(--ink);
+  --color-body: var(--text);
+  --color-muted: var(--muted);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink-surface: var(--ink-surface);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --tracking-tight: -0.02em;
+  --tracking-tighter: -0.02em;
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+/* Type scale. Headings: Geist 500/600, sentence case. */
+@utility text-display {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility text-h2 {
+  font-size: clamp(1.875rem, 3vw, 2.75rem);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@utility text-h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@utility text-lead {
+  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--muted);
+}
+/* Mono index labels, tags and readouts. */
+@utility text-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  font-weight: 400;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
   }
+  /* The fixed header must not cover anchor targets. */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 2px;
+  }
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
+  color: var(--text);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -40,11 +105,82 @@ body {
   color: white;
 }
 
-/* Printing (for example "Save as PDF" on /security/authorization): hide the site chrome. */
+/*
+ * The one scroll reveal (see components/ui/Reveal.tsx and RevealObserver.tsx):
+ * opacity 0 -> 1 and a 12px rise, 0.4s ease-out, once. --reveal-delay staggers siblings.
+ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.4s ease-out var(--reveal-delay, 0s),
+    transform 0.4s ease-out var(--reveal-delay, 0s);
+}
+[data-reveal][data-revealed] {
+  opacity: 1;
+  transform: none;
+}
+
+/* The same rise for things that appear on load or after an action (hero headline, "Message sent"). */
+@keyframes rise {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-rise {
+  animation: rise 0.4s ease-out both;
+}
+.animate-fade-rise {
+  animation: fade-rise 0.4s ease-out both;
+}
+
+/* "Reduce motion": no movement, simple fades remain. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    transform: none;
+    transition: opacity 0.4s ease-out var(--reveal-delay, 0s);
+  }
+  .animate-rise {
+    animation: none;
+  }
+  .animate-fade-rise {
+    animation-name: fade-in;
+  }
+}
+
+/* Printing (for example "Save as PDF" on /security/authorization): hide the site chrome, show every section. */
 @media print {
   header[class*="fixed"],
   footer,
   .no-print {
     display: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

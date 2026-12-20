@@ -71,18 +71,18 @@ export default function OrderBotDemo() {
 
     return (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="flex flex-col overflow-hidden rounded-sm border border-gray-100 bg-white">
+            <div className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white">
                 <div className="flex items-center gap-3 bg-[#075E54] px-5 py-4 text-white">
-                    <span className="flex size-9 items-center justify-center rounded-full bg-white/20 text-sm font-black" aria-hidden="true">
+                    <span className="flex size-9 items-center justify-center rounded-full bg-white/20 text-sm font-semibold" aria-hidden="true">
                         M
                     </span>
-                    <p className="text-sm font-bold">{BUSINESS}</p>
+                    <p className="text-sm font-semibold">{BUSINESS}</p>
                 </div>
                 <div ref={logRef} className="flex h-80 flex-col gap-2 overflow-y-auto bg-[#ECE5DD] p-4" role="log" aria-label="Simulated chat">
                     {lines.map((line, index) => (
                         <p
                             key={`${index}-${line.from}`}
-                            className={`max-w-[85%] whitespace-pre-line rounded-lg px-3 py-2 text-sm font-medium leading-relaxed text-black shadow-sm ${
+                            className={`max-w-[85%] whitespace-pre-line rounded-lg px-3 py-2 text-sm font-medium leading-relaxed text-ink shadow-sm ${
                                 line.from === "me" ? "self-end bg-[#DCF8C6]" : "self-start bg-white"
                             }`}
                         >
@@ -90,7 +90,7 @@ export default function OrderBotDemo() {
                         </p>
                     ))}
                 </div>
-                <div className="flex flex-wrap gap-2 border-t border-gray-100 bg-white p-4">
+                <div className="flex flex-wrap gap-2 border-t border-line bg-white p-4">
                     {step === "menu" && (
                         <>
                             {MENU.map((item) => (
@@ -99,7 +99,7 @@ export default function OrderBotDemo() {
                                 </button>
                             ))}
                             {cart.length > 0 && (
-                                <button type="button" onClick={() => setStep("area")} className="min-h-11 rounded-full bg-accent-strong px-5 text-sm font-black text-white transition-colors hover:bg-black">
+                                <button type="button" onClick={() => setStep("area")} className="inline-flex items-center justify-center gap-2 rounded-[10px] font-medium text-center transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 bg-accent-strong text-white hover:bg-[#9A3412] min-h-12 px-5 text-[15px]">
                                     Choose delivery area
                                 </button>
                             )}
@@ -112,34 +112,34 @@ export default function OrderBotDemo() {
                             </button>
                         ))}
                     {step === "summary" && (
-                        <button type="button" onClick={confirm} className="min-h-11 rounded-full bg-accent-strong px-5 text-sm font-black text-white transition-colors hover:bg-black">
+                        <button type="button" onClick={confirm} className="inline-flex items-center justify-center gap-2 rounded-[10px] font-medium text-center transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 bg-accent-strong text-white hover:bg-[#9A3412] min-h-12 px-5 text-[15px]">
                             Yes, send it
                         </button>
                     )}
                     {step === "sent" && (
-                        <button type="button" onClick={reset} className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-black px-5 text-sm font-black text-black transition-colors hover:bg-black hover:text-white">
+                        <button type="button" onClick={reset} className="inline-flex items-center justify-center gap-2 rounded-[10px] font-medium text-center transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 border border-line bg-surface text-ink hover:border-line-strong hover:bg-paper min-h-12 px-5 text-[15px]">
                             <RotateCcw size={16} aria-hidden="true" /> Start again
                         </button>
                     )}
                 </div>
             </div>
 
-            <div className="flex flex-col rounded-sm border border-gray-100 bg-white p-6">
-                <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">
+            <div className="flex flex-col rounded-2xl border border-line bg-white p-6">
+                <p className="flex items-center gap-2 text-label text-gray-600">
                     <BellRing size={14} aria-hidden="true" /> What the owner sees
                 </p>
                 {step === "sent" ? (
-                    <div role="status" className="mt-5 rounded-sm border-2 border-accent-strong bg-[#F8F7F2] p-5">
-                        <p className="text-lg font-black tracking-tight text-black">New order received</p>
+                    <div role="status" className="mt-5 rounded-2xl border-2 border-accent-strong bg-paper p-5">
+                        <p className="text-lg font-semibold tracking-tight text-ink">New order received</p>
                         <ul className="mt-3 space-y-1 text-sm font-medium text-gray-700">
                             {cart.map((item, index) => (
                                 <li key={`${item.id}-${index}`}>
-                                    {item.name} <span className="font-bold">{naira(item.price)}</span>
+                                    {item.name} <span className="font-semibold">{naira(item.price)}</span>
                                 </li>
                             ))}
                         </ul>
-                        <p className="mt-3 text-sm font-bold text-black">Deliver to: {area}</p>
-                        <p className="text-sm font-bold text-black">Total: {naira(total)}</p>
+                        <p className="mt-3 text-sm font-semibold text-ink">Deliver to: {area}</p>
+                        <p className="text-sm font-semibold text-ink">Total: {naira(total)}</p>
                     </div>
                 ) : (
                     <p className="mt-5 font-medium leading-relaxed text-gray-600">

@@ -5,8 +5,9 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import CtaLink from "@/components/playbook/CtaLink";
+import FinalCta from "@/components/ui/FinalCta";
 import Reveal from "@/components/ui/Reveal";
-import SectionLabel from "@/components/ui/SectionLabel";
+import { CONTAINER, DISPLAY, TAG } from "@/components/ui/layout";
 import { CASE_STUDY_PROJECTS, getProjectBySlug, projectPath, projectSlug } from "@/data/project-pages";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { BRAND_NAME, PORTFOLIO_URL, pageUrl } from "@/lib/playbook-config";
@@ -50,7 +51,8 @@ export async function generateMetadata({ params }: ProjectRouteProps): Promise<M
     };
 }
 
-const H2 = "text-3xl md:text-4xl font-black text-black leading-[1.1] tracking-tight mb-6";
+const H2_SMALL = "mb-4 text-[1.625rem] font-medium leading-tight tracking-tight text-ink";
+const PROSE = "text-lg leading-relaxed text-body";
 
 export default async function ProjectRoute({ params }: ProjectRouteProps) {
     const project = getProjectBySlug((await params).slug);
@@ -65,106 +67,106 @@ export default async function ProjectRoute({ params }: ProjectRouteProps) {
         "@graph": [breadcrumbJsonLd([{ name: "Projects", path: "/#projects" }, { name: project.name, path }])],
     };
 
+    // Only show "What we built" when it says something the overview does not.
+    const built = project.built?.trim();
+    const showBuilt = Boolean(built && built !== project.desc.trim());
+
     return (
         <main>
             <JsonLd data={jsonLd} />
 
-            <header className="relative overflow-hidden bg-[#F8F7F2] px-6 pb-12 pt-36 lg:px-20 lg:pt-44">
-                <div aria-hidden="true" className="absolute -right-24 -top-24 size-[28rem] rounded-full bg-accent/10" />
-                <div className="relative mx-auto max-w-[1400px]">
-                    <Link
-                        href="/#projects"
-                        className="mb-8 inline-flex min-h-11 items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 transition-colors hover:text-accent"
-                    >
+            <header className="bg-paper px-6 pb-12 pt-32 md:pt-40">
+                <div className={CONTAINER}>
+                    <Link href="/#projects" className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-ink">
                         <ArrowLeft size={14} aria-hidden="true" /> All projects
                     </Link>
-                    <SectionLabel tone="muted" className="mb-6">Case study</SectionLabel>
-                    <h1 className="max-w-4xl text-[2.5rem] font-black leading-[1.1] tracking-tight text-black sm:text-5xl md:text-6xl lg:text-[4.25rem]">
-                        {project.name}
-                    </h1>
+                    <p className="mb-5 text-label text-muted">Case study</p>
+                    <h1 className={`max-w-4xl ${DISPLAY}`}>{project.name}</h1>
                 </div>
             </header>
 
-            <section className="bg-[#F8F7F2] px-6 pb-24 lg:px-20">
-                <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[1.4fr_1fr]">
+            <section className="bg-paper px-6 pb-24 md:pb-32">
+                <div className={CONTAINER}>
                     <Reveal>
-                        <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-gray-100 bg-white shadow-2xl shadow-black/10">
+                        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-line bg-surface">
                             <Image
                                 src={project.image}
                                 alt={`Screenshot of the ${project.name} website`}
                                 fill
-                                sizes="(min-width: 1024px) 58vw, 100vw"
+                                
+                                sizes="(min-width: 1200px) 1152px, 100vw"
                                 className="object-cover object-top"
                             />
                         </div>
                     </Reveal>
 
-                    <div className="space-y-12">
-                        <Reveal>
-                            <h2 className={H2}>Overview</h2>
-                            <p className="text-lg font-medium leading-relaxed text-gray-500">{project.desc}</p>
-                        </Reveal>
-
-                        {/* TODO(Olakanla): fill in `need` for this project in src/data/projects.ts to show what the client needed. */}
-                        {project.need && (
-                            <Reveal>
-                                <h2 className={H2}>What the client needed</h2>
-                                <p className="text-lg font-medium leading-relaxed text-gray-500">{project.need}</p>
-                            </Reveal>
-                        )}
-
-                        {/* TODO(Olakanla): fill in `built` for this project in src/data/projects.ts. Until then the overview text is used. */}
-                        <Reveal>
-                            <h2 className={H2}>What we built</h2>
-                            <p className="text-lg font-medium leading-relaxed text-gray-500">{project.built ?? project.desc}</p>
-                        </Reveal>
-
-                        {/* TODO(Olakanla): add real, measurable results in `result` in src/data/projects.ts. Nothing is shown until you do. */}
-                        {project.result && project.result.trim() !== "" && (
-                            <Reveal>
-                                <h2 className={H2}>Result</h2>
-                                <p className="border-l-2 border-accent pl-4 text-lg font-black leading-snug text-black">{project.result}</p>
-                            </Reveal>
-                        )}
-
-                        <Reveal>
-                            <h2 className={H2}>Stack</h2>
-                            <ul className="flex flex-wrap gap-3">
+                    <div className="mt-14 grid grid-cols-1 gap-12 border-t border-line pt-12 lg:grid-cols-12 lg:gap-16">
+                        {/* Meta: stack and links. TODO(Olakanla): add client type and year to src/data/projects.ts if you want them shown here. */}
+                        <Reveal as="section" className="lg:col-span-4">
+                            <h2 className="mb-3 text-label text-muted">Stack</h2>
+                            <ul className="flex flex-wrap gap-1.5">
                                 {project.tech.map((tech) => (
-                                    <li key={tech} className="rounded-sm bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-widest text-gray-500">
+                                    <li key={tech} className={TAG}>
                                         {tech}
                                     </li>
                                 ))}
                             </ul>
+
+                            {(hasLive || hasCode) && (
+                                <div className="mt-8 flex flex-col gap-3">
+                                    {hasLive && (
+                                        <CtaLink href={project.live} location={`project_${slug}_live`} variant="onWhite" newTab className="w-full">
+                                            Visit the live site <ArrowUpRight size={16} aria-hidden="true" />
+                                        </CtaLink>
+                                    )}
+                                    {hasCode && (
+                                        <CtaLink href={project.github} location={`project_${slug}_code`} variant="ghost" newTab className="w-full">
+                                            <Github size={16} aria-hidden="true" /> View the code
+                                        </CtaLink>
+                                    )}
+                                </div>
+                            )}
                         </Reveal>
 
-                        {(hasLive || hasCode) && (
-                            <Reveal className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
-                                {hasLive && (
-                                    <CtaLink href={project.live} location={`project_${slug}_live`} variant="onWhite" newTab className="w-full sm:w-auto">
-                                        Visit the live site <ArrowUpRight size={16} strokeWidth={3} className="ml-2" aria-hidden="true" />
-                                    </CtaLink>
-                                )}
-                                {hasCode && (
-                                    <CtaLink href={project.github} location={`project_${slug}_code`} variant="ghost" newTab className="w-full sm:w-auto">
-                                        <Github size={16} className="mr-2" aria-hidden="true" /> View the code
-                                    </CtaLink>
-                                )}
+                        <div className="space-y-12 lg:col-span-8">
+                            <Reveal as="section">
+                                <h2 className={H2_SMALL}>Overview</h2>
+                                <p className={PROSE}>{project.desc}</p>
                             </Reveal>
-                        )}
+
+                            {/* TODO(Olakanla): fill in `need` for this project in src/data/projects.ts to show what the client needed. */}
+                            {project.need && (
+                                <Reveal as="section">
+                                    <h2 className={H2_SMALL}>What the client needed</h2>
+                                    <p className={PROSE}>{project.need}</p>
+                                </Reveal>
+                            )}
+
+                            {/* TODO(Olakanla): fill in `built` for this project in src/data/projects.ts. Until then only the overview is shown. */}
+                            {showBuilt && (
+                                <Reveal as="section">
+                                    <h2 className={H2_SMALL}>What we built</h2>
+                                    <p className={PROSE}>{built}</p>
+                                </Reveal>
+                            )}
+
+                            {/* TODO(Olakanla): add real, measurable results in `result` in src/data/projects.ts. Nothing is shown until you do. */}
+                            {project.result && project.result.trim() !== "" && (
+                                <Reveal as="section">
+                                    <h2 className={H2_SMALL}>Result</h2>
+                                    <p className="border-l border-line-strong pl-4 text-lg font-medium leading-snug text-ink">{project.result}</p>
+                                </Reveal>
+                            )}
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <section className="pb-dark px-6 py-24 text-center text-white lg:px-20 lg:py-32">
-                <Reveal className="mx-auto max-w-3xl">
-                    <h2 className="text-3xl font-black leading-[1.1] tracking-tight md:text-5xl">Want something like this?</h2>
-                    <p className="mt-5 text-lg font-medium text-gray-400">Tell us what you need and we&apos;ll reply within 24 hours.</p>
-                    <CtaLink href="/#contact" location={`project_${slug}_cta`} variant="onDark" large className="mt-10 w-full sm:w-auto">
-                        Start a project
-                    </CtaLink>
-                </Reveal>
-            </section>
+            <FinalCta
+                title="Want something like this?"
+                text="Tell us what you need and we'll reply within 24 hours."
+                primary={{ href: "/#contact", label: "Start a project", location: `project_${slug}_cta` }}
+            />
         </main>
     );
 }

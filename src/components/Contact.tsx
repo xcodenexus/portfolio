@@ -1,14 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import Reveal from "@/components/ui/Reveal";
-import SectionLabel from "@/components/ui/SectionLabel";
+import { SectionHeader } from "@/components/ui/Section";
+import { buttonClass } from "@/components/ui/button-styles";
+import { CONTAINER, FIELD_INPUT, FIELD_LABEL, SECTION } from "@/components/ui/layout";
 import { Mail, MapPin, Send, CheckCircle } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { CONTACT_EMAIL, WHATSAPP_CHAT } from "@/lib/site";
 
 type Status = "idle" | "loading" | "success" | "error";
+
+const LABEL = FIELD_LABEL;
+const INPUT = FIELD_INPUT;
 
 export default function Contact() {
     const [status, setStatus] = useState<Status>("idle");
@@ -38,139 +42,97 @@ export default function Contact() {
     }
 
     return (
-        <section id="contact" className="py-32 px-6 lg:px-20 bg-white overflow-x-clip">
-            <div className="max-w-[1400px] mx-auto">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-24">
+        <section id="contact" className={`border-t border-line bg-paper ${SECTION}`}>
+            <div className={CONTAINER}>
+                <SectionHeader
+                    index={8}
+                    label="Get in touch"
+                    title="Let's work together"
+                    lead="Tell us what you need and we'll reply within 24 hours."
+                />
 
-                    {/* Left: Contact Info */}
-                    <div>
-                        <SectionLabel className="mb-8">Get in touch</SectionLabel>
-                        <h2 className="text-5xl md:text-6xl font-black text-black mb-10 leading-[1.1] tracking-tight">Let&apos;s work together</h2>
-                        <p className="text-gray-500 text-lg mb-16 max-w-md leading-relaxed font-medium">
-                            Tell us what you need and we&apos;ll reply within 24 hours.
-                        </p>
+                {/* Both columns start on the same top line. */}
+                <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
+                    <ul className="divide-y divide-line border-y border-line lg:col-span-5">
+                        <li className="flex items-center gap-4 py-5">
+                            <Mail size={20} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-ink" />
+                            <div className="min-w-0">
+                                <p className="text-label text-muted">Email us</p>
+                                <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 items-center break-all text-lg font-medium text-ink hover:underline hover:underline-offset-4">
+                                    {CONTACT_EMAIL}
+                                </a>
+                            </div>
+                        </li>
+                        <li className="flex items-center gap-4 py-5">
+                            <WhatsAppIcon size={20} className="shrink-0 text-ink" />
+                            <div className="min-w-0">
+                                <p className="text-label text-muted">WhatsApp us</p>
+                                <a href={WHATSAPP_CHAT} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-lg font-medium text-ink hover:underline hover:underline-offset-4">
+                                    Chat on WhatsApp
+                                </a>
+                            </div>
+                        </li>
+                        <li className="flex items-center gap-4 py-5">
+                            <MapPin size={20} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-ink" />
+                            <div>
+                                <p className="text-label text-muted">Location</p>
+                                <p className="flex min-h-11 items-center text-lg font-medium text-ink">Nigeria</p>
+                            </div>
+                        </li>
+                    </ul>
 
-                        <div className="space-y-12">
-                            <div className="flex gap-8 items-center">
-                                <div className="w-16 h-16 rounded-full bg-[#F8F7F2] flex items-center justify-center text-accent">
-                                    <Mail size={24} />
-                                </div>
-                                <div className="min-w-0">
-                                    <p className="text-[10px] font-black text-gray-600 border-b border-gray-100 pb-2 uppercase tracking-[0.2em] mb-3">Email us</p>
-                                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-2xl font-black tracking-tight break-words hover:text-accent-strong transition-colors">{CONTACT_EMAIL}</a>
-                                </div>
+                    <Reveal className="rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:col-span-7">
+                        {status === "success" ? (
+                            <div className="animate-fade-rise flex flex-col items-center justify-center gap-4 py-14 text-center">
+                                <CheckCircle size={36} strokeWidth={1.5} aria-hidden="true" className="text-green-700" />
+                                <h3 className="text-h3 text-ink">Message sent</h3>
+                                <p className="max-w-xs leading-relaxed text-body">
+                                    Thanks for reaching out. We&apos;ll get back to you as soon as possible.
+                                </p>
+                                <button type="button" onClick={() => setStatus("idle")} className={`${buttonClass("secondary", "sm")} mt-2`}>
+                                    Send another message
+                                </button>
                             </div>
-                            <div className="flex gap-8 items-center">
-                                <div className="w-16 h-16 rounded-full bg-[#F8F7F2] flex items-center justify-center text-accent">
-                                    <WhatsAppIcon size={24} />
-                                </div>
-                                <div className="min-w-0">
-                                    <p className="text-[10px] font-black text-gray-600 border-b border-gray-100 pb-2 uppercase tracking-[0.2em] mb-3">WhatsApp us</p>
-                                    <a href={WHATSAPP_CHAT} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-2xl font-black tracking-tight hover:text-accent-strong transition-colors">Chat on WhatsApp</a>
-                                </div>
-                            </div>
-                            <div className="flex gap-8 items-center">
-                                <div className="w-16 h-16 rounded-full bg-[#F8F7F2] flex items-center justify-center text-accent">
-                                    <MapPin size={24} />
+                        ) : (
+                            <form onSubmit={handleSubmit} className="space-y-5">
+                                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                                    <div>
+                                        <label htmlFor="name" className={LABEL}>Name</label>
+                                        <input id="name" name="name" type="text" autoComplete="name" placeholder="Your name" required className={INPUT} />
+                                    </div>
+                                    <div>
+                                        <label htmlFor="email" className={LABEL}>Email</label>
+                                        <input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required className={INPUT} />
+                                    </div>
                                 </div>
                                 <div>
-                                    <p className="text-[10px] font-black text-gray-600 border-b border-gray-100 pb-2 uppercase tracking-[0.2em] mb-3">Location</p>
-                                    <p className="text-2xl font-black tracking-tight">Nigeria</p>
+                                    <label htmlFor="subject" className={LABEL}>Subject</label>
+                                    <input id="subject" name="subject" type="text" placeholder="Project inquiry" required className={INPUT} />
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Right: Contact Form */}
-                    <Reveal className="bg-[#F8F7F2] p-6 sm:p-12 rounded-sm">
-                        {status === "success" ? (
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                className="h-full flex flex-col items-center justify-center text-center gap-6 py-16"
-                            >
-                                <div className="w-20 h-20 rounded-full bg-accent/10 flex items-center justify-center text-accent">
-                                    <CheckCircle size={40} />
-                                </div>
-                                <h3 className="text-3xl font-black text-black tracking-tight">Message sent!</h3>
-                                <p className="text-gray-500 font-medium max-w-xs leading-relaxed">
-                                    Thanks for reaching out. I'll get back to you as soon as possible.
-                                </p>
-                                <button
-                                    onClick={() => setStatus("idle")}
-                                    className="min-h-11 text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong hover:text-black transition-colors mt-4"
-                                >
-                                    Send Another Message
-                                </button>
-                            </motion.div>
-                        ) : (
-                            <form onSubmit={handleSubmit} className="space-y-8">
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                    <div className="space-y-3">
-                                        <label htmlFor="name" className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">Name</label>
-                                        <input
-                                            id="name"
-                                            name="name"
-                                            type="text"
-                                            placeholder="John Doe"
-                                            required
-                                            className="w-full bg-white border-none rounded-sm px-6 py-4 focus:ring-2 focus:ring-accent transition-all font-medium text-black placeholder:text-gray-300"
-                                        />
-                                    </div>
-                                    <div className="space-y-3">
-                                        <label htmlFor="email" className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">Email</label>
-                                        <input
-                                            id="email"
-                                            name="email"
-                                            type="email"
-                                            placeholder="john@example.com"
-                                            required
-                                            className="w-full bg-white border-none rounded-sm px-6 py-4 focus:ring-2 focus:ring-accent transition-all font-medium text-black placeholder:text-gray-300"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="space-y-3">
-                                    <label htmlFor="subject" className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">Subject</label>
-                                    <input
-                                        id="subject"
-                                        name="subject"
-                                        type="text"
-                                        placeholder="Project Inquiry"
-                                        required
-                                        className="w-full bg-white border-none rounded-sm px-6 py-4 focus:ring-2 focus:ring-accent transition-all font-medium text-black placeholder:text-gray-300"
-                                    />
-                                </div>
-                                <div className="space-y-3">
-                                    <label htmlFor="message" className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">Message</label>
+                                <div>
+                                    <label htmlFor="message" className={LABEL}>Message</label>
                                     <textarea
                                         id="message"
                                         name="message"
-                                        rows={4}
+                                        rows={5}
                                         placeholder="Tell us about your project..."
                                         required
-                                        className="w-full bg-white border-none rounded-sm px-6 py-4 focus:ring-2 focus:ring-accent transition-all resize-none font-medium text-black placeholder:text-gray-300"
+                                        className={`${INPUT} resize-none py-3`}
                                     />
                                 </div>
 
                                 {status === "error" && (
-                                    <p className="text-xs font-bold text-red-500 uppercase tracking-widest">
+                                    <p role="alert" className="text-sm font-medium text-red-700">
                                         Something went wrong. Please try again or email directly.
                                     </p>
                                 )}
 
-                                <motion.button
-                                    type="submit"
-                                    disabled={status === "loading"}
-                                    whileHover={status !== "loading" ? { backgroundColor: "#000000" } : {}}
-                                    transition={{ duration: 0.3 }}
-                                    className="w-full bg-accent-strong text-white py-5 rounded-full font-black uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-3 shadow-xl shadow-accent/20 disabled:opacity-70 disabled:cursor-not-allowed"
-                                >
-                                    {status === "loading" ? "Sending..." : (<>Send Message <Send size={16} /></>)}
-                                </motion.button>
+                                <button type="submit" disabled={status === "loading"} className={`${buttonClass("primary", "lg")} w-full`}>
+                                    {status === "loading" ? "Sending..." : (<>Send message <Send size={16} aria-hidden="true" /></>)}
+                                </button>
                             </form>
                         )}
                     </Reveal>
-
                 </div>
             </div>
         </section>

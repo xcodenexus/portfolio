@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
@@ -7,16 +7,23 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import ScrollToTop from "@/components/ScrollToTop";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import MotionProvider from "@/components/MotionProvider";
+import RevealObserver from "@/components/ui/RevealObserver";
 import { PORTFOLIO_URL } from "@/lib/playbook-config";
 import GoogleAnalyticsEvents from "@/components/GoogleAnalyticsEvents";
 import "./globals.css";
 // The shared pb-* surfaces (black call-to-action bands, accent cards) are used across the site, not just on the guides.
 import "@/components/playbook/pb.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+// Self-hosted by next/font at build time, so no font host needs to be allowed in the Content-Security-Policy.
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 const GA_MEASUREMENT_ID = "G-KGVZPSNXC7";
@@ -39,7 +46,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} font-sans antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
       >
         {/* Google Analytics 4. Loaded after the page is idle so it does not block the first interaction. */}
         <Script
@@ -56,11 +63,10 @@ gtag('config', '${GA_MEASUREMENT_ID}');`}
         </Script>
         <ScrollToTop />
         <GoogleAnalyticsEvents />
-        <MotionProvider>
-          <Navbar />
-          {children}
-          <Footer />
-        </MotionProvider>
+        <Navbar />
+        {children}
+        <Footer />
+        <RevealObserver />
         <Analytics />
         <SpeedInsights />
 
@@ -78,6 +84,10 @@ window.smartsupp||(function(d) {
   c.src='https://www.smartsuppchat.com/loader.js?';s.parentNode.insertBefore(c,s);
 })(document);`}
         </Script>
+        {/* Without JavaScript the reveal animation never runs, so show everything. */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <noscript>
           Powered by <a href="https://www.smartsupp.com" target="_blank" rel="noopener noreferrer">Smartsupp</a>
         </noscript>

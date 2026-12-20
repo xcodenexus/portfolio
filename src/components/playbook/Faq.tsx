@@ -6,19 +6,19 @@ export interface FaqItem {
 /** Accessible accordion built on native <details>/<summary>. No JavaScript. */
 export default function Faq({ items }: { items: readonly FaqItem[] }) {
     return (
-        <div className="space-y-3">
+        <div className="divide-y divide-line border-y border-line">
             {items.map((item) => (
-                <details key={item.q} className="group rounded-sm border border-gray-100 bg-white p-5 open:border-accent">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 min-h-11 text-lg font-black text-black focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+                <details key={item.q} className="group">
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium text-ink [&::-webkit-details-marker]:hidden">
                         {item.q}
                         <span
                             aria-hidden="true"
-                            className="grid size-8 shrink-0 place-items-center rounded-full bg-[#F8F7F2] text-xl text-accent transition-transform group-open:rotate-45"
+                            className="grid size-8 shrink-0 place-items-center rounded-full border border-line font-mono text-base text-muted transition-transform group-open:rotate-45 motion-reduce:transition-none"
                         >
                             +
                         </span>
                     </summary>
-                    <p className="mt-3 font-medium text-gray-600">{item.a}</p>
+                    <p className="-mt-1 max-w-[65ch] pb-6 leading-relaxed text-body">{item.a}</p>
                 </details>
             ))}
         </div>

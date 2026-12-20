@@ -97,18 +97,19 @@ export default function AiSideHustlePlaybookPage() {
                 faqs={PLAYBOOK_FAQS}
                 copy={{
                     whoFor: { label: "Is this for you?", title: "This is for you if..." },
-                    notFor: { label: "Be honest with yourself", title: "This is NOT for you if..." },
+                    notFor: { label: "Be honest with yourself", title: "This is not for you if..." },
                 }}
                 finalCta={{
                     heading: "Ready to find your first client?",
                     text: "Get the playbook and start with one path today.",
                 }}
+                startIndex={3}
                 slots={{
                     afterHero: (
                         <>
-                            <ProblemSection />
-                            <InsideSection />
-                            <PreviewSection />
+                            <ProblemSection index={1} />
+                            <InsideSection index={2} />
+                            <PreviewSection index={3} />
                         </>
                     ),
                     beforeFaq: (

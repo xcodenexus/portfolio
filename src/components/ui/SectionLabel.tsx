@@ -1,21 +1,28 @@
 interface SectionLabelProps {
     children: React.ReactNode;
-    /** "accent" colours the whole label orange. "muted" keeps the text grey and only the ✱ orange. */
-    tone?: "accent" | "muted" | "onDark";
+    /** Position of the section on its page: shown as "01 — Label". */
+    index?: number;
+    /** "onDark" for the dark call-to-action block. */
+    tone?: "muted" | "onDark";
     className?: string;
 }
 
 const TONES = {
-    accent: "text-accent-strong",
-    muted: "text-gray-500",
-    onDark: "text-accent",
+    muted: "text-muted",
+    onDark: "text-gray-400",
 } as const;
 
-/** Small uppercase section label with the orange ✱ marker. */
-export default function SectionLabel({ children, tone = "accent", className = "mb-6" }: SectionLabelProps) {
+/** Small mono index label above a section heading, e.g. "02 — Proof". */
+export default function SectionLabel({ children, index, tone = "muted", className = "mb-5" }: SectionLabelProps) {
     return (
-        <p className={`flex items-center gap-2 uppercase tracking-[0.2em] font-bold text-xs ${TONES[tone]} ${className}`}>
-            <span aria-hidden="true" className="text-lg leading-none text-accent">✱</span>
+        <p className={`text-label ${TONES[tone]} ${className}`}>
+            {index !== undefined && (
+                <>
+                    <span>{String(index).padStart(2, "0")}</span>
+                    <span aria-hidden="true"> — </span>
+                    <span className="sr-only">: </span>
+                </>
+            )}
             {children}
         </p>
     );

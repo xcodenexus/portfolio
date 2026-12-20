@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import {
     ABOUT_LINK,
@@ -13,16 +12,17 @@ import {
     WORK_LINK,
 } from "@/lib/site";
 import { LEARN_LINKS } from "@/lib/learn-links";
+import { buttonClass } from "@/components/ui/button-styles";
 import Logo from "./Logo";
 
-const SCROLL_THRESHOLD_PX = 50;
+const SCROLL_THRESHOLD_PX = 8;
 
-const NAV_LINK =
-    "text-[10px] font-black uppercase tracking-[0.2em] text-gray-500 hover:text-accent transition-colors";
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
-const MENU_ITEM = `${FOCUS} flex min-h-11 items-center justify-between gap-3 rounded-sm px-4 py-3 text-sm font-bold normal-case tracking-normal text-black transition-colors hover:bg-[#F8F7F2] hover:text-accent`;
-const MOBILE_LINK = "flex min-h-12 items-center text-sm font-black uppercase tracking-widest hover:text-accent transition-colors";
-const MOBILE_SUBLINK = "flex min-h-11 items-center text-sm font-bold text-gray-700 hover:text-accent transition-colors";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-strong";
+const NAV_LINK = `${FOCUS} inline-flex min-h-11 items-center rounded-md text-[15px] font-medium text-muted transition-colors hover:text-ink`;
+const MENU_ITEM = `${FOCUS} flex min-h-11 items-center justify-between gap-3 rounded-[10px] px-3 py-2.5 text-[15px] font-medium text-ink transition-colors hover:bg-paper`;
+const MOBILE_LINK = `${FOCUS} flex min-h-12 items-center text-xl font-medium text-ink`;
+const MOBILE_GROUP = "pt-6 pb-2 text-label text-muted";
+const MOBILE_SUBLINK = `${FOCUS} flex min-h-11 items-center text-base font-medium text-body hover:text-ink`;
 
 interface DropdownProps {
     label: string;
@@ -61,16 +61,16 @@ function Dropdown({ label, children }: DropdownProps) {
                 aria-expanded={open}
                 aria-controls={menuId}
                 onClick={() => setOpen((value) => !value)}
-                className={`${NAV_LINK} ${FOCUS} inline-flex min-h-11 items-center gap-1.5 ${open ? "text-accent" : ""}`}
+                className={`${NAV_LINK} gap-1.5 ${open ? "text-ink" : ""}`}
             >
                 {label}
-                <ChevronDown size={12} aria-hidden className={`transition-transform ${open ? "rotate-180" : ""}`} />
+                <ChevronDown size={14} aria-hidden className={`transition-transform ${open ? "rotate-180" : ""}`} />
             </button>
 
             {open && (
                 <ul
                     id={menuId}
-                    className="absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 rounded-sm border border-gray-100 bg-white p-2 shadow-xl shadow-black/10"
+                    className="absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 rounded-2xl border border-line bg-surface p-2 shadow-xs"
                 >
                     {children(close)}
                 </ul>
@@ -85,7 +85,7 @@ function ServicesDropdown() {
             {(close) =>
                 SERVICE_GROUPS.map((group) => (
                     <li key={group.heading}>
-                        <p className="px-4 pb-1 pt-3 text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong">{group.heading}</p>
+                        <p className="px-3 pb-1 pt-3 text-label text-muted">{group.heading}</p>
                         <ul>
                             {group.links.map((link) => (
                                 <li key={link.href}>
@@ -111,7 +111,7 @@ function LearnDropdown() {
                         <Link href={item.href} onClick={close} className={MENU_ITEM}>
                             {item.navLabel}
                             {item.kind === "free" && (
-                                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong">Free</span>
+                                <span className="text-label text-muted">Free</span>
                             )}
                         </Link>
                     </li>
@@ -121,13 +121,12 @@ function LearnDropdown() {
     );
 }
 
+/** Shown as "Security check" in the header; the footer keeps the longer name. */
+const NAV_SECURITY_LINK = { ...SECURITY_CHECK_LINK, name: "Security check" };
+
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const pathname = usePathname();
-    const isHome = pathname === "/";
-    // The homepage starts transparent over the hero. Every other page needs a solid bar.
-    const isSolid = scrolled || !isHome;
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD_PX);
@@ -136,39 +135,48 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+    // Stop the page behind the sheet from scrolling while it is open. Every link in it closes it.
+    useEffect(() => {
+        if (!isOpen) return;
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setIsOpen(false);
+        };
+        document.addEventListener("keydown", onKeyDown);
+        return () => {
+            document.body.style.overflow = previous;
+            document.removeEventListener("keydown", onKeyDown);
+        };
+    }, [isOpen]);
+
     const closeMenu = useCallback(() => setIsOpen(false), []);
-    const flatLinks = [SECURITY_CHECK_LINK, WORK_LINK];
-    const trailingLinks = [ABOUT_LINK, CONTACT_LINK];
+    const flatLinks = [NAV_SECURITY_LINK, WORK_LINK];
 
     return (
         <header
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 lg:px-20 ${
-                isSolid ? "bg-white/90 backdrop-blur-md py-3 shadow-sm" : "bg-transparent py-6"
+            className={`fixed inset-x-0 top-0 z-50 border-b px-6 transition-colors duration-200 ${
+                scrolled || isOpen ? "border-line bg-paper/85 backdrop-blur-md" : "border-transparent bg-paper"
             }`}
         >
-            <nav aria-label="Main" className="max-w-[1400px] mx-auto flex justify-between items-center">
-                <Link href="/" aria-label="XCODE NEXUS, home" onClick={closeMenu} className={`${FOCUS} flex min-h-11 items-center`}>
+            <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between md:h-[4.5rem]">
+                <Link href="/" aria-label="XCODE NEXUS, home" onClick={closeMenu} className={`${FOCUS} flex min-h-11 items-center rounded-md`}>
                     <Logo />
                 </Link>
 
                 {/* Desktop */}
-                <div className="hidden xl:flex gap-8 2xl:gap-10 items-center">
+                <div className="hidden items-center gap-7 lg:flex">
                     <ServicesDropdown />
                     {flatLinks.map((link) => (
-                        <Link key={link.name} href={link.href} className={`${NAV_LINK} ${FOCUS}`}>
+                        <Link key={link.name} href={link.href} className={NAV_LINK}>
                             {link.name}
                         </Link>
                     ))}
                     <LearnDropdown />
-                    {trailingLinks.map((link) => (
-                        <Link key={link.name} href={link.href} className={`${NAV_LINK} ${FOCUS}`}>
-                            {link.name}
-                        </Link>
-                    ))}
-                    <Link
-                        href={START_PROJECT_LINK.href}
-                        className="bg-accent-strong text-white px-8 py-3.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] hover:bg-black transition-all shadow-lg shadow-accent/10"
-                    >
+                    <Link href={ABOUT_LINK.href} className={NAV_LINK}>
+                        {ABOUT_LINK.name}
+                    </Link>
+                    <Link href={START_PROJECT_LINK.href} className={`${buttonClass("primary", "sm")} ${FOCUS}`}>
                         {START_PROJECT_LINK.name}
                     </Link>
                 </div>
@@ -180,68 +188,55 @@ export default function Navbar() {
                     aria-expanded={isOpen}
                     aria-controls="mobile-menu"
                     aria-label={isOpen ? "Close menu" : "Open menu"}
-                    className={`xl:hidden -mr-2 flex size-11 items-center justify-center text-foreground ${FOCUS}`}
+                    className={`-mr-2 flex size-11 items-center justify-center rounded-md text-ink lg:hidden ${FOCUS}`}
                 >
-                    {isOpen ? <X /> : <Menu />}
+                    {isOpen ? <X size={22} /> : <Menu size={22} />}
                 </button>
             </nav>
 
-            {/* Mobile menu */}
+            {/* Mobile: full-screen sheet under the bar */}
             {isOpen && (
                 <div
                     id="mobile-menu"
-                    className="xl:hidden mt-3 -mx-6 max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-gray-100 bg-white px-6 py-6"
+                    className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto border-t border-line bg-paper px-6 pb-10 md:top-[4.5rem] lg:hidden"
                 >
-                    <ul className="flex flex-col">
-                        <li className="py-2">
-                            <p className={MOBILE_LINK}>Services</p>
-                            <ul className="border-l-2 border-accent/30 pl-4">
-                                {SERVICE_GROUPS.flatMap((group) =>
-                                    group.links.map((link) => (
-                                        <li key={link.href}>
-                                            <Link href={link.href} onClick={closeMenu} className={MOBILE_SUBLINK}>
-                                                {link.name}
-                                                <span className="ml-2 text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong">{group.heading}</span>
-                                            </Link>
-                                        </li>
-                                    )),
-                                )}
-                            </ul>
-                        </li>
-                        {flatLinks.map((link) => (
-                            <li key={link.name}>
-                                <Link href={link.href} onClick={closeMenu} className={MOBILE_LINK}>
-                                    {link.name}
-                                </Link>
-                            </li>
-                        ))}
-                        <li className="py-2">
-                            <p className={MOBILE_LINK}>Learn</p>
-                            <ul className="border-l-2 border-accent/30 pl-4">
-                                {LEARN_LINKS.map((item) => (
-                                    <li key={item.href}>
-                                        <Link href={item.href} onClick={closeMenu} className={MOBILE_SUBLINK}>
-                                            {item.navLabel}
+                    <div className="mx-auto max-w-6xl">
+                        <p className={MOBILE_GROUP}>Services</p>
+                        <ul>
+                            {SERVICE_GROUPS.flatMap((group) =>
+                                group.links.map((link) => (
+                                    <li key={link.href}>
+                                        <Link href={link.href} onClick={closeMenu} className={MOBILE_SUBLINK}>
+                                            {link.name}
+                                            <span className="ml-2 text-label text-muted">{group.heading}</span>
                                         </Link>
                                     </li>
-                                ))}
-                            </ul>
-                        </li>
-                        {trailingLinks.map((link) => (
-                            <li key={link.name}>
-                                <Link href={link.href} onClick={closeMenu} className={MOBILE_LINK}>
-                                    {link.name}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                    <Link
-                        href={START_PROJECT_LINK.href}
-                        onClick={closeMenu}
-                        className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-accent-strong px-8 text-xs font-black uppercase tracking-[0.2em] text-white hover:bg-black transition-all"
-                    >
-                        {START_PROJECT_LINK.name}
-                    </Link>
+                                )),
+                            )}
+                        </ul>
+                        <ul className="mt-4 border-t border-line pt-2">
+                            {[...flatLinks, ABOUT_LINK, CONTACT_LINK].map((link) => (
+                                <li key={link.name}>
+                                    <Link href={link.href} onClick={closeMenu} className={MOBILE_LINK}>
+                                        {link.name}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                        <p className={`${MOBILE_GROUP} mt-4 border-t border-line`}>Learn</p>
+                        <ul>
+                            {LEARN_LINKS.map((item) => (
+                                <li key={item.href}>
+                                    <Link href={item.href} onClick={closeMenu} className={MOBILE_SUBLINK}>
+                                        {item.navLabel}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                        <Link href={START_PROJECT_LINK.href} onClick={closeMenu} className={`${buttonClass("primary", "lg")} mt-8 w-full`}>
+                            {START_PROJECT_LINK.name}
+                        </Link>
+                    </div>
                 </div>
             )}
         </header>

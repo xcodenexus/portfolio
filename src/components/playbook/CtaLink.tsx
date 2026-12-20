@@ -3,7 +3,10 @@
 import { track } from "@vercel/analytics";
 import { useHrefWithUtm } from "@/lib/selar";
 
-type Variant = "onOrange" | "onWhite" | "onDark" | "ghost" | "light";
+import { buttonClass, type ButtonVariant } from "@/components/ui/button-styles";
+
+/** Old names are kept so existing pages keep working. */
+type Variant = "onOrange" | "onWhite" | "onDark" | "ghost" | "light" | "ghostDark";
 
 interface CtaLinkProps {
     /** Target URL (site-relative or absolute). The visitor's utm_* params are appended. */
@@ -22,16 +25,13 @@ interface CtaLinkProps {
     children: React.ReactNode;
 }
 
-const VARIANT_CLASSES: Record<Variant, string> = {
-    /** Black pill, for use on orange surfaces. */
-    onOrange: "bg-black text-white hover:bg-white hover:text-black focus-visible:outline-black",
-    /** The homepage's main button: orange fill. */
-    onWhite: "bg-accent-strong text-white hover:bg-black shadow-xl shadow-accent/20 focus-visible:outline-black",
-    /** Orange fill that turns white on black sections. */
-    onDark: "bg-accent-strong text-white hover:bg-white hover:text-black focus-visible:outline-white",
-    /** The homepage's outlined button. */
-    ghost: "border-2 border-black text-black hover:bg-black hover:text-white focus-visible:outline-black",
-    light: "bg-white text-black border border-gray-100 hover:bg-black hover:text-white focus-visible:outline-black",
+const VARIANT_MAP: Record<Variant, ButtonVariant> = {
+    onOrange: "ink",
+    onWhite: "primary",
+    onDark: "primary",
+    ghost: "secondary",
+    light: "secondary",
+    ghostDark: "secondaryDark",
 };
 
 /** Internal call-to-action link: passes utm_* along and records a click event. */
@@ -47,18 +47,14 @@ export default function CtaLink({
     children,
 }: CtaLinkProps) {
     const target = useHrefWithUtm(href);
-    const size = compact
-        ? "min-h-11 px-5 py-2.5 text-xs"
-        : large
-          ? "min-h-14 px-10 py-5 text-sm"
-          : "min-h-12 px-8 py-4 text-sm";
+    const size = compact ? "sm" : large ? "lg" : "md";
 
     return (
         <a
             href={target}
             onClick={() => track("cta_click", { location, target: href })}
             {...(newTab ? { target: "_blank", rel } : {})}
-            className={`inline-flex items-center justify-center rounded-full font-black uppercase tracking-widest text-center transition-all focus-visible:outline-[3px] focus-visible:outline-offset-4 ${size} ${VARIANT_CLASSES[variant]} ${className}`}
+            className={`${buttonClass(VARIANT_MAP[variant], size)} ${className}`}
         >
             {children}
         </a>

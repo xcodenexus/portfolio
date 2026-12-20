@@ -54,9 +54,6 @@ const jsonLd = {
   ],
 };
 
-// Without JavaScript, scroll-reveal sections would stay invisible. This makes them readable.
-const NO_JS_VISIBLE = '[style*="opacity:0"]{opacity:1!important;transform:none!important}';
-
 export default function Home() {
   return (
     <main className="min-h-screen">
@@ -64,9 +61,6 @@ export default function Home() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
-        <noscript>
-          <style dangerouslySetInnerHTML={{ __html: NO_JS_VISIBLE }} />
-        </noscript>
         <Hero />
         <Pillars />
         <ProofStrip />

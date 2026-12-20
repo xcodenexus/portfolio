@@ -1,17 +1,16 @@
 /**
- * Shared scroll-reveal settings.
+ * Shared scroll-reveal settings: the one reveal used on every section.
  *
- * The positive bottom margin starts each animation ~200px BEFORE the element
- * scrolls into view, so content is already visible by the time you reach it
- * instead of leaving blank gaps while it fades in.
+ * Opacity 0 -> 1 and a 12px rise, 0.4s ease-out, once (the CSS lives in
+ * app/globals.css). The reveal starts a little before the element enters the
+ * viewport, so nothing is still faded when the visitor reaches it. "Reduce
+ * motion" visitors get the fade without the movement, and the <noscript> rule
+ * in the root layout keeps content visible when JavaScript does not run.
  */
-export const REVEAL_VIEWPORT = { once: true, margin: "0px 0px 200px 0px" } as const;
 
-/**
- * The one reveal used on every section: a gentle fade-up. It starts at 35%
- * opacity (never fully invisible) so content stays readable before JavaScript
- * runs. MotionProvider switches the movement off for "reduce motion" visitors.
- */
-export const REVEAL_INITIAL = { opacity: 0.35, y: 24 } as const;
-export const REVEAL_ANIMATE = { opacity: 1, y: 0 } as const;
-export const REVEAL_TRANSITION = { duration: 0.6, ease: "easeOut" } as const;
+/** How far below the viewport an element may still be when it starts to reveal. */
+export const REVEAL_ROOT_MARGIN = "0px 0px 120px 0px";
+
+/** Stagger between siblings, and the most any one item waits (seconds). */
+export const REVEAL_STAGGER = 0.06;
+export const REVEAL_MAX_DELAY = 0.24;

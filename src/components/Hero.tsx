@@ -1,82 +1,152 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { useId, useState } from "react";
 import Link from "next/link";
+import { ArrowUpRight, Check } from "lucide-react";
 import SecurityCheck from "@/components/security/SecurityCheck";
-import { START_PROJECT_LINK, WORK_LINK } from "@/lib/site";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { buttonClass, TEXT_LINK, TEXT_LINK_ARROW } from "@/components/ui/button-styles";
+import { CONTAINER } from "@/components/ui/layout";
+import { SECURITY_CHECK_LINK, START_PROJECT_LINK, WHATSAPP_CHAT, WORK_LINK } from "@/lib/site";
 
 /** The tools we actually use to build client sites. */
 const STACK = ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js"];
 
-const PATH_CARD = "flex flex-col rounded-sm border border-gray-100 bg-white p-8 shadow-xl shadow-black/5 lg:p-10";
-const PATH_LABEL = "mb-3 text-[10px] font-black uppercase tracking-[0.2em] text-accent-strong";
-const PATH_TITLE = "text-2xl font-black tracking-tight text-black md:text-3xl";
+/** Facts from the Build pillar and the contact section. */
+const BUILD_POINTS = [
+    "Websites, web apps and online stores",
+    "A clear scope, price and timeline before anything starts",
+    "A reply within 24 hours",
+];
+
+type Tab = "build" | "secure";
+const TABS: readonly { key: Tab; label: string }[] = [
+    { key: "build", label: "Build" },
+    { key: "secure", label: "Secure" },
+];
+
+/** One panel, two paths: a new project, or a site that already exists. */
+function PathPanel() {
+    const [tab, setTab] = useState<Tab>("build");
+    const baseId = useId();
+
+    function onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        const next: Tab = tab === "build" ? "secure" : "build";
+        setTab(next);
+        document.getElementById(`${baseId}-tab-${next}`)?.focus();
+    }
+
+    return (
+        <div className="rounded-2xl border border-line bg-surface p-2 shadow-xs">
+            <div role="tablist" aria-label="How can we help?" onKeyDown={onKeyDown} className="grid grid-cols-2 gap-1 rounded-[12px] bg-paper p-1">
+                {TABS.map(({ key, label }) => {
+                    const selected = tab === key;
+                    return (
+                        <button
+                            key={key}
+                            id={`${baseId}-tab-${key}`}
+                            type="button"
+                            role="tab"
+                            aria-selected={selected}
+                            aria-controls={`${baseId}-panel-${key}`}
+                            tabIndex={selected ? 0 : -1}
+                            onClick={() => setTab(key)}
+                            className={`min-h-11 rounded-[10px] text-[15px] font-medium transition-colors ${
+                                selected ? "bg-surface text-ink shadow-xs ring-1 ring-line" : "text-muted hover:text-ink"
+                            }`}
+                        >
+                            {label}
+                        </button>
+                    );
+                })}
+            </div>
+
+            <div
+                id={`${baseId}-panel-build`}
+                role="tabpanel"
+                aria-labelledby={`${baseId}-tab-build`}
+                hidden={tab !== "build"}
+                className="p-5 md:p-7"
+            >
+                <h2 className="text-h3 text-ink">Need a website or app?</h2>
+                <ul className="mt-5 space-y-3">
+                    {BUILD_POINTS.map((point) => (
+                        <li key={point} className="flex items-start gap-3 text-body">
+                            <Check size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-ink" />
+                            {point}
+                        </li>
+                    ))}
+                </ul>
+                <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+                    <Link href={START_PROJECT_LINK.href} className={TEXT_LINK}>
+                        Start a project <ArrowUpRight size={16} aria-hidden="true" className={TEXT_LINK_ARROW} />
+                    </Link>
+                    <a href={WHATSAPP_CHAT} target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
+                        <WhatsAppIcon size={16} /> WhatsApp us
+                    </a>
+                </div>
+            </div>
+
+            <div
+                id={`${baseId}-panel-secure`}
+                role="tabpanel"
+                aria-labelledby={`${baseId}-tab-secure`}
+                hidden={tab !== "secure"}
+                className="p-5 md:p-7"
+            >
+                <h2 className="text-h3 text-ink">Already have a website?</h2>
+                <p className="mb-5 mt-3 leading-relaxed text-body">
+                    Get a free A to F security grade in seconds. It only looks at what any visitor can see.
+                </p>
+                <SecurityCheck variant="compact" />
+            </div>
+        </div>
+    );
+}
 
 export default function Hero() {
     return (
-        <section id="home" className="relative overflow-hidden bg-[#F8F7F2] px-6 pb-20 pt-32 lg:px-20 lg:pt-40">
-            <div aria-hidden="true" className="absolute -right-24 -top-24 size-[28rem] rounded-full bg-accent/10" />
+        <section id="home" className="bg-paper px-6 pb-20 pt-32 md:pb-28 md:pt-40">
+            <div className={CONTAINER}>
+                {/* Rendered visible on the server; only the rise animates, so the headline never waits for JavaScript. */}
+                <div className="animate-rise">
+                    <p className="mb-6 text-label text-muted">XcodeNexus — Build. Secure. Scale.</p>
+                    <h1 className="max-w-5xl text-display text-ink">We build, secure and automate the technology your business runs on.</h1>
+                </div>
 
-            <div className="relative mx-auto w-full max-w-[1400px]">
-                {/* Only slides in (never starts invisible), so the text is readable before JS loads. */}
-                <motion.div initial={{ y: 30 }} animate={{ y: 0 }} transition={{ duration: 0.8, ease: "easeOut" }}>
-                    <div className="mb-8 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
-                        <span className="text-lg text-accent">✱</span> XcodeNexus · Build. Secure. Scale.
-                    </div>
-
-                    <h1 className="mb-8 max-w-5xl text-[2.5rem] font-black leading-[1.1] tracking-tight text-black sm:text-5xl md:text-6xl lg:text-[4.25rem]">
-                        We build, secure and automate <span className="text-accent-large">the technology your business runs on.</span>
-                    </h1>
-
-                    <p className="mb-14 max-w-2xl text-base font-medium leading-relaxed text-gray-500 md:text-lg">
-                        We are a tech agency in Nigeria. We build websites and web apps, find and fix the security risks in them, and automate
-                        repeat work with chatbots and workflows.
-                    </p>
-                </motion.div>
-
-                {/* Two paths: a new project, or a site that already exists */}
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                    <div className={PATH_CARD}>
-                        <p className={PATH_LABEL}>Build</p>
-                        <h2 className={PATH_TITLE}>Need a website or app?</h2>
-                        <p className="mb-8 mt-4 font-medium leading-relaxed text-gray-600">
-                            Tell us the idea. You get a clear scope, price and timeline before anything starts.
+                <div className="mt-10 grid grid-cols-1 gap-12 md:mt-14 lg:grid-cols-12 lg:gap-16">
+                    <div className="lg:col-span-6">
+                        <p className="text-lead max-w-[52ch]">
+                            We are a tech agency in Nigeria. We build websites and web apps, find and fix the security risks in them, and automate
+                            repeat work with chatbots and workflows.
                         </p>
-                        <div className="mt-auto flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
-                            <Link
-                                href={START_PROJECT_LINK.href}
-                                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent-strong px-10 py-5 text-sm font-black uppercase tracking-widest text-white shadow-xl shadow-accent/20 transition-all hover:bg-black"
-                            >
-                                Start a project <ArrowUpRight size={18} strokeWidth={3} aria-hidden="true" />
+                        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                            <Link href={START_PROJECT_LINK.href} className={`${buttonClass("primary", "lg")} w-full sm:w-auto`}>
+                                Start a project <ArrowUpRight size={18} aria-hidden="true" />
                             </Link>
-                            <Link
-                                href={WORK_LINK.href}
-                                className="group inline-flex min-h-11 items-center gap-2 text-sm font-black uppercase tracking-widest text-black transition-all hover:text-accent"
-                            >
-                                See our work <ArrowUpRight size={18} strokeWidth={3} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+                            <Link href={SECURITY_CHECK_LINK.href} className={`${buttonClass("secondary", "lg")} w-full sm:w-auto`}>
+                                Free security check
                             </Link>
                         </div>
+                        <p className="mt-6">
+                            <Link href={WORK_LINK.href} className={`${TEXT_LINK} text-[15px]`}>
+                                See our work <ArrowUpRight size={16} aria-hidden="true" className={TEXT_LINK_ARROW} />
+                            </Link>
+                        </p>
                     </div>
 
-                    <div className={PATH_CARD}>
-                        <p className={PATH_LABEL}>Secure</p>
-                        <h2 className={PATH_TITLE}>Already have a website?</h2>
-                        <p className="mb-6 mt-4 font-medium leading-relaxed text-gray-600">
-                            Get a free A to F security grade in seconds. It only looks at what any visitor can see.
-                        </p>
-                        <div className="mt-auto">
-                            <SecurityCheck variant="compact" />
-                        </div>
+                    <div className="lg:col-span-6">
+                        <PathPanel />
                     </div>
                 </div>
 
-                <p className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-bold text-gray-600">
-                    <span className="text-[10px] font-black uppercase tracking-[0.2em]">Built with</span>
+                <p className="mt-14 flex flex-wrap gap-x-2 gap-y-1 text-label text-muted">
+                    <span>Built with</span>
                     {STACK.map((tool, index) => (
-                        <span key={tool} className="inline-flex items-center gap-3">
+                        <span key={tool}>
                             {tool}
-                            {index < STACK.length - 1 && <span aria-hidden="true" className="size-1 rounded-full bg-accent" />}
+                            {index < STACK.length - 1 && <span aria-hidden="true"> ·</span>}
                         </span>
                     ))}
                 </p>

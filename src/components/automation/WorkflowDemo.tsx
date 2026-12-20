@@ -12,7 +12,7 @@ const STEPS = [
     { title: "Follow-up reminder scheduled", icon: CalendarClock },
 ] as const;
 
-const FIELD = "w-full min-h-12 rounded-sm border-none bg-[#F8F7F2] px-4 font-medium text-black placeholder:text-gray-500 focus:ring-2 focus:ring-accent";
+const FIELD = "w-full min-h-12 rounded-2xl border-none bg-paper px-4 font-medium text-ink placeholder:text-muted focus:ring-2 focus:ring-accent";
 
 interface Enquiry {
     name: string;
@@ -63,26 +63,26 @@ export default function WorkflowDemo() {
 
     return (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <form onSubmit={run} className="flex flex-col gap-4 rounded-sm border border-gray-100 bg-white p-6">
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">A fake enquiry form</p>
+            <form onSubmit={run} className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-6">
+                <p className="text-label text-gray-600">A fake enquiry form</p>
                 <div>
-                    <label htmlFor="wf-name" className="mb-2 block text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">
+                    <label htmlFor="wf-name" className="mb-2 block text-label text-gray-600">
                         Name
                     </label>
                     <input id="wf-name" name="name" required maxLength={60} placeholder="e.g. Ada" autoComplete="off" className={FIELD} />
                 </div>
                 <div>
-                    <label htmlFor="wf-need" className="mb-2 block text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">
+                    <label htmlFor="wf-need" className="mb-2 block text-label text-gray-600">
                         What do you need?
                     </label>
                     <input id="wf-need" name="need" required maxLength={100} placeholder="e.g. A website for my bakery" autoComplete="off" className={FIELD} />
                 </div>
                 <div className="flex flex-wrap gap-3">
-                    <button type="submit" className="min-h-12 rounded-full bg-accent-strong px-8 text-xs font-black uppercase tracking-[0.2em] text-white transition-colors hover:bg-black">
+                    <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-[10px] font-medium text-center transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 bg-accent-strong text-white hover:bg-[#9A3412] min-h-12 px-5 text-[15px]">
                         Run the workflow
                     </button>
                     {enquiry && (
-                        <button type="button" onClick={reset} className="min-h-12 rounded-full border-2 border-black px-6 text-xs font-black uppercase tracking-[0.2em] text-black transition-colors hover:bg-black hover:text-white">
+                        <button type="button" onClick={reset} className="inline-flex items-center justify-center gap-2 rounded-[10px] font-medium text-center transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 border border-line bg-surface text-ink hover:border-line-strong hover:bg-paper min-h-12 px-5 text-[15px]">
                             Reset
                         </button>
                     )}
@@ -90,14 +90,14 @@ export default function WorkflowDemo() {
                 <p className="mt-auto text-xs font-medium leading-relaxed text-gray-600">Visual demo. Nothing is sent.</p>
             </form>
 
-            <ol className="flex flex-col gap-3 rounded-sm border border-gray-100 bg-white p-6" aria-live="polite">
+            <ol className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-6" aria-live="polite">
                 {STEPS.map((step, index) => {
                     const isDone = index < done;
                     const Icon = step.icon;
                     return (
                         <li
                             key={step.title}
-                            className={`rounded-sm border p-4 transition-colors ${isDone ? "border-accent-strong bg-[#F8F7F2]" : "border-gray-100 bg-white"}`}
+                            className={`rounded-2xl border p-4 transition-colors ${isDone ? "border-accent-strong bg-[#F8F7F2]" : "border-gray-100 bg-white"}`}
                         >
                             <div className="flex items-center gap-3">
                                 <span
@@ -106,12 +106,12 @@ export default function WorkflowDemo() {
                                 >
                                     {isDone ? <Check size={16} strokeWidth={3} /> : <Icon size={16} />}
                                 </span>
-                                <p className={`text-sm font-black tracking-tight ${isDone ? "text-black" : "text-gray-600"}`}>
+                                <p className={`text-sm font-semibold tracking-tight ${isDone ? "text-black" : "text-gray-600"}`}>
                                     {index + 1}. {step.title}
                                     <span className="sr-only">{isDone ? " (done)" : " (waiting)"}</span>
                                 </p>
                             </div>
-                            {isDone && <p className="mt-3 break-words rounded-sm bg-white px-3 py-2 font-mono text-xs text-gray-700">{mock(index)}</p>}
+                            {isDone && <p className="mt-3 break-words rounded-md bg-white px-3 py-2 font-mono text-xs text-gray-700">{mock(index)}</p>}
                         </li>
                     );
                 })}

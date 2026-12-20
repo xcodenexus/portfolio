@@ -1,5 +1,12 @@
 import { AUTOMATION_FAQS, AUTOMATION_OFFERS, AUTOMATION_PRICE_LABEL } from "@/content/automation";
-import { PACKAGES, PROCESS_STEPS, SECURITY_FAQS } from "@/content/security";
+import {
+    PACKAGES,
+    PRICING_NOTE,
+    PROCESS_STEPS,
+    REVIEW_DELIVERY,
+    REVIEW_PRICE_TIERS,
+    SECURITY_FAQS,
+} from "@/content/security";
 import { SERVICES } from "@/content/services";
 import { HOW_IT_WORKS_STEPS } from "@/content/how-it-works";
 import {
@@ -25,7 +32,11 @@ export function buildKnowledge(): string {
         .map((service) => `- ${service.title}: ${service.promise} Includes: ${service.includes.join("; ")}.`)
         .join("\n");
 
-    const security = PACKAGES.map((pkg) => `- ${pkg.name}: ${pkg.summary} Includes: ${pkg.includes.join("; ")}. Price: ${pkg.priceLabel}.`).join("\n");
+    const security = PACKAGES.map(
+        (pkg) =>
+            `- ${pkg.name}: ${pkg.summary} Includes: ${pkg.includes.join("; ")}. Price: ${pkg.priceLabel}.${pkg.priceNote ? ` ${pkg.priceNote}` : ""}`,
+    ).join("\n");
+    const reviewTiers = REVIEW_PRICE_TIERS.map((tier) => `- ${tier.site}: ${tier.price}${"detail" in tier ? `, ${tier.detail.toLowerCase()}` : ""}`).join("\n");
     const securitySteps = PROCESS_STEPS.map((step, index) => `${index + 1}. ${step.title}: ${step.desc}`).join("\n");
     const securityFaqs = SECURITY_FAQS.map((faq) => `Q: ${faq.q}\nA: ${faq.a}`).join("\n");
 
@@ -45,6 +56,10 @@ ${steps}
 
 SECURE (website security)
 ${security}
+Security review price by site size:
+${reviewTiers}
+${REVIEW_DELIVERY}
+${PRICING_NOTE}
 How a security review works:
 ${securitySteps}
 Security FAQs:

@@ -36,8 +36,10 @@ export interface SecurityPackage {
     badge?: string;
     summary: string;
     includes: readonly string[];
-    /** Shown on the card. */
+    /** Shown in mono under the card. */
     priceLabel: string;
+    /** A short muted line under the price, e.g. the price range or how fixes are quoted. */
+    priceNote?: string;
     cta: string;
 }
 
@@ -45,7 +47,8 @@ export const PACKAGES: readonly SecurityPackage[] = [
     {
         name: "Free quick check",
         badge: "Start here",
-        summary: "We look only at what any visitor can already see. No testing, no login and nothing intrusive.",
+        summary:
+            "An instant A–F grade of your site's public security settings. Nothing is stored. We look only at what any visitor can already see: no testing, no login and nothing intrusive.",
         includes: [
             "HTTPS and certificate setup",
             "Security headers",
@@ -59,34 +62,56 @@ export const PACKAGES: readonly SecurityPackage[] = [
     {
         name: "Security review",
         badge: "One-time",
-        summary: "A full review after we have verified that you own the domain and we have agreed the scope in writing.",
+        summary:
+            "A hands-on review of your website after you confirm you own it. You get a private, plain-English report ranked by risk, plus a call to walk you through it.",
         includes: [
-            "A private PDF report",
-            "Every finding ranked by severity",
-            "Evidence for each finding",
-            "Step-by-step fixes your developer can follow",
+            "Ownership check and written permission before any testing",
+            "Manual review of security settings, SSL, headers and exposed files",
+            "Login, form and admin area checks",
+            "Outdated software, plugins and themes",
+            "Private report ranked by risk, with clear fix steps",
+            "30-minute walkthrough call",
         ],
-        // TODO(Olakanla): price ₦___
-        priceLabel: "Price on request",
+        priceLabel: "From ₦100,000",
+        priceNote: "See prices by site size below.",
         cta: "Ask about a review",
     },
     {
         name: "Fix and harden",
-        summary: "We fix the issues from the report, then re-check them to confirm they are closed.",
+        summary:
+            "We fix the issues in your report, then re-check them to confirm they're closed. Fixes are quoted after the review, so you only pay for what your site needs.",
         includes: ["Fixes for the issues in your report", "A re-check of each fix", "Notes on what changed"],
-        priceLabel: "Quoted after the review",
+        priceLabel: "Quoted from your report",
+        priceNote: "For small sites, fixes usually cost about half to two-thirds of the review price.",
         cta: "Ask about fixes",
     },
     {
         name: "Monthly monitoring",
         badge: "Ongoing",
-        summary: "Recurring checks, with a short update and alert summary sent to you every month.",
-        includes: ["Recurring security checks", "Monthly update summary", "Alerts when something needs attention"],
-        // TODO(Olakanla): price ₦___/month
-        priceLabel: "Price on request",
+        summary: "Ongoing checks so new problems are caught early.",
+        includes: [
+            "Monthly re-check of your security grade and settings",
+            "Uptime and SSL expiry alerts",
+            "Software and plugin update reminders",
+            "Short monthly summary in plain English",
+        ],
+        priceLabel: "From ₦25,000/month",
+        priceNote: "₦25,000 – ₦40,000/month depending on site size. Pay yearly and get 2 months free.",
         cta: "Ask about monitoring",
     },
 ];
+
+/** Security review prices by site size, shown under the packages. */
+export const REVIEW_PRICE_TIERS = [
+    { site: "Small business website (no logins or payments)", price: "₦100,000 – ₦150,000" },
+    { site: "Site with logins, payments or a store", price: "₦200,000 – ₦350,000" },
+    { site: "Custom web app or API", price: "From ₦400,000", detail: "Quoted after a short scoping call" },
+] as const satisfies readonly { site: string; price: string; detail?: string }[];
+
+export const REVIEW_DELIVERY = "Typical delivery: 3–7 working days, depending on size.";
+
+export const PRICING_NOTE =
+    "Prices are a guide. Every review starts with a short call to confirm scope, and we only test sites you own or have written permission to test.";
 
 export const PROCESS_STEPS = [
     { title: "Request a check", desc: "Send us your website address and your email." },

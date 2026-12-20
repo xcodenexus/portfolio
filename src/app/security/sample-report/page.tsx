@@ -58,26 +58,26 @@ const SEVERITY_STYLE: Record<Severity, string> = {
 
 function SeverityBadge({ severity }: { severity: Severity }) {
     return (
-        <span className={`inline-block rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-[0.15em] ${SEVERITY_STYLE[severity]}`}>
+        <span className={`inline-block rounded-md px-3 py-1 text-label ${SEVERITY_STYLE[severity]}`}>
             {severity}
         </span>
     );
 }
 
-const H2 = "text-2xl font-black tracking-tight text-black md:text-3xl";
+const H2 = "text-h2 text-ink";
 
 export default function SampleReportPage() {
     return (
-        <main className="bg-[#F8F7F2] px-6 pb-24 pt-36 lg:px-20 lg:pt-44">
+        <main className="bg-paper px-6 pb-24 pt-36 lg:pt-44">
             <JsonLd data={jsonLd} />
             <div className="mx-auto max-w-[1100px]">
                 <SectionLabel tone="muted" className="mb-8">Sample report</SectionLabel>
-                <h1 className="text-4xl font-black leading-[1.1] tracking-tight text-black md:text-5xl lg:text-6xl">
+                <h1 className="text-ink text-display">
                     What a website security report looks like
                 </h1>
                 <p
                     role="note"
-                    className="mt-8 rounded-sm border-2 border-black bg-white p-4 text-sm font-black uppercase tracking-[0.12em] text-black"
+                    className="mt-8 rounded-2xl border-2 border-black bg-white p-4 text-sm text-ink font-mono"
                 >
                     Sample report based on a passive review of our own website.
                 </p>
@@ -96,9 +96,9 @@ export default function SampleReportPage() {
                             { term: "Method", detail: "Passive, read-only checks from outside" },
                             { term: "Result", detail: `${FINDINGS.length} findings, ${PASSED.length} checks passed` },
                         ].map((item) => (
-                            <div key={item.term} className="rounded-sm border border-gray-100 bg-white p-6">
-                                <dt className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">{item.term}</dt>
-                                <dd className="mt-2 font-black text-black">{item.detail}</dd>
+                            <div key={item.term} className="rounded-2xl border border-line bg-white p-6">
+                                <dt className="text-label text-gray-600">{item.term}</dt>
+                                <dd className="mt-2 font-semibold text-ink">{item.detail}</dd>
                             </div>
                         ))}
                     </dl>
@@ -125,22 +125,22 @@ export default function SampleReportPage() {
                     <h2 id="findings" className={H2}>Findings</h2>
 
                     {/* Table from tablet width up */}
-                    <div className="mt-6 hidden overflow-hidden rounded-sm border border-gray-100 bg-white md:block">
+                    <div className="mt-6 hidden overflow-hidden rounded-2xl border border-line bg-white md:block">
                         <table className="w-full table-fixed border-collapse text-left text-sm">
                             <caption className="sr-only">Findings, ranked by severity, with evidence and how to fix each one</caption>
-                            <thead className="bg-black text-white">
+                            <thead className="bg-ink-surface text-white">
                                 <tr>
-                                    <th scope="col" className="w-[22%] px-5 py-4 text-[10px] font-black uppercase tracking-[0.2em]">Finding</th>
-                                    <th scope="col" className="w-[10%] px-5 py-4 text-[10px] font-black uppercase tracking-[0.2em]">Severity</th>
-                                    <th scope="col" className="w-[34%] px-5 py-4 text-[10px] font-black uppercase tracking-[0.2em]">Evidence</th>
-                                    <th scope="col" className="w-[34%] px-5 py-4 text-[10px] font-black uppercase tracking-[0.2em]">Fix</th>
+                                    <th scope="col" className="w-[22%] px-5 py-4 text-label">Finding</th>
+                                    <th scope="col" className="w-[10%] px-5 py-4 text-label">Severity</th>
+                                    <th scope="col" className="w-[34%] px-5 py-4 text-label">Evidence</th>
+                                    <th scope="col" className="w-[34%] px-5 py-4 text-label">Fix</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {FINDINGS.map((finding) => (
-                                    <tr key={finding.id} className="border-t border-gray-100 align-top">
-                                        <th scope="row" className="px-5 py-5 font-black text-black">
-                                            <span className="block text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">{finding.id}</span>
+                                    <tr key={finding.id} className="border-t border-line align-top">
+                                        <th scope="row" className="px-5 py-5 font-semibold text-ink">
+                                            <span className="block text-label text-gray-600">{finding.id}</span>
                                             {finding.title}
                                         </th>
                                         <td className="px-5 py-5"><SeverityBadge severity={finding.severity} /></td>
@@ -155,15 +155,15 @@ export default function SampleReportPage() {
                     {/* Cards on phones, so nothing scrolls sideways */}
                     <ul className="mt-6 space-y-4 md:hidden">
                         {FINDINGS.map((finding) => (
-                            <li key={finding.id} className="rounded-sm border border-gray-100 bg-white p-6">
+                            <li key={finding.id} className="rounded-2xl border border-line bg-white p-6">
                                 <div className="flex items-center justify-between gap-3">
-                                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">{finding.id}</span>
+                                    <span className="text-label text-gray-600">{finding.id}</span>
                                     <SeverityBadge severity={finding.severity} />
                                 </div>
-                                <h3 className="mt-3 text-lg font-black tracking-tight text-black">{finding.title}</h3>
-                                <p className="mt-3 text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">Evidence</p>
+                                <h3 className="mt-3 text-lg font-semibold tracking-tight text-ink">{finding.title}</h3>
+                                <p className="mt-3 text-label text-gray-600">Evidence</p>
                                 <p className="mt-1 font-medium leading-relaxed text-gray-700">{finding.evidence}</p>
-                                <p className="mt-3 text-[10px] font-black uppercase tracking-[0.2em] text-gray-600">Fix</p>
+                                <p className="mt-3 text-label text-gray-600">Fix</p>
                                 <p className="mt-1 font-medium leading-relaxed text-gray-700">{finding.fix}</p>
                             </li>
                         ))}
@@ -175,12 +175,12 @@ export default function SampleReportPage() {
                     <p className="mt-3 font-medium text-gray-600">No issue found in these areas.</p>
                     <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
                         {PASSED.map((check) => (
-                            <li key={check.area} className="flex gap-4 rounded-sm border border-gray-100 bg-white p-6">
+                            <li key={check.area} className="flex gap-4 rounded-2xl border border-line bg-white p-6">
                                 <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-strong text-white">
                                     <Check size={16} strokeWidth={3} aria-hidden="true" />
                                 </span>
                                 <div>
-                                    <h3 className="font-black text-black">{check.area}: Passed</h3>
+                                    <h3 className="font-semibold text-ink">{check.area}: Passed</h3>
                                     <p className="mt-1 font-medium leading-relaxed text-gray-700">{check.result}</p>
                                 </div>
                             </li>
@@ -197,8 +197,8 @@ export default function SampleReportPage() {
                     </ol>
                 </section>
 
-                <div className="mt-14 rounded-sm bg-black p-8 text-white sm:p-10">
-                    <h2 className="text-2xl font-black tracking-tight md:text-3xl">Want this for your website?</h2>
+                <div className="mt-14 rounded-2xl bg-ink-surface p-8 text-white sm:p-10">
+                    <h2 className="text-h2">Want this for your website?</h2>
                     <p className="mt-3 max-w-2xl font-medium leading-relaxed text-gray-300">
                         The free quick check looks at the same kind of things and sends you a 1-page summary. It needs nothing but your
                         website address.
@@ -211,7 +211,7 @@ export default function SampleReportPage() {
                 </div>
 
                 <p className="mt-8 text-sm font-medium text-gray-600">
-                    <Link href={SECURITY_PATH} className="font-bold text-black underline underline-offset-4">
+                    <Link href={SECURITY_PATH} className="font-semibold text-ink underline underline-offset-4">
                         Back to website security
                     </Link>
                 </p>

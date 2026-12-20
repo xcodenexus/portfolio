@@ -60,25 +60,23 @@ export default function AiGuidePage() {
             breadcrumb={{ name: GUIDE_TITLE, path: AI_GUIDE_URL }}
             related={relatedLinks([PROMPT_LESSON_URL, BUILD_WEBSITES_URL, PLAYBOOK_URL])}
         >
-            <header className="relative overflow-hidden bg-[#F8F7F2] px-6 pb-12 pt-36 lg:px-20 lg:pt-44">
-                <div aria-hidden="true" className="absolute -right-24 -top-24 size-[28rem] rounded-full bg-accent/10" />
-                <div className="relative mx-auto max-w-[1400px]">
-                    <p className="mb-8 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
-                        <span aria-hidden="true" className="text-lg leading-none text-accent">✱</span>
+            <header className="bg-paper px-6 pb-12 pt-32 md:pt-40">
+                <div className="mx-auto max-w-6xl">
+                    <p className="mb-6 text-label text-muted">
                         The beginner&apos;s guide
                     </p>
-                    <h1 className="max-w-4xl text-[2.5rem] font-black leading-[1.1] tracking-tight text-black sm:text-5xl md:text-6xl lg:text-[4.25rem]">
-                        {GUIDE_TITLE}
+                    <h1 className="max-w-5xl text-ink text-display">
+                        AI, explained simply
                     </h1>
-                    <p className="mt-8 max-w-2xl text-base font-medium leading-relaxed text-gray-500 md:text-lg">
+                    <p className="text-lead mt-7 max-w-[65ch]">
                         {GUIDE_SUBHEAD}
                     </p>
                     <HeroCtas />
                 </div>
             </header>
 
-            <div className="mx-auto max-w-[1400px] px-6 lg:px-20">
-                <p className="flex flex-wrap gap-x-4 gap-y-1 py-5 text-sm font-semibold text-gray-500">
+            <div className="mx-auto max-w-6xl px-6">
+                <p className="flex flex-wrap gap-x-4 gap-y-1 py-5 text-sm font-semibold text-muted">
                     <span>
                         Last updated: <time dateTime={LAST_UPDATED}>{updatedLabel}</time>
                     </span>
@@ -102,7 +100,7 @@ export default function AiGuidePage() {
                         <FullPlan />
                         <SellPdfOffer />
                         <section id="faq" className="py-12 md:py-14">
-                            <h2 className="scroll-mt-24 mb-6 text-3xl font-extrabold tracking-tight md:text-4xl">
+                            <h2 className="scroll-mt-24 mb-6 text-h2">
                                 Questions
                             </h2>
                             <Faq items={AI_FAQS} />
