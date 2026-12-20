@@ -12,7 +12,7 @@ import { breadcrumbJsonLd, SERVICE_ID } from "@/lib/jsonld";
 import { BRAND_NAME, PORTFOLIO_URL, pageUrl } from "@/lib/playbook-config";
 
 const PAGE_URL = pageUrl(SECURITY_PATH);
-const OG_IMAGE = "/og/service-website-security.jpg"; // 1200x630
+const OG_IMAGE = "/og/security.jpg"; // 1200x630
 
 export const metadata: Metadata = {
     metadataBase: new URL(PORTFOLIO_URL),

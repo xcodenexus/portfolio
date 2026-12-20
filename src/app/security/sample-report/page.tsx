@@ -22,7 +22,7 @@ const TITLE = "Sample Website Security Report | XcodeNexus";
 const DESCRIPTION =
     "See what a website security report looks like: a real, passive review of our own site, with findings ranked by risk, evidence and fixes.";
 const PAGE_URL = pageUrl(SECURITY_SAMPLE_REPORT_PATH);
-const OG_IMAGE = "/og/service-website-security.jpg";
+const OG_IMAGE = "/og/security.jpg";
 
 export const metadata: Metadata = {
     metadataBase: new URL(PORTFOLIO_URL),
