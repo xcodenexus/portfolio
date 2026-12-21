@@ -182,7 +182,7 @@ export default function Hero({ ownGrade }: HeroProps) {
 
                 <div className="mt-10 grid grid-cols-1 gap-12 md:mt-14 lg:grid-cols-12 lg:gap-16">
                     <div className="lg:col-span-6">
-                        <p className="text-lead max-w-[52ch] text-pretty">{HERO_SUBHEAD}</p>
+                        <p className="text-lead max-w-[56ch] text-pretty max-sm:text-[1.0625rem]">{HERO_SUBHEAD}</p>
                         {/* The two buttons stay together; "See our work" wraps under them flush left when the column is narrow. */}
                         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
                             <div className="flex flex-col gap-3 sm:flex-row">

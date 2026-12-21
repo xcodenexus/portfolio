@@ -1,5 +1,5 @@
 import Hero from "@/components/Hero";
-import Pillars from "@/components/Pillars";
+import ServicesOverview from "@/components/home/ServicesOverview";
 import LeadResponseIntro from "@/components/home/LeadResponseIntro";
 import ProofStrip from "@/components/ProofStrip";
 import ReportPreview from "@/components/home/ReportPreview";
@@ -98,7 +98,7 @@ export default async function Home() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <Hero ownGrade={ownGrade} />
-        <Pillars index={sectionIndex("services")} />
+        <ServicesOverview index={sectionIndex("services")} />
         <LeadResponseIntro index={sectionIndex("lead-response")} />
         <ProofStrip index={sectionIndex("proof")} />
         <Projects index={sectionIndex("work")} reportPreview={<ReportPreview />} />
