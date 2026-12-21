@@ -155,6 +155,54 @@ body {
   animation: fade-rise 0.4s ease-out both;
 }
 
+/* A finger tap in the animated demo: a ring that grows and fades once. */
+@keyframes tap {
+  from {
+    opacity: 0.55;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+.animate-tap {
+  animation: tap 0.9s ease-out both;
+}
+
+/*
+ * The reply race in the homepage problem strip (components/home/ReplyRace.tsx). Once its block is revealed,
+ * every line draws at the same speed and each result appears as its line arrives (timings come from inline
+ * --race-delay and --race-duration). Without JavaScript, or with "reduce motion", it shows its final state.
+ */
+@keyframes race-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes race-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.reply-race[data-revealed] .race-draw {
+  animation: race-draw var(--race-duration, 0ms) linear var(--race-delay, 0ms) both;
+}
+.reply-race[data-revealed] .race-pop {
+  animation: race-pop 0.3s ease-out var(--race-delay, 0ms) both;
+}
+.reply-race[data-revealed] .race-fade {
+  animation: fade-in 0.3s ease-out var(--race-delay, 0ms) both;
+}
+
 /* "Reduce motion": no movement, simple fades remain. */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -169,6 +217,13 @@ body {
   }
   .animate-fade-rise {
     animation-name: fade-in;
+  }
+  .animate-tap {
+    animation: none;
+    opacity: 0;
+  }
+  .reply-race[data-revealed] :is(.race-draw, .race-pop, .race-fade) {
+    animation: none;
   }
 }
 

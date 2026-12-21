@@ -1,12 +1,14 @@
-import { ArrowDown, Check, X } from "lucide-react";
+import { ArrowDown, Check, Play, X } from "lucide-react";
 import AskAssistant from "@/components/automation/AskAssistant";
 import OrderBotDemo from "@/components/automation/OrderBotDemo";
 import SampleConversation from "@/components/automation/SampleConversation";
 import WorkflowDemo from "@/components/automation/WorkflowDemo";
 import Faq from "@/components/playbook/Faq";
 import CtaLink from "@/components/playbook/CtaLink";
+import WatchDemo from "@/components/lead-response/WatchDemo";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import FinalCta from "@/components/ui/FinalCta";
+import { buttonClass } from "@/components/ui/button-styles";
 import Reveal from "@/components/ui/Reveal";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import Steps from "@/components/ui/Steps";
@@ -66,11 +68,13 @@ export default function LeadResponsePage({ aiEnabled, currency }: LeadResponsePa
                         <CtaLink href={WHATSAPP_QUOTE} location="lead_response_hero_whatsapp" variant="onWhite" large newTab className="w-full sm:w-auto">
                             <WhatsAppIcon size={18} /> Get a quote on WhatsApp
                         </CtaLink>
+                        <WatchDemo location="lead_response_hero" showPageLink={false} className={`${buttonClass("secondary", "lg")} w-full sm:w-auto`}>
+                            <Play size={18} aria-hidden="true" /> Watch the demo
+                        </WatchDemo>
                         <CtaLink href="#demos" location="lead_response_hero_demos" variant="ghost" large className="w-full sm:w-auto">
                             Try the demos <ArrowDown size={18} aria-hidden="true" />
                         </CtaLink>
                     </div>
-                    {/* TODO(Olakanla): add a "Watch the demo" button here once the 2 to 3 minute video is recorded. */}
                 </div>
             </header>
 

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { TAG } from "@/components/ui/layout";
 import { TEXT_LINK, TEXT_LINK_ARROW } from "@/components/ui/button-styles";
@@ -28,16 +27,15 @@ const MAX_HIGHLIGHTS = 4;
 
 interface OwnGradeCardProps {
     result: HeroGrade;
-    /** Where "Check your site" goes: the free checker. */
-    checkHref: string;
-    className?: string;
+    /** Opens the checker so the visitor can grade their own site. */
+    onCheckYours: () => void;
 }
 
 /** The hero's signature: the real grade our own free tool gives our own site. */
-export default function OwnGradeCard({ result, checkHref, className = "" }: OwnGradeCardProps) {
+export default function OwnGradeCard({ result, onCheckYours }: OwnGradeCardProps) {
     const highlights = HIGHLIGHTS.filter((item) => result.passedIds.includes(item.id)).slice(0, MAX_HIGHLIGHTS);
     return (
-        <div className={`max-w-md rounded-2xl border border-line bg-surface p-5 shadow-xs md:p-6 ${className}`}>
+        <div className="mt-8 rounded-2xl border border-line bg-surface p-5 shadow-xs md:p-6 lg:max-w-md">
             <div className="flex items-center gap-5">
                 <p
                     aria-hidden="true"
@@ -70,9 +68,9 @@ export default function OwnGradeCard({ result, checkHref, className = "" }: OwnG
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line pt-3">
                 <p className="text-xs text-muted">Public settings only, nothing intrusive.</p>
-                <Link href={checkHref} className={`${TEXT_LINK} text-[15px]`}>
+                <button type="button" onClick={onCheckYours} className={`${TEXT_LINK} text-[15px]`}>
                     Check your site <ArrowRight size={16} aria-hidden="true" className={TEXT_LINK_ARROW} />
-                </Link>
+                </button>
             </div>
         </div>
     );

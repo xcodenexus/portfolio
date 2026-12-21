@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { ArrowUpRight, CalendarCheck } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, Play } from "lucide-react";
 import PhoneMock, { ChatBubble, ChatNote } from "@/components/home/PhoneMock";
+import ReplyRace from "@/components/home/ReplyRace";
+import WatchDemo from "@/components/lead-response/WatchDemo";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { SectionHeader } from "@/components/ui/Section";
 import Steps from "@/components/ui/Steps";
@@ -11,7 +13,7 @@ import {
     LEAD_RESPONSE_PATH,
     LEAD_RESPONSE_STEPS,
     LEAD_RESPONSE_TEASER,
-    PROBLEM_TEXT,
+    PROBLEM,
 } from "@/content/lead-response";
 import { whatsappLink } from "@/lib/site";
 
@@ -37,18 +39,32 @@ function ExampleConversation() {
                     ),
                 )}
             </PhoneMock>
+            <div className="mt-5 flex justify-center">
+                <WatchDemo location="home_teaser_phone" className={buttonClass("secondary", "md")}>
+                    <Play size={16} aria-hidden="true" /> Watch the demo
+                </WatchDemo>
+            </div>
             <figcaption className="mt-4 text-center text-label text-muted">Example conversation. Fictional business and times.</figcaption>
         </figure>
     );
 }
 
-/** The problem in one line, then the Lead Response System: an example chat, the four steps and what is built in. */
+/** The problem, shown as a race between three businesses, then the Lead Response System: an example chat, the four steps and what is built in. */
 export default function LeadResponseIntro({ index }: { index: number }) {
     return (
         <>
-            <section aria-label="The problem" className="border-t border-line bg-surface px-6 py-14 md:py-20">
+            <section aria-labelledby="problem-title" className="border-t border-line bg-surface px-6 py-20 md:py-28">
                 <div className={CONTAINER}>
-                    <p className="max-w-4xl text-h3 text-ink md:text-[2rem] md:leading-snug">{PROBLEM_TEXT}</p>
+                    <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-end lg:gap-16">
+                        <div className="lg:col-span-7">
+                            <p className="text-lead">{PROBLEM.setup}</p>
+                            <h2 id="problem-title" className="mt-2 text-h2 text-ink">
+                                {PROBLEM.point}
+                            </h2>
+                        </div>
+                        <p className="max-w-[44ch] leading-relaxed text-body lg:col-span-5 lg:pb-1">{PROBLEM.detail}</p>
+                    </div>
+                    <ReplyRace className="mt-10 md:mt-14" />
                 </div>
             </section>
 

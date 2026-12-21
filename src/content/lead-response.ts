@@ -18,8 +18,12 @@ export const LEAD_RESPONSE_META_DESCRIPTION =
 export const LEAD_RESPONSE_H1 = "The AI Lead Response System";
 export const LEAD_RESPONSE_SUBHEAD = "Every enquiry answered fast, followed up automatically, and turned into a booking.";
 
-export const PROBLEM_TEXT =
-    "A customer messages three businesses. The first to reply usually wins. Most small businesses reply hours later, or forget to follow up at all.";
+/** The homepage problem strip, in three parts: what happens, the point, and what most businesses do. */
+export const PROBLEM = {
+    setup: "A customer messages three businesses.",
+    point: "The first to reply usually wins.",
+    detail: "Most small businesses reply hours later, or forget to follow up at all.",
+} as const;
 
 /** The four steps, shown on the homepage. */
 export const LEAD_RESPONSE_STEPS = [
@@ -60,6 +64,49 @@ export const EXAMPLE_CONVERSATION: readonly ExampleChatLine[] = [
     { from: "customer", text: "Booked for Saturday, 10 am. Thanks!", time: "9:16 am" },
     { from: "note", text: "New booking added to your calendar" },
 ];
+
+export type RaceResult = "won" | "late" | "silent";
+
+export interface RaceLane {
+    name: string;
+    behaviour: string;
+    outcome: string;
+    result: RaceResult;
+    /** Where the lane's line stops, in minutes after the enquiry: the booking, the late reply, or the end of the axis. */
+    endsAt: number;
+    /** The time of a late reply, shown next to it. */
+    endLabel?: string;
+}
+
+export interface ReplyRaceExample {
+    enquiry: string;
+    /** The axis runs from the enquiry (11:42 pm) to 3 pm the next day. */
+    spanMinutes: number;
+    /** 6 am, where the shaded night ends. */
+    nightEndsAt: number;
+    booking: { at: number; label: string };
+    axis: { start: string; end: string };
+    lanes: readonly RaceLane[];
+    note: string;
+}
+
+/**
+ * Under the problem strip: the example enquiry sent to three fictional businesses, on one time axis.
+ * Business A follows the example conversation (reply at 11:42 pm, booked at 9:16 am). Labelled as an example, no statistics.
+ */
+export const REPLY_RACE: ReplyRaceExample = {
+    enquiry: EXAMPLE_CONVERSATION[0].text,
+    spanMinutes: 918,
+    nightEndsAt: 378,
+    booking: { at: 574, label: "9:16 am" },
+    axis: { start: "11:42 pm", end: "3 pm" },
+    lanes: [
+        { name: "Business A", behaviour: "Replies straight away", outcome: "Booked", result: "won", endsAt: 574 },
+        { name: "Business B", behaviour: "Replies hours later", outcome: "Too late", result: "late", endsAt: 683, endLabel: "11:05 am" },
+        { name: "Business C", behaviour: "Forgets to follow up", outcome: "No reply", result: "silent", endsAt: 918 },
+    ],
+    note: "Example. The customer, businesses and times are fictional.",
+};
 
 export const SLOW_REPLY = {
     title: "The cost of a slow reply",

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import SwipeRow from "@/components/home/SwipeRow";
@@ -7,13 +7,33 @@ import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { SectionHeader } from "@/components/ui/Section";
 import { buttonClass, TEXT_LINK, TEXT_LINK_ARROW } from "@/components/ui/button-styles";
 import { CONTAINER, SECTION, TAG } from "@/components/ui/layout";
-import { SAMPLE_SITES_COPY as COPY, sampleSiteLabel, type PublishedSampleSite } from "@/content/sample-sites";
+import { SAMPLE_SITES_COPY as COPY, SAMPLE_SITES_INITIAL, sampleSiteLabel, type PublishedSampleSite } from "@/content/sample-sites";
 import { WHATSAPP_CTA, whatsappLink } from "@/lib/site";
 
-function SampleSiteCard({ site }: { site: PublishedSampleSite }) {
+/** Card widths: a third of the container on desktop, half on tablets, 82% of the screen on phones. */
+const DESKTOP_SIZES = "(min-width: 1024px) 370px, 50vw";
+const MOBILE_SIZES = "82vw";
+
+/** The laptop screenshot from tablet width up, the phone screenshot below it. */
+function SampleShot({ site }: { site: PublishedSampleSite }) {
+    const alt = `Screenshot of the top of a sample website for a ${site.trade.toLowerCase()} business${site.city ? ` in ${site.city}` : ""}`;
+    const {
+        props: { srcSet: desktopSrcSet },
+    } = getImageProps({ alt, src: site.screenshots.desktop, width: 1280, height: 960, sizes: DESKTOP_SIZES });
+    const { props: mobileProps } = getImageProps({ alt, src: site.screenshots.mobile, width: 780, height: 976, sizes: MOBILE_SIZES });
+    return (
+        <picture>
+            <source media="(min-width: 768px)" srcSet={desktopSrcSet} sizes={DESKTOP_SIZES} />
+            <img {...mobileProps} alt={alt} className="absolute inset-0 size-full object-cover object-top" />
+        </picture>
+    );
+}
+
+function SampleSiteCard({ site, extra }: { site: PublishedSampleSite; extra: boolean }) {
     const label = sampleSiteLabel(site);
     return (
-        <li className="w-[82%] shrink-0 snap-start md:w-auto">
+        // Cards past the first few hide on tablets and up until "Show all" (SwipeRow sets data-collapsed on the list).
+        <li className={`w-[82%] shrink-0 snap-start md:w-auto ${extra ? "md:group-data-[collapsed]/swipe:hidden" : ""}`}>
             <article className={TILE}>
                 <div className="border-b border-line bg-paper">
                     {/* A thin browser bar over the screenshot */}
@@ -23,14 +43,7 @@ function SampleSiteCard({ site }: { site: PublishedSampleSite }) {
                         <span className="size-1.5 rounded-full bg-line-strong" />
                     </div>
                     <div className="relative aspect-[4/5] overflow-hidden md:aspect-[4/3]">
-                        <Image
-                            src={site.screenshot}
-                            alt={`Sample website design for a ${label.toLowerCase()} business, phone view`}
-                            fill
-                            loading="lazy"
-                            sizes="(min-width: 1024px) 370px, (min-width: 768px) 50vw, 82vw"
-                            className="object-cover object-top"
-                        />
+                        <SampleShot site={site} />
                         <span className={`absolute left-3 top-3 bg-surface ${TAG}`}>Sample design</span>
                     </div>
                 </div>
@@ -75,9 +88,14 @@ export default function SampleSites({ index, sites }: SampleSitesProps) {
         <section id="samples" className={`border-t border-line bg-paper ${SECTION}`}>
             <div className={CONTAINER}>
                 <SectionHeader index={index} label={COPY.label} title={COPY.title} lead={COPY.lead} />
-                <SwipeRow count={sites.length} label="Sample website designs">
-                    {sites.map((site) => (
-                        <SampleSiteCard key={site.id} site={site} />
+                <SwipeRow
+                    count={sites.length}
+                    label="Sample website designs"
+                    initialCount={SAMPLE_SITES_INITIAL}
+                    showAllLabel={`Show all ${sites.length} sample websites`}
+                >
+                    {sites.map((site, index) => (
+                        <SampleSiteCard key={site.id} site={site} extra={index >= SAMPLE_SITES_INITIAL} />
                     ))}
                 </SwipeRow>
                 <p className="mt-8 text-sm text-muted">{COPY.note}</p>

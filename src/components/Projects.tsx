@@ -99,7 +99,7 @@ export default function Projects({ index, reportPreview }: ProjectsProps) {
                 <SectionHeader
                     index={index}
                     label="Work"
-                    title="Systems and sites we have built"
+                    title="Take a look at our projects"
                     lead="Websites and web apps built for real businesses, with performance and security in mind. Many client projects are under NDA, so only some are shown here."
                 />
 

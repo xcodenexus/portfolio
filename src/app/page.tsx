@@ -1,21 +1,21 @@
 import Hero from "@/components/Hero";
-import OfferCards from "@/components/home/OfferCards";
+import Pillars from "@/components/Pillars";
 import LeadResponseIntro from "@/components/home/LeadResponseIntro";
+import ProofStrip from "@/components/ProofStrip";
 import ReportPreview from "@/components/home/ReportPreview";
 import SampleSites from "@/components/home/SampleSites";
 import HowWeWork from "@/components/HowWeWork";
+import Founder from "@/components/Founder";
 import Testimonials from "@/components/Testimonials";
 import Projects from "@/components/Projects";
 import AIResources from "@/components/AIResources";
 import Contact from "@/components/Contact";
-import FinalCta from "@/components/ui/FinalCta";
 import type { Metadata } from "next";
 import type { HeroGrade } from "@/components/OwnGradeCard";
 import { checkedAgo, getOwnGrade } from "@/lib/security-check/own-grade";
-import { FINAL_CTA_TEXT, HOME_DESCRIPTION, HOME_TITLE } from "@/content/home";
+import { HOME_DESCRIPTION, HOME_TITLE } from "@/content/home";
 import { LEAD_RESPONSE_NAME, LEAD_RESPONSE_PATH } from "@/content/lead-response";
 import { PUBLISHED_SAMPLE_SITES } from "@/content/sample-sites";
-import { whatsappLink } from "@/lib/site";
 import { SERVICES, servicePath } from "@/content/services";
 import { personNode, professionalServiceNode, websiteNode } from "@/lib/jsonld";
 import { PORTFOLIO_URL, pageUrl } from "@/lib/playbook-config";
@@ -62,12 +62,14 @@ const jsonLd = {
 
 /** Numbered sections, in page order. The sample websites only appear (and take a number) once a site is approved. */
 const SECTION_ORDER = [
-  "offers",
+  "services",
   "lead-response",
+  "proof",
   "work",
   ...(PUBLISHED_SAMPLE_SITES.length > 0 ? ["samples"] : []),
-  "feedback",
   "process",
+  "founder",
+  "feedback",
   "learn",
   "contact",
 ];
@@ -96,25 +98,16 @@ export default async function Home() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <Hero ownGrade={ownGrade} />
-        <OfferCards index={sectionIndex("offers")} />
+        <Pillars index={sectionIndex("services")} />
         <LeadResponseIntro index={sectionIndex("lead-response")} />
+        <ProofStrip index={sectionIndex("proof")} />
         <Projects index={sectionIndex("work")} reportPreview={<ReportPreview />} />
         <SampleSites index={sectionIndex("samples")} sites={PUBLISHED_SAMPLE_SITES} />
-        <Testimonials index={sectionIndex("feedback")} />
         <HowWeWork index={sectionIndex("process")} />
+        <Founder index={sectionIndex("founder")} />
+        <Testimonials index={sectionIndex("feedback")} />
         <AIResources index={sectionIndex("learn")} />
         <Contact index={sectionIndex("contact")} />
-        <FinalCta
-          title="Find out what slow replies are costing you"
-          text={FINAL_CTA_TEXT}
-          primary={{
-            href: whatsappLink("Hi XcodeNexus, I'd like to see how many enquiries my business could be losing."),
-            label: "Chat on WhatsApp",
-            location: "home_final_whatsapp",
-            newTab: true,
-            whatsapp: true,
-          }}
-        />
       </main>
   );
 }
