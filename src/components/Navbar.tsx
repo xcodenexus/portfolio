@@ -157,7 +157,13 @@ export default function Navbar() {
     return (
         <header
             className={`fixed inset-x-0 top-0 z-50 border-b px-6 transition-colors duration-200 ${
-                scrolled || isOpen ? "border-line bg-paper/85 backdrop-blur-md" : "border-transparent bg-paper"
+                // No blur while the menu is open: backdrop-filter would make the header the containing
+                // block for the fixed sheet below, squashing it into the 64px bar.
+                isOpen
+                    ? "border-line bg-paper"
+                    : scrolled
+                      ? "border-line bg-paper/85 backdrop-blur-md"
+                      : "border-transparent bg-paper"
             }`}
         >
             <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between md:h-[4.5rem]">
