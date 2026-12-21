@@ -150,7 +150,7 @@ function Axis() {
  */
 export default function ReplyRace({ className = "" }: { className?: string }) {
     return (
-        <Reveal className={`reply-race rounded-2xl border border-line bg-paper p-5 sm:p-8 md:p-10 ${className}`}>
+        <Reveal className={`rounded-2xl border border-line bg-paper p-5 sm:p-8 md:p-10 ${className}`}>
             <figure>
                 {/* Lined up with the start of the tracks on tablets and up: the message lands on all three at once */}
                 <div className="md:ml-[11.5rem]">
@@ -160,12 +160,15 @@ export default function ReplyRace({ className = "" }: { className?: string }) {
                     <p className="mt-2 text-label text-muted">Sent to all three at {REPLY_RACE.axis.start}</p>
                 </div>
 
-                <ol aria-label="What each business did" className="mt-6 divide-y divide-line md:mt-8 md:divide-y-0">
-                    {REPLY_RACE.lanes.map((lane, index) => (
-                        <Lane key={lane.name} lane={lane} first={index === 0} />
-                    ))}
-                </ol>
-                <Axis />
+                {/* Its own reveal, so on phones the race starts when the lanes scroll into view, not the bubble */}
+                <Reveal className="reply-race">
+                    <ol aria-label="What each business did" className="mt-6 divide-y divide-line md:mt-8 md:divide-y-0">
+                        {REPLY_RACE.lanes.map((lane, index) => (
+                            <Lane key={lane.name} lane={lane} first={index === 0} />
+                        ))}
+                    </ol>
+                    <Axis />
+                </Reveal>
 
                 <figcaption className="mt-6 text-sm text-muted">{REPLY_RACE.note}</figcaption>
             </figure>

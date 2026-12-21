@@ -49,9 +49,12 @@ export default function OwnGradeCard({ result, onCheckYours }: OwnGradeCardProps
                         <span className="sr-only">Grade {result.grade} for </span>
                         {result.host}
                     </p>
-                    <p className="mt-0.5 flex items-center gap-2 text-sm text-muted">
-                        <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-green-700" />
-                        {result.passed} of {result.total} checks passed · {result.checkedAgo}
+                    <p className="mt-0.5 flex items-start gap-2 text-sm text-muted">
+                        <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-green-700" />
+                        <span>
+                            {result.passed} of {result.total} checks passed{" "}
+                            <span className="whitespace-nowrap">· {result.checkedAgo}</span>
+                        </span>
                     </p>
                 </div>
             </div>

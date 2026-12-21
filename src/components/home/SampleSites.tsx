@@ -44,7 +44,7 @@ function SampleSiteCard({ site, extra }: { site: PublishedSampleSite; extra: boo
                     </div>
                     <div className="relative aspect-[4/5] overflow-hidden md:aspect-[4/3]">
                         <SampleShot site={site} />
-                        <span className={`absolute left-3 top-3 bg-surface ${TAG}`}>Sample design</span>
+                        <span className={`absolute bottom-3 left-3 bg-surface ${TAG}`}>Sample design</span>
                     </div>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
@@ -99,7 +99,7 @@ export default function SampleSites({ index, sites }: SampleSitesProps) {
                     ))}
                 </SwipeRow>
                 <p className="mt-8 text-sm text-muted">{COPY.note}</p>
-                <div className="mt-8 flex flex-col gap-5 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
+                <div className="mt-8 flex flex-col gap-5 border-t border-line pt-8 lg:flex-row lg:items-center lg:justify-between">
                     <p className="font-medium text-ink">{COPY.ctaText}</p>
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
                         <a href={WHATSAPP_CTA.href} target="_blank" rel="noopener noreferrer" className={`${buttonClass("primary", "md")} w-full sm:w-auto`}>

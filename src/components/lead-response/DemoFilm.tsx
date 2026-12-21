@@ -128,7 +128,7 @@ function FilmPhone({ time }: { time: number }) {
 
     return (
         <div className="w-[232px] rounded-[2rem] border border-line-strong bg-surface p-1.5 md:w-[272px]">
-            <div className="flex h-[min(380px,48dvh)] flex-col overflow-hidden rounded-[1.6rem] border border-line bg-paper md:h-[480px]">
+            <div className="flex h-[min(380px,48dvh)] flex-col overflow-hidden rounded-[1.6rem] border border-line bg-paper md:h-[min(480px,calc(100dvh-380px))]">
                 <div className="flex items-center justify-between bg-surface px-5 pb-0.5 pt-2 font-mono text-[10px] text-ink">
                     <span>{chapter.clock}</span>
                     <span className="h-2 w-4 rounded-[3px] border border-ink/50 p-px">
@@ -207,7 +207,7 @@ function FilmDashboard({ time }: { time: number }) {
 
 function EndCard({ showPageLink, onReplay }: { showPageLink: boolean; onReplay: () => void }) {
     return (
-        <div className="absolute inset-0 z-10 grid animate-fade-rise place-items-center overflow-y-auto bg-paper/95 p-6 text-center">
+        <div className="absolute inset-0 z-10 grid animate-fade-rise place-items-center overflow-y-auto bg-paper p-6 text-center">
             <div className="max-w-md">
                 <p className="text-2xl font-medium leading-tight text-ink md:text-[28px]">Every enquiry answered, even when you are asleep.</p>
                 <p className="mt-3 leading-relaxed text-body">We set this up on your WhatsApp and website, with your prices and your rules.</p>
@@ -347,7 +347,7 @@ export default function DemoFilm({ showPageLink }: DemoFilmProps) {
                     night ? "bg-ink-surface" : "bg-paper"
                 }`}
             >
-                <div aria-hidden="true" className="grid grid-cols-1 items-center gap-5 px-5 pb-6 pt-5 md:grid-cols-12 md:gap-8 md:p-10">
+                <div aria-hidden="true" className="grid grid-cols-1 items-center gap-5 px-5 pb-6 pt-5 md:grid-cols-12 md:gap-8 md:px-10 md:py-8">
                     <div className="min-h-[5.5rem] md:order-2 md:col-span-7 md:min-h-0">
                         <p className={`font-mono text-xs md:text-sm ${night ? "text-white/70" : "text-muted"}`}>{chapter.clock}</p>
                         <p

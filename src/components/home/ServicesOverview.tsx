@@ -140,7 +140,7 @@ export default function ServicesOverview({ index }: { index: number }) {
                         return (
                             <Reveal as="li" key={service.key} index={idx} className="group">
                                 <article className={TILE}>
-                                    <div aria-hidden="true" className="relative h-40 overflow-hidden border-b border-line bg-paper md:h-44">
+                                    <div aria-hidden="true" className="relative h-44 overflow-hidden border-b border-line bg-paper">
                                         <Picture />
                                     </div>
                                     <div className="flex flex-1 flex-col p-6 md:p-7">
