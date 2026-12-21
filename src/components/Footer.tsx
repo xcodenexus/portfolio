@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Github, Linkedin } from "lucide-react";
-import { AUTOMATION_PATH } from "@/content/automation";
+import { LEAD_RESPONSE_PATH } from "@/content/lead-response";
 import { SECURITY_PATH, SECURITY_SAMPLE_REPORT_PATH } from "@/content/security";
 import { LEARN_LINKS } from "@/lib/learn-links";
 import { ABOUT_LINK, CONTACT_EMAIL, CONTACT_LINK, SECURITY_CHECK_LINK, SOCIAL_URLS, WHATSAPP_CHAT, WORK_LINK } from "@/lib/site";
@@ -35,7 +35,7 @@ const COLUMNS: readonly FooterColumn[] = [
             { name: "Web apps", href: "/services/web-apps" },
             { name: "Security reviews", href: SECURITY_PATH },
             { name: SECURITY_CHECK_LINK.name, href: SECURITY_CHECK_LINK.href },
-            { name: "AI automation", href: AUTOMATION_PATH },
+            { name: "AI Lead Response System", href: LEAD_RESPONSE_PATH },
         ],
     },
     { title: "Learn", links: LEARN_LINKS.map((item) => ({ name: item.navLabel, href: item.href })) },
@@ -45,8 +45,8 @@ const COLUMNS: readonly FooterColumn[] = [
             { name: ABOUT_LINK.name, href: ABOUT_LINK.href },
             { name: "Our work", href: WORK_LINK.href },
             { name: "Sample security report", href: SECURITY_SAMPLE_REPORT_PATH },
-            { name: "Automation demos", href: `${AUTOMATION_PATH}#demos` },
-            { name: "Book a free call", href: `${AUTOMATION_PATH}#book` },
+            { name: "Automation demos", href: `${LEAD_RESPONSE_PATH}#demos` },
+            { name: "Get a quote", href: `${LEAD_RESPONSE_PATH}#book` },
         ],
     },
 ];

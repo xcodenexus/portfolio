@@ -1,23 +1,27 @@
 import Hero from "@/components/Hero";
-import Pillars from "@/components/Pillars";
-import ProofStrip from "@/components/ProofStrip";
+import OfferCards from "@/components/home/OfferCards";
+import LeadResponseIntro from "@/components/home/LeadResponseIntro";
+import ReportPreview from "@/components/home/ReportPreview";
+import SampleSites from "@/components/home/SampleSites";
 import HowWeWork from "@/components/HowWeWork";
-import Founder from "@/components/Founder";
 import Testimonials from "@/components/Testimonials";
 import Projects from "@/components/Projects";
 import AIResources from "@/components/AIResources";
 import Contact from "@/components/Contact";
+import FinalCta from "@/components/ui/FinalCta";
 import type { Metadata } from "next";
 import type { HeroGrade } from "@/components/OwnGradeCard";
 import { checkedAgo, getOwnGrade } from "@/lib/security-check/own-grade";
-import { AUTOMATION_PATH } from "@/content/automation";
+import { FINAL_CTA_TEXT, HOME_DESCRIPTION, HOME_TITLE } from "@/content/home";
+import { LEAD_RESPONSE_NAME, LEAD_RESPONSE_PATH } from "@/content/lead-response";
+import { PUBLISHED_SAMPLE_SITES } from "@/content/sample-sites";
+import { whatsappLink } from "@/lib/site";
 import { SERVICES, servicePath } from "@/content/services";
 import { personNode, professionalServiceNode, websiteNode } from "@/lib/jsonld";
 import { PORTFOLIO_URL, pageUrl } from "@/lib/playbook-config";
 
-const TITLE = "XcodeNexus | Web, Security and AI Automation in Nigeria"; // 54 characters
-const DESCRIPTION =
-  "XcodeNexus builds websites and web apps, runs website security reviews, and automates work with chatbots and workflows. Based in Nigeria.";
+const TITLE = HOME_TITLE;
+const DESCRIPTION = HOME_DESCRIPTION;
 const OG_IMAGE = pageUrl("/og/home.jpg"); // 1200x630. Replace public/og/home.jpg to change the share image.
 
 export const metadata: Metadata = {
@@ -49,12 +53,25 @@ const jsonLd = {
       DESCRIPTION,
       [
         ...SERVICES.map((service) => ({ name: service.title, path: servicePath(service.slug) })),
-        { name: "AI automation and chatbots", path: AUTOMATION_PATH },
+        { name: LEAD_RESPONSE_NAME, path: LEAD_RESPONSE_PATH },
       ],
     ),
     personNode,
   ],
 };
+
+/** Numbered sections, in page order. The sample websites only appear (and take a number) once a site is approved. */
+const SECTION_ORDER = [
+  "offers",
+  "lead-response",
+  "work",
+  ...(PUBLISHED_SAMPLE_SITES.length > 0 ? ["samples"] : []),
+  "feedback",
+  "process",
+  "learn",
+  "contact",
+];
+const sectionIndex = (key: string): number => SECTION_ORDER.indexOf(key) + 1;
 
 /** Our own site's grade for the hero card, worded on the server. */
 async function heroGrade(): Promise<HeroGrade | null> {
@@ -79,14 +96,25 @@ export default async function Home() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <Hero ownGrade={ownGrade} />
-        <Pillars />
-        <ProofStrip />
-        <Projects />
-        <HowWeWork />
-        <Founder />
-        <Testimonials />
-        <AIResources />
-        <Contact />
+        <OfferCards index={sectionIndex("offers")} />
+        <LeadResponseIntro index={sectionIndex("lead-response")} />
+        <Projects index={sectionIndex("work")} reportPreview={<ReportPreview />} />
+        <SampleSites index={sectionIndex("samples")} sites={PUBLISHED_SAMPLE_SITES} />
+        <Testimonials index={sectionIndex("feedback")} />
+        <HowWeWork index={sectionIndex("process")} />
+        <AIResources index={sectionIndex("learn")} />
+        <Contact index={sectionIndex("contact")} />
+        <FinalCta
+          title="Find out what slow replies are costing you"
+          text={FINAL_CTA_TEXT}
+          primary={{
+            href: whatsappLink("Hi XcodeNexus, I'd like to see how many enquiries my business could be losing."),
+            label: "Chat on WhatsApp",
+            location: "home_final_whatsapp",
+            newTab: true,
+            whatsapp: true,
+          }}
+        />
       </main>
   );
 }

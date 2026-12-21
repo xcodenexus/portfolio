@@ -14,7 +14,7 @@ type Status = "idle" | "loading" | "success" | "error";
 const LABEL = FIELD_LABEL;
 const INPUT = FIELD_INPUT;
 
-export default function Contact() {
+export default function Contact({ index }: { index: number }) {
     const [status, setStatus] = useState<Status>("idle");
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -45,30 +45,30 @@ export default function Contact() {
         <section id="contact" className={`border-t border-line bg-paper ${SECTION}`}>
             <div className={CONTAINER}>
                 <SectionHeader
-                    index={8}
+                    index={index}
                     label="Get in touch"
                     title="Let's work together"
-                    lead="Tell us what you need and we'll reply within 24 hours."
+                    lead="WhatsApp is the fastest way to reach us. Prefer email or a form? Use the details below and we'll reply within 24 hours."
                 />
 
                 {/* Both columns start on the same top line. */}
                 <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-16">
                     <ul className="divide-y divide-line border-y border-line lg:col-span-5">
                         <li className="flex items-center gap-4 py-5">
-                            <Mail size={20} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-ink" />
-                            <div className="min-w-0">
-                                <p className="text-label text-muted">Email us</p>
-                                <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 items-center break-all text-lg font-medium text-ink hover:underline hover:underline-offset-4">
-                                    {CONTACT_EMAIL}
-                                </a>
-                            </div>
-                        </li>
-                        <li className="flex items-center gap-4 py-5">
                             <WhatsAppIcon size={20} className="shrink-0 text-ink" />
                             <div className="min-w-0">
                                 <p className="text-label text-muted">WhatsApp us</p>
                                 <a href={WHATSAPP_CHAT} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-lg font-medium text-ink hover:underline hover:underline-offset-4">
                                     Chat on WhatsApp
+                                </a>
+                            </div>
+                        </li>
+                        <li className="flex items-center gap-4 py-5">
+                            <Mail size={20} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-ink" />
+                            <div className="min-w-0">
+                                <p className="text-label text-muted">Email us</p>
+                                <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex min-h-11 items-center text-lg font-medium text-ink hover:underline hover:underline-offset-4">
+                                    {CONTACT_EMAIL}
                                 </a>
                             </div>
                         </li>

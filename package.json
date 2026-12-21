@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test src/lib/security-check/address.test.ts src/lib/security-check/evaluate.test.ts"
+    "test": "node --test src/lib/security-check/address.test.ts src/lib/security-check/evaluate.test.ts src/lib/visitor-currency.test.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

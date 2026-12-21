@@ -8,9 +8,10 @@ import {
     CONTACT_LINK,
     SECURITY_CHECK_LINK,
     SERVICE_GROUPS,
-    START_PROJECT_LINK,
+    WHATSAPP_CTA,
     WORK_LINK,
 } from "@/lib/site";
+import WhatsAppIcon from "./WhatsAppIcon";
 import { LEARN_LINKS } from "@/lib/learn-links";
 import { buttonClass } from "@/components/ui/button-styles";
 import Logo from "./Logo";
@@ -176,9 +177,9 @@ export default function Navbar() {
                     <Link href={ABOUT_LINK.href} className={NAV_LINK}>
                         {ABOUT_LINK.name}
                     </Link>
-                    <Link href={START_PROJECT_LINK.href} className={`${buttonClass("primary", "sm")} ${FOCUS}`}>
-                        {START_PROJECT_LINK.name}
-                    </Link>
+                    <a href={WHATSAPP_CTA.href} target="_blank" rel="noopener noreferrer" className={`${buttonClass("primary", "sm")} ${FOCUS}`}>
+                        <WhatsAppIcon size={16} /> {WHATSAPP_CTA.name}
+                    </a>
                 </div>
 
                 {/* Mobile toggle */}
@@ -233,9 +234,15 @@ export default function Navbar() {
                                 </li>
                             ))}
                         </ul>
-                        <Link href={START_PROJECT_LINK.href} onClick={closeMenu} className={`${buttonClass("primary", "lg")} mt-8 w-full`}>
-                            {START_PROJECT_LINK.name}
-                        </Link>
+                        <a
+                            href={WHATSAPP_CTA.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={closeMenu}
+                            className={`${buttonClass("primary", "lg")} mt-8 w-full`}
+                        >
+                            <WhatsAppIcon size={18} /> {WHATSAPP_CTA.name}
+                        </a>
                     </div>
                 </div>
             )}

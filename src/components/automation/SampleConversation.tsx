@@ -2,29 +2,7 @@ import { Sparkles } from "lucide-react";
 import CtaLink from "@/components/playbook/CtaLink";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { WHATSAPP_URL } from "@/lib/playbook-config";
-
-interface Message {
-    from: "visitor" | "assistant";
-    text: string;
-}
-
-/**
- * A fixed, scripted example of what an assistant like "Ask XcodeNexus" says. Every answer
- * repeats facts already published on the site. Shown while no AI provider is configured,
- * so the page never calls /api/assistant and never shows an "offline" message.
- */
-const MESSAGES: readonly Message[] = [
-    { from: "visitor", text: "Can you build a website for my shop?" },
-    {
-        from: "assistant",
-        text: "Yes. We build business websites, web apps and online stores. You get a clear scope, price and timeline before anything starts, and we reply within 24 hours.",
-    },
-    { from: "visitor", text: "How do I know if my current site is secure?" },
-    {
-        from: "assistant",
-        text: "Start with our free security check on the Security page. It grades your site A to F from public settings only. For a deeper look, we offer a private review once you verify you own the site.",
-    },
-];
+import { SAMPLE_ASSISTANT_MESSAGES as MESSAGES } from "./demo-data";
 
 const WHATSAPP_CHAT = `${WHATSAPP_URL}?text=${encodeURIComponent("Hi XcodeNexus, I'd like an assistant like this for my business.")}`;
 

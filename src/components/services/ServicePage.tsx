@@ -51,11 +51,11 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
                         <h1 className={DISPLAY}>{service.h1}</h1>
                         <p className={`mt-7 ${LEAD}`}>{service.intro}</p>
                         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                            <CtaLink href="/#contact" location={`service_${service.slug}_hero`} variant="onWhite" large className="w-full sm:w-auto">
-                                Start a project <ArrowUpRight size={18} aria-hidden="true" />
+                            <CtaLink href={whatsapp} location={`service_${service.slug}_hero_whatsapp`} variant="onWhite" large newTab className="w-full sm:w-auto">
+                                <WhatsAppIcon size={18} /> Chat on WhatsApp
                             </CtaLink>
-                            <CtaLink href={whatsapp} location={`service_${service.slug}_hero_whatsapp`} variant="ghost" large newTab className="w-full sm:w-auto">
-                                <WhatsAppIcon size={18} /> WhatsApp us
+                            <CtaLink href="/#contact" location={`service_${service.slug}_hero`} variant="ghost" large className="w-full sm:w-auto">
+                                Use the contact form <ArrowUpRight size={18} aria-hidden="true" />
                             </CtaLink>
                         </div>
                     </div>
@@ -142,8 +142,8 @@ export default function ServicePage({ service }: { service: ServiceContent }) {
             <FinalCta
                 title="Ready to start your project?"
                 text="Tell us what you need and we'll reply within 24 hours."
-                primary={{ href: "/#contact", label: "Start a project", location: `service_${service.slug}_final` }}
-                secondary={{ href: whatsapp, label: "WhatsApp us", location: `service_${service.slug}_final_whatsapp`, newTab: true, whatsapp: true }}
+                primary={{ href: whatsapp, label: "Chat on WhatsApp", location: `service_${service.slug}_final_whatsapp`, newTab: true, whatsapp: true }}
+                secondary={{ href: "/#contact", label: "Use the contact form", location: `service_${service.slug}_final` }}
             />
         </>
     );

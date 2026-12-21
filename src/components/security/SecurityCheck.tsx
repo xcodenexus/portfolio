@@ -6,8 +6,6 @@ import { AlertTriangle, CheckCircle2, Search, XCircle } from "lucide-react";
 import { buttonClass } from "@/components/ui/button-styles";
 import type { CheckResult, CheckStatus, Evaluation, Grade } from "@/lib/security-check/evaluate";
 
-type Variant = "full" | "compact";
-
 interface CheckResponse extends Evaluation {
     host: string;
 }
@@ -150,10 +148,9 @@ function Results({ result }: { result: CheckResponse }) {
 }
 
 /** URL box plus results for the free passive security check (API route: /api/security-check). */
-export default function SecurityCheck({ variant = "full" }: { variant?: Variant }) {
+export default function SecurityCheck() {
     const [state, setState] = useState<State>({ phase: "idle" });
     const inputId = useId();
-    const compact = variant === "compact";
 
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -207,7 +204,7 @@ export default function SecurityCheck({ variant = "full" }: { variant?: Variant 
                 {state.phase === "done" && <Results result={state.result} />}
             </div>
 
-            {state.phase !== "done" && !compact && <p className="mt-4 text-sm text-muted">{DISCLAIMER}</p>}
+            {state.phase !== "done" && <p className="mt-4 text-sm text-muted">{DISCLAIMER}</p>}
         </div>
     );
 }

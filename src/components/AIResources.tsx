@@ -41,12 +41,12 @@ function Cover({ item }: { item: LearnLink }) {
     );
 }
 
-export default function AIResources() {
+export default function AIResources({ index }: { index: number }) {
     return (
         <section id="learn" className={`border-t border-line bg-paper ${SECTION}`}>
             <div className={CONTAINER}>
                 <SectionHeader
-                    index={7}
+                    index={index}
                     label="Free guides and ebooks"
                     title="Learn"
                     lead="We also teach. Start with the free pieces, and go deeper with an ebook if you want a full plan."

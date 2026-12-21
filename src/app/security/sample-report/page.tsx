@@ -17,6 +17,7 @@ import {
 } from "@/content/sample-report";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { BRAND_NAME, PORTFOLIO_URL, pageUrl } from "@/lib/playbook-config";
+import { SEVERITY_STYLE } from "@/components/security/severity";
 
 const TITLE = "Sample Website Security Report | XcodeNexus";
 const DESCRIPTION =
@@ -48,12 +49,6 @@ const jsonLd = {
             { name: "Sample report", path: SECURITY_SAMPLE_REPORT_PATH },
         ]),
     ],
-};
-
-const SEVERITY_STYLE: Record<Severity, string> = {
-    Medium: "bg-orange-100 text-orange-900",
-    Low: "bg-yellow-100 text-yellow-900",
-    Info: "bg-gray-100 text-gray-800",
 };
 
 function SeverityBadge({ severity }: { severity: Severity }) {

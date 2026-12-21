@@ -1,4 +1,12 @@
-import { AUTOMATION_FAQS, AUTOMATION_OFFERS, AUTOMATION_PRICE_LABEL } from "@/content/automation";
+import {
+    LEAD_RESPONSE_FAQS,
+    LEAD_RESPONSE_FEATURES,
+    LEAD_RESPONSE_NAME,
+    LEAD_RESPONSE_PATH,
+    LEAD_RESPONSE_PRICE_LABEL,
+    LEAD_RESPONSE_STEPS,
+    LEAD_RESPONSE_SUBHEAD,
+} from "@/content/lead-response";
 import {
     PACKAGES,
     PRICING_NOTE,
@@ -40,8 +48,9 @@ export function buildKnowledge(): string {
     const securitySteps = PROCESS_STEPS.map((step, index) => `${index + 1}. ${step.title}: ${step.desc}`).join("\n");
     const securityFaqs = SECURITY_FAQS.map((faq) => `Q: ${faq.q}\nA: ${faq.a}`).join("\n");
 
-    const automation = AUTOMATION_OFFERS.map((offer) => `- ${offer.title}: ${offer.text}`).join("\n");
-    const automationFaqs = AUTOMATION_FAQS.map((faq) => `Q: ${faq.q}\nA: ${faq.a}`).join("\n");
+    const leadSteps = LEAD_RESPONSE_STEPS.map((step, index) => `${index + 1}. ${step.title}: ${step.desc}`).join("\n");
+    const leadFeatures = LEAD_RESPONSE_FEATURES.map((feature) => `- ${feature.title}: ${feature.text}`).join("\n");
+    const leadFaqs = LEAD_RESPONSE_FAQS.map((faq) => `Q: ${faq.q}\nA: ${faq.a}`).join("\n");
     const steps = HOW_IT_WORKS_STEPS.map((step, index) => `${index + 1}. ${step.title}: ${step.desc}`).join("\n");
 
     return `ABOUT XCODENEXUS
@@ -67,10 +76,14 @@ ${securityFaqs}
 The free instant check on /security grades a site A to F from basic public settings only (HTTPS, security headers, cookies). A good grade does not mean a site is fully secure.
 Credentials: the founder holds Cisco certifications in Cybersecurity, IT Essentials and IoT, and trains in offensive security on TryHackMe.
 
-SCALE (AI automation and chatbots), pricing: ${AUTOMATION_PRICE_LABEL}
-${automation}
-Automation FAQs:
-${automationFaqs}
+SCALE: the ${LEAD_RESPONSE_NAME} (our main offer, page ${LEAD_RESPONSE_PATH}), pricing: ${LEAD_RESPONSE_PRICE_LABEL}
+${LEAD_RESPONSE_SUBHEAD}
+How it works:
+${leadSteps}
+Chatbots, automation and AI document processing are features of this system, not separate services:
+${leadFeatures}
+Lead Response FAQs:
+${leadFaqs}
 
 LEARNING RESOURCES (ebooks sold on Selar, PDF, instant download, all sales final)
 - ${PRODUCT_NAME}: ${PRICE_LABEL}

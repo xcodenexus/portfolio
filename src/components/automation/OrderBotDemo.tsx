@@ -2,28 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BellRing, RotateCcw } from "lucide-react";
+import { DEMO_AREAS as AREAS, DEMO_KITCHEN, DEMO_MENU as MENU, FICTIONAL, naira, type MenuItem } from "./demo-data";
 
-interface MenuItem {
-    id: string;
-    name: string;
-    price: number;
-}
-
-const MENU: readonly MenuItem[] = [
-    { id: "jollof", name: "Jollof rice and chicken", price: 3500 },
-    { id: "fried", name: "Fried rice and plantain", price: 3200 },
-    { id: "moimoi", name: "Moi moi (2 wraps)", price: 1200 },
-    { id: "zobo", name: "Zobo drink", price: 800 },
-];
-const AREAS = ["Ikeja", "Yaba", "Lekki", "Surulere"] as const;
-const BUSINESS = "Mama Tee's Kitchen (fictional)";
+const BUSINESS = `${DEMO_KITCHEN} ${FICTIONAL}`;
 
 type Step = "menu" | "area" | "summary" | "sent";
 type Line = { from: "bot" | "me"; text: string };
 
-const naira = (amount: number): string => `₦${amount.toLocaleString("en-NG")}`;
-
-const GREETING: Line[] = [{ from: "bot", text: `Welcome to Mama Tee's Kitchen! 🍛 What would you like to order today? Tap the items below.` }];
+const GREETING: Line[] = [{ from: "bot", text: `Welcome to ${DEMO_KITCHEN}! 🍛 What would you like to order today? Tap the items below.` }];
 
 /** A scripted, deterministic WhatsApp-style order flow for a fictional business. Nothing is sent anywhere. */
 export default function OrderBotDemo() {

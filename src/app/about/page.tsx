@@ -204,8 +204,8 @@ export default function AboutPage() {
             <FinalCta
                 title="Interested in building together?"
                 text="If you're interested in building secure software, exploring security automation, or just want to chat about technology and ideas, I'd love to hear from you."
-                primary={{ href: START_PROJECT_LINK.href, label: START_PROJECT_LINK.name, location: "about_final" }}
-                secondary={{ href: WHATSAPP_CHAT, label: "WhatsApp me", location: "about_final_whatsapp", newTab: true, whatsapp: true }}
+                primary={{ href: WHATSAPP_CHAT, label: "WhatsApp me", location: "about_final_whatsapp", newTab: true, whatsapp: true }}
+                secondary={{ href: START_PROJECT_LINK.href, label: "Use the contact form", location: "about_final" }}
             >
                 <ul className="mt-10 grid grid-cols-1 gap-x-8 border-t border-white/15 pt-8 sm:grid-cols-2 lg:grid-cols-3">
                     {socials.map(({ Icon, href, label }) => (

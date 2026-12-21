@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
     return [
       // The security service moved to its own landing page.
       { source: "/services/website-security", destination: "/security", permanent: true },
+      // Chatbots and automation are now features of the AI Lead Response System.
+      { source: "/automation", destination: "/lead-response", permanent: true },
     ];
   },
 };

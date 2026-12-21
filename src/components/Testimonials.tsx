@@ -6,7 +6,7 @@ import { SectionHeader } from "@/components/ui/Section";
 import { CARD, CONTAINER, SECTION } from "@/components/ui/layout";
 
 /** Renders nothing at all unless at least one testimonial is approved. */
-export default function Testimonials() {
+export default function Testimonials({ index }: { index: number }) {
     const items = getApprovedTestimonials();
     if (items.length === 0) return null;
 
@@ -15,7 +15,7 @@ export default function Testimonials() {
     return (
         <section id="feedback" className={`border-t border-line bg-paper ${SECTION}`}>
             <div className={CONTAINER}>
-                <SectionHeader index={6} label="Client feedback" title="What clients say" />
+                <SectionHeader index={index} label="Client feedback" title="What clients say" />
 
                 <ul className={`grid grid-cols-1 gap-5 ${columns}`}>
                     {items.map((item, idx) => (

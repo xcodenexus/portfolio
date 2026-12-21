@@ -2,15 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
-import { BellRing, CalendarClock, Check, FileText, Table2 } from "lucide-react";
+import { Check } from "lucide-react";
+import { WORKFLOW_STEPS as STEPS } from "./demo-data";
 
 const STEP_DELAY_MS = 900;
-const STEPS = [
-    { title: "Form received", icon: FileText },
-    { title: "Row added to Google Sheet", icon: Table2 },
-    { title: "WhatsApp alert to the owner", icon: BellRing },
-    { title: "Follow-up reminder scheduled", icon: CalendarClock },
-] as const;
 
 const FIELD = "w-full min-h-12 rounded-2xl border-none bg-paper px-4 font-medium text-ink placeholder:text-muted focus:ring-2 focus:ring-accent";
 

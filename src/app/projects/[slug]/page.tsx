@@ -11,6 +11,7 @@ import { CONTAINER, DISPLAY, TAG } from "@/components/ui/layout";
 import { CASE_STUDY_PROJECTS, getProjectBySlug, projectPath, projectSlug } from "@/data/project-pages";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { BRAND_NAME, PORTFOLIO_URL, pageUrl } from "@/lib/playbook-config";
+import { whatsappLink } from "@/lib/site";
 
 interface ProjectRouteProps {
     params: Promise<{ slug: string }>;
@@ -165,7 +166,8 @@ export default async function ProjectRoute({ params }: ProjectRouteProps) {
             <FinalCta
                 title="Want something like this?"
                 text="Tell us what you need and we'll reply within 24 hours."
-                primary={{ href: "/#contact", label: "Start a project", location: `project_${slug}_cta` }}
+                primary={{ href: whatsappLink("Hi XcodeNexus, I'd like something like this."), label: "Chat on WhatsApp", location: `project_${slug}_cta_whatsapp`, newTab: true, whatsapp: true }}
+                secondary={{ href: "/#contact", label: "Use the contact form", location: `project_${slug}_cta` }}
             />
         </main>
     );
