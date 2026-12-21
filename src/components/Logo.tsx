@@ -35,7 +35,8 @@ export default function Logo({ className = "" }: LogoMarkProps) {
     return (
         <div className={`flex items-center gap-3 ${className}`}>
             <LogoMark className="h-7 lg:h-8 w-auto shrink-0" />
-            <span className="text-xl lg:text-2xl font-black tracking-tighter leading-none whitespace-nowrap">
+            {/* Explicit ink: an inherited colour vanished when a page set a dark body colour */}
+            <span className="text-xl lg:text-2xl font-black tracking-tighter leading-none whitespace-nowrap text-ink">
                 <span className="text-accent">X</span>CODE <span className="text-accent">NEXUS</span>
             </span>
         </div>
